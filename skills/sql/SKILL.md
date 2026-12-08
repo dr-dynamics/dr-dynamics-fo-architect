@@ -1,5 +1,5 @@
 ---
-name: fo-sql
+name: sql
 description: Write or review SQL against a Dynamics 365 Finance & Operations database (a sandbox or tier-2 copy, a dev box, or an exported database) for investigation, reconciliation and data fixes. Use when the user asks for a query on F&O tables, wants to find or count records, reconcile subledger to ledger, check a setup in the data, or prepare a controlled data correction.
 ---
 

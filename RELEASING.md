@@ -14,7 +14,7 @@ One source, one version, one package for both directories.
    The build stops if a blocked term, a broken link or a version mismatch is found. Nothing is packaged until it passes.
 4. Commit, tag `vX.Y.Z` and push to GitHub.
 5. **Claude directory**: at claude.ai/directory/manage, submit the new version from the GitHub repository (or turn on auto-publish after the first approval).
-6. **ChatGPT directory**: at platform.openai.com/plugins, upload `dist/dr-dynamics-fo-architect-X.Y.Z.zip` as a new version of the skills-only plugin.
+6. **ChatGPT directory**: at platform.openai.com/plugins, upload `dist/dr-dynamics-X.Y.Z.zip` as a new version of the skills-only plugin.
 
 Both directories review each version. Approval times differ, so the two listings can be a few days apart.
 

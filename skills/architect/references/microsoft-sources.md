@@ -27,6 +27,10 @@ Start here when an answer depends on current product behaviour, release content 
 
 - Integration overview: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/integration-overview
 - Data entities and data packages: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/data-entities-data-packages
+- Optimize data migration: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/optimize-data-migration
+- Data management (implementation guide): https://learn.microsoft.com/dynamics365/guidance/implementation-guide/data-management-product-specific-fo
+- Copy a sandbox database to production: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/database/dbmovement-scenario-goldenconfig
+- Upgrade from AX 2012 (cutover): https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/migration-upgrade/2012-upgrade-cutover
 - Business Events: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/business-events/home-page
 - Dual-write overview: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/dual-write/dual-write-overview
 - Electronic Reporting: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/analytics/general-electronic-reporting

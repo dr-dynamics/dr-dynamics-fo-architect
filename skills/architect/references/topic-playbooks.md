@@ -86,11 +86,22 @@ Contents: 1 Implementation architecture · 2 Environments and ALM · 3 Integrati
 ## 4. Data migration
 
 **Key decisions**
-- Scope: which entities, which history (open items only vs history), and where historical data will be reported from if it is not migrated.
-- Ownership: the business owns data quality and sign-off; the project owns tools and loads.
-- Tooling: Data Management Framework with data entities and data packages; sequencing and dependencies between entities; staging and transformation approach.
-- Number and timing of mock migrations, with timings measured for the cutover plan.
-- Reconciliation: counts, totals and sample checks per entity; finance balances reconciled to the legacy trial balance.
+- **Upgrade or migrate.** From Dynamics AX 2012 R2/R3 the supported route is a data upgrade with Microsoft's upgrade toolkit, run in a sandbox, unless the business has chosen a fresh start. AX 2009 has its own data migration tool. Any other source is a migration through the Data Management Framework. Decide this first: it changes tooling, rehearsals and cutover.
+- **Scope**: which entities and which history (open items and balances only, summary history as journals, or full history), and where history will be reported from if it is not migrated.
+- **Ownership**: the business owns data quality and sign-off per entity; the project owns tools and loads.
+- **Tooling**: Data Management Framework with standard data entities and data packages; sequencing and dependencies between entities; cleansing and mapping in a staging layer outside F&O. Some standard entities are built for OData rather than bulk loads: test them at volume, and build an optimised entity only when one cannot meet the window.
+- **Where the final load runs.** Microsoft's documented go-live route is to load and validate the data in a sandbox, then copy that database to production. Loading straight into production is the alternative. The choice drives the cutover plan, the rehearsals and where sign-off happens.
+- **Rehearsals**: number and timing of mock migrations, with timings measured for the cutover plan.
+- **Reconciliation**: counts, control totals and samples per entity; finance balances to the legacy trial balance; agreed before the first mock.
+- **Personal and financial data in extracts and staging**: who can access it, where it is stored, and when it is deleted.
+
+**Performance levers to test in mocks** (standard; confirm on the "optimize data migration" Learn page)
+- Run imports in batch mode, in a dedicated data migration batch group with most capacity assigned.
+- Import threshold record count and Import task count per entity (Data management → Framework parameters → Entity settings → Configure entity execution parameters). Entities with a custom import sequence only support one task.
+- Set-based processing where the entity supports it (for example, the general journal entity for opening balances).
+- Change tracking off on migrated entities during loads; business validations and business logic on import only where the data is not yet proven clean.
+- Clean staging tables between runs; update statistics in sandboxes before large loads.
+- Dual-write maps, alerts, workflows and integrations that would fire on load are paused.
 
 **Red flags**
 - Only one trial migration planned, or none with production-like volumes.
@@ -98,12 +109,23 @@ Contents: 1 Implementation architecture · 2 Environments and ALM · 3 Integrati
 - No reconciliation rules agreed before the first mock.
 - Custom migration code where a standard entity would do.
 - Migration and UAT competing for the same environment.
+- An AX 2012 source treated as a migration (or a fresh start treated as an upgrade) without an explicit decision.
+- The final load planned in production with no timed rehearsal, and the sandbox-to-production copy never considered.
 
 **Ask the team**
+- Are we upgrading or migrating, and who decided?
 - Who in the business signs off each migrated entity?
 - How long did the last mock take end to end, and does it fit the cutover window?
-- How will opening balances, open AP/AR, open orders and stock be reconciled?
+- Will the final load run in a sandbox and be copied to production, or run in production?
+- How will opening balances, open AR/AP, open orders and stock be reconciled?
 - What is the rollback point if migration fails during cutover?
+
+**Microsoft guidance**
+- Optimize data migration: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/optimize-data-migration
+- Data management in the implementation guide: https://learn.microsoft.com/dynamics365/guidance/implementation-guide/data-management-product-specific-fo
+- Copy a sandbox database to production (golden configuration promotion): https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/database/dbmovement-scenario-goldenconfig
+- Importing vouchers with the general journal entity: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/tips-tricks-import-general-journal-entity
+- Upgrade from AX 2012 (cutover): https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/migration-upgrade/2012-upgrade-cutover
 
 ---
 
@@ -177,6 +199,7 @@ Contents: 1 Implementation architecture · 2 Environments and ALM · 3 Integrati
 **Key decisions**
 - Cutover plan at hour level: tasks, owners, durations (from mock runs), dependencies, go/no-go checkpoints and the rollback decision point.
 - Legacy freeze, final data extracts, open-item migration, and business continuity during the blackout.
+- Where the final data load runs: in a sandbox copied to production, or directly in production. Rehearse the one you choose, with timings.
 - Go-live readiness review against a checklist (Microsoft publishes one; see links) covering solution, data, integrations, security, performance, support and people.
 - Production environment request timing and lead time.
 

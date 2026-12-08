@@ -8,9 +8,11 @@ It is standard first, evidence-led and honest about uncertainty. It links to cur
 
 | Skill | Use it for |
 |---|---|
-| `fo-architect` | Solution design, implementation planning, fit-gap, configuration, integration, data migration, environments and ALM, security, performance, testing, cutover, adoption, extensions and ISVs, development frameworks, "what's new" |
-| `fo-solution-review` | Blueprint reviews, area deep-dives, health checks and go-live readiness, with a typed findings register (Assertion / Risk / Issue) and the questions that uncover hidden risks |
-| `fo-sql` | Safe SQL on F&O databases (non-production): correct joins, dates, currencies, and a runbook for controlled data fixes |
+| `architect` | Solution design, implementation planning, fit-gap, configuration, integration, data migration, environments and ALM, security, performance, testing, cutover, adoption, extensions and ISVs, development frameworks, "what's new" |
+| `review` | Blueprint reviews, area deep-dives, health checks and go-live readiness, with a typed findings register (Assertion / Risk / Issue) and the questions that uncover hidden risks |
+| `sql` | Safe SQL on F&O databases (non-production): correct joins, dates, currencies, and a runbook for controlled data fixes |
+
+Skills load by themselves when a request matches. To call one directly: `/dr-dynamics:architect`, `/dr-dynamics:review`, `/dr-dynamics:sql`.
 
 ## Example prompts
 
@@ -29,7 +31,7 @@ It is standard first, evidence-led and honest about uncertainty. It links to cur
 
 ```
 /plugin marketplace add dr-dynamics/dr-dynamics-fo-architect
-/plugin install dr-dynamics-fo-architect@dr-dynamics
+/plugin install dr-dynamics@dr-dynamics
 ```
 
 ## What is not included

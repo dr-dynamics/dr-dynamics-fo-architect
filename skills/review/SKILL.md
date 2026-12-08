@@ -1,5 +1,5 @@
 ---
-name: fo-solution-review
+name: review
 description: Run a structured review of a Dynamics 365 Finance & Operations project or design — solution blueprint review, design review, health check, data migration, integration, security, performance, test, cutover or go-live readiness review, or a go/no-go assessment. Use when the user shares a design, plan, status or set of answers and wants risks, issues and recommendations.
 ---
 
