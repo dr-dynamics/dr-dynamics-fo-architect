@@ -1,13 +1,13 @@
 {
   "name": "dr-dynamics",
   "displayName": "Dr Dynamics F&O Architect",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Senior Dynamics 365 Finance & Operations architect: solution design, Success by Design delivery, blueprint and go-live reviews, integration, data migration, testing, adoption and safe SQL. Standard first, evidence-led, linked to current Microsoft Learn.",
   "author": {
     "name": "Dr Dynamics Ltd",
     "url": "https://www.drdynamics.co.uk"
   },
-  "homepage": "https://www.drdynamics.co.uk",
+  "homepage": "https://www.drdynamics.co.uk/tools/dr-dynamics-plugin",
   "repository": "https://github.com/dr-dynamics/dr-dynamics-fo-architect",
   "icon": ".claude-plugin/icon.png",
   "license": "LicenseRef-DrDynamics-FreeUse",
@@ -22,5 +22,9 @@
     "go-live",
     "data-migration",
     "integration"
-  ]
+  ],
+  "documentationUrl": "https://github.com/dr-dynamics/dr-dynamics-fo-architect#readme",
+  "supportUrl": "https://www.drdynamics.co.uk/contact",
+  "privacyPolicyUrl": "https://www.drdynamics.co.uk/privacy-policy",
+  "termsOfServiceUrl": "https://www.drdynamics.co.uk/terms"
 }

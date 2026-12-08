@@ -35,7 +35,8 @@ TEXT_SUFFIXES = {".md", ".json", ".txt", ".yaml", ".yml"}
 ALLOWED_SUFFIXES = TEXT_SUFFIXES | {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
 CLAUDE_KEYS = {"name", "displayName", "version", "description", "author", "homepage",
                "repository", "license", "keywords", "icon", "categories", "tags",
-               "contributors", "_comment", "$comment"}
+               "contributors", "_comment", "$comment",
+               "privacyPolicyUrl", "supportUrl", "termsOfServiceUrl", "documentationUrl"}
 
 errors = []
 
