@@ -34,6 +34,16 @@ Skills load by themselves when a request matches. To call one directly: `/dr-dyn
 /plugin install dr-dynamics@dr-dynamics
 ```
 
+**Upgrading from 1.0.0:** 1.1.0 renamed the plugin from `dr-dynamics-fo-architect` to `dr-dynamics`. An existing 1.0.0 install stops loading and reports `Plugin dr-dynamics-fo-architect not found in marketplace dr-dynamics`. Updating is not enough, because the old name no longer exists in the marketplace: remove it, then install the new name.
+
+```
+/plugin marketplace update dr-dynamics
+/plugin uninstall dr-dynamics-fo-architect@dr-dynamics
+/plugin install dr-dynamics@dr-dynamics
+```
+
+The same steps work from a terminal as `claude plugin marketplace update dr-dynamics`, `claude plugin uninstall ... -y` and `claude plugin install ...`. The old skill names `fo-architect`, `fo-solution-review` and `fo-sql` are replaced by `architect`, `review` and `sql`.
+
 ## What is not included
 
 This plugin does not contain or redistribute Microsoft documentation, the business process catalogue, or any Microsoft program materials. It contains the author's own method and checklists, and it links to Microsoft Learn for Microsoft's guidance. No customer data or customer-specific content is included.
