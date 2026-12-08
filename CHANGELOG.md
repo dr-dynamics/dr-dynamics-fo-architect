@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.3 — 2026-12-08
+
+- OpenAI listing metadata in plugin.json (`extensions.com.openai.interface`): subtitle, long description, category, website, support, privacy and terms URLs, icon, default prompts.
+
+## 1.1.2 — 2026-12-08
+
+- Display name shortened to "Dr Dynamics F&O Architect" (OpenAI limit: 30 characters).
+
 ## 1.1.1 — 2026-12-08
 
 - Answers start with the content, not by naming the skill in use.
