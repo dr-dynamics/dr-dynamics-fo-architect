@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 — 2026-12-08
+
+- Answers start with the content, not by naming the skill in use.
+- No country assumptions for law, tax, data protection, holidays or localisation: use the user's country, ask, or state the assumption.
+- AX 2012 upgrade route: first data upgrade in a cloud-hosted or VHD development environment (not UDE).
+
 ## 1.1.0 — 2026-12-08
 
 - **Breaking:** plugin renamed to `dr-dynamics`; skills renamed to `architect`, `review`, `sql` (commands `/dr-dynamics:architect` etc.). A 1.0.0 install stops loading under its old name and must be uninstalled before the new name is installed; see Upgrading from 1.0.0 in README.md.

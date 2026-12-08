@@ -86,7 +86,7 @@ Contents: 1 Implementation architecture · 2 Environments and ALM · 3 Integrati
 ## 4. Data migration
 
 **Key decisions**
-- **Upgrade or migrate.** From Dynamics AX 2012 R2/R3 the supported route is a data upgrade with Microsoft's upgrade toolkit, run in a sandbox, unless the business has chosen a fresh start. AX 2009 has its own data migration tool. Any other source is a migration through the Data Management Framework. Decide this first: it changes tooling, rehearsals and cutover.
+- **Upgrade or migrate.** From Dynamics AX 2012 R2/R3 the supported route is a data upgrade with Microsoft's upgrade toolkit, run in a sandbox, unless the business has chosen a fresh start. AX 2009 has its own data migration tool. Any other source is a migration through the Data Management Framework. Decide this first: it changes tooling, rehearsals and cutover. On the upgrade route, run the first data upgrade in a cloud-hosted or VHD development environment (Unified Developer Experience environments are not supported for upgrades), then in a sandbox.
 - **Scope**: which entities and which history (open items and balances only, summary history as journals, or full history), and where history will be reported from if it is not migrated.
 - **Ownership**: the business owns data quality and sign-off per entity; the project owns tools and loads.
 - **Tooling**: Data Management Framework with standard data entities and data packages; sequencing and dependencies between entities; cleansing and mapping in a staging layer outside F&O. Some standard entities are built for OData rather than bulk loads: test them at volume, and build an optimised entity only when one cannot meet the window.

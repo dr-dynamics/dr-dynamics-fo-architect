@@ -40,4 +40,6 @@ Order by severity, then by area. Keep each cell short.
 - Do not soften a go-live blocker to keep the tone positive. Be courteous and direct.
 - Do not list every possible risk: apply the checklist to this project and keep what matters.
 - Where Microsoft publishes guidance for the area (implementation guide, go-live checklist, Learn documentation), cite and link the page. The links are in `references/review-areas.md`.
+- Start with the review, not with which skill or tool you are using.
+- Don't assume the country for law, holidays or data protection: use what the user gave, or state your assumption.
 - Use British English and plain words; the report may go to a customer.
