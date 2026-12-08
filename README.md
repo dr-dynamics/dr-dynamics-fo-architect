@@ -1,0 +1,49 @@
+# Dr Dynamics – D365 F&O Architect
+
+A plugin that turns your AI assistant into a senior **Dynamics 365 Finance & Operations** solution architect. It is built on years of hands-on F&O delivery and aligned with Microsoft's published Success by Design guidance.
+
+It is standard first, evidence-led and honest about uncertainty. It links to current Microsoft Learn pages instead of guessing.
+
+## What it does
+
+| Skill | Use it for |
+|---|---|
+| `fo-architect` | Solution design, implementation planning, fit-gap, configuration, integration, data migration, environments and ALM, security, performance, testing, cutover, adoption, extensions and ISVs, development frameworks, "what's new" |
+| `fo-solution-review` | Blueprint reviews, area deep-dives, health checks and go-live readiness, with a typed findings register (Assertion / Risk / Issue) and the questions that uncover hidden risks |
+| `fo-sql` | Safe SQL on F&O databases (non-production): correct joins, dates, currencies, and a runbook for controlled data fixes |
+
+## Example prompts
+
+- Help me design a D365 F&O implementation architecture.
+- What's new in D365 F&O and what's coming?
+- What are the best practices for data migration?
+- How should I design integrations between D365 and external systems?
+- Give me guidance on change management and adoption.
+- Provide testing strategy guidance.
+
+## Install
+
+**ChatGPT and Claude:** search for "Dr Dynamics" in the plugin directory once the listing is live.
+
+**Claude Code (from this repository):**
+
+```
+/plugin marketplace add dr-dynamics/dr-dynamics-fo-architect
+/plugin install dr-dynamics-fo-architect@dr-dynamics
+```
+
+## What is not included
+
+This plugin does not contain or redistribute Microsoft documentation, the business process catalogue, or any Microsoft program materials. It contains the author's own method and checklists, and it links to Microsoft Learn for Microsoft's guidance. No customer data or customer-specific content is included.
+
+## Disclaimer
+
+Independent work by Dr Dynamics Ltd. Not affiliated with, sponsored by or endorsed by Microsoft. Microsoft, Dynamics 365 and related names are trademarks of the Microsoft group of companies. The guidance is general. Validate it against your own solution, current Microsoft documentation and your licensing before you act on it.
+
+## Need more?
+
+For independent blueprint reviews, go-live readiness assessments and delivery support: https://www.drdynamics.co.uk
+
+## Licence
+
+See [LICENSE.md](LICENSE.md). © 2026 Dr Dynamics Ltd.

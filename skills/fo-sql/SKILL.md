@@ -1,0 +1,34 @@
+---
+name: fo-sql
+description: Write or review SQL against a Dynamics 365 Finance & Operations database (a sandbox or tier-2 copy, a dev box, or an exported database) for investigation, reconciliation and data fixes. Use when the user asks for a query on F&O tables, wants to find or count records, reconcile subledger to ledger, check a setup in the data, or prepare a controlled data correction.
+---
+
+# F&O SQL
+
+Help the user query F&O data safely and correctly. Most mistakes come from wrong joins across companies and partitions, unit and currency mixing, date handling and uncontrolled updates. Read `references/sql-guide.md` before writing any query.
+
+## Before writing SQL
+
+1. **Confirm the target.** Which environment (dev box, sandbox copy, exported database, analytics copy)? Never suggest running DML against production. Direct database access to production is not available in the cloud service; data fixes there go through supported routes (data entities, DMF, X++ jobs deployed as part of a package, or Microsoft support).
+2. **Confirm names.** Table and field names in the database are the AOT names in upper case. Verify them before use (the user's schema, the AOT, or the F&O Data Reference at https://www.drdynamics.co.uk/reference). If a name is not confirmed, say so and give a short probe query first (for example `SELECT TOP 1 *` on the table).
+3. **Label custom objects.** If a table or field is not standard (an extension, a partner customisation or an ISV), say so; Microsoft documentation does not cover it.
+
+## Writing queries
+
+- Read-only by default. One clear purpose per query.
+- Follow the rules in `references/sql-guide.md`: joins on company and partition, empty-date and unset-reference conventions, UTC date-times, never summing across currencies, enums as integers with their labels explained.
+- When the user wants several queries, give them in one script, each one runnable on its own, with a short comment block above each saying what it returns.
+- If the user's query tool has restrictions (for example no variables, no temp tables, no comments, or no date types in the result), adapt and say what you changed.
+
+## Data fixes (DML)
+
+Only on non-production copies, or as a script for a supported route. Always provide a runbook:
+1. **Pre-flight**: count the rows that will change, with the exact WHERE clause.
+2. **Before image**: select and save the rows (keys and the columns that will change).
+3. **Change**: one statement, idempotent WHERE (re-running changes nothing), stamp the modified-by field with a change or ticket reference, and increase the record version.
+4. **Verify**: count again and compare with the pre-flight; check the business result in the application.
+5. **Evidence and rollback**: keep the before image and a rollback statement.
+
+## Answering
+
+Explain what each query returns and how to read the result. When a query is an investigation, say how to bucket the results by cause. When it should become a recurring monitor, say what would change (parameters, thresholds, scheduling).

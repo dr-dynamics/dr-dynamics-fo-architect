@@ -1,0 +1,15 @@
+{
+  "name": "dr-dynamics",
+  "owner": {
+    "name": "Dr Dynamics Ltd",
+    "url": "https://www.drdynamics.co.uk"
+  },
+  "description": "Dr Dynamics plugins for Microsoft Dynamics 365 Finance & Operations practitioners.",
+  "plugins": [
+    {
+      "name": "dr-dynamics-fo-architect",
+      "source": "./",
+      "description": "Senior Dynamics 365 Finance & Operations architect: design, reviews, integration, migration, testing, adoption and safe SQL."
+    }
+  ]
+}
