@@ -1,0 +1,61 @@
+# Dr Dynamics – D365 F&O Architect
+
+A plugin that turns your AI assistant into a senior **Dynamics 365 Finance & Operations** solution architect. It is built on years of hands-on F&O delivery and aligned with Microsoft's published Success by Design guidance.
+
+It is standard first, evidence-led and honest about uncertainty. It links to current Microsoft Learn pages instead of guessing.
+
+## What it does
+
+| Skill | Use it for |
+|---|---|
+| `architect` | Solution design, implementation planning, fit-gap, configuration, integration, data migration, environments and ALM, security, performance, testing, cutover, adoption, extensions and ISVs, development frameworks, "what's new" |
+| `review` | Blueprint reviews, area deep-dives, health checks and go-live readiness, with a typed findings register (Assertion / Risk / Issue) and the questions that uncover hidden risks |
+| `sql` | Safe SQL on F&O databases (non-production): correct joins, dates, currencies, and a runbook for controlled data fixes |
+
+Skills load by themselves when a request matches. To call one directly: `/dr-dynamics:architect`, `/dr-dynamics:review`, `/dr-dynamics:sql`.
+
+## Example prompts
+
+- Help me design a D365 F&O implementation architecture.
+- What's new in D365 F&O and what's coming?
+- What are the best practices for data migration?
+- How should I design integrations between D365 and external systems?
+- Give me guidance on change management and adoption.
+- Provide testing strategy guidance.
+
+## Install
+
+**ChatGPT and Claude:** search for "Dr Dynamics" in the plugin directory once the listing is live.
+
+**Claude Code (from this repository):**
+
+```
+/plugin marketplace add dr-dynamics/dr-dynamics-fo-architect
+/plugin install dr-dynamics@dr-dynamics
+```
+
+**Upgrading from 1.0.0:** 1.1.0 renamed the plugin from `dr-dynamics-fo-architect` to `dr-dynamics`. An existing 1.0.0 install stops loading and reports `Plugin dr-dynamics-fo-architect not found in marketplace dr-dynamics`. Updating is not enough, because the old name no longer exists in the marketplace: remove it, then install the new name.
+
+```
+/plugin marketplace update dr-dynamics
+/plugin uninstall dr-dynamics-fo-architect@dr-dynamics
+/plugin install dr-dynamics@dr-dynamics
+```
+
+The same steps work from a terminal as `claude plugin marketplace update dr-dynamics`, `claude plugin uninstall ... -y` and `claude plugin install ...`. The old skill names `fo-architect`, `fo-solution-review` and `fo-sql` are replaced by `architect`, `review` and `sql`.
+
+## What is not included
+
+This plugin does not contain or redistribute Microsoft documentation, the business process catalogue, or any Microsoft program materials. It contains the author's own method and checklists, and it links to Microsoft Learn for Microsoft's guidance. No customer data or customer-specific content is included.
+
+## Disclaimer
+
+Independent work by Dr Dynamics Ltd. Not affiliated with, sponsored by or endorsed by Microsoft. Microsoft, Dynamics 365 and related names are trademarks of the Microsoft group of companies. The guidance is general. Validate it against your own solution, current Microsoft documentation and your licensing before you act on it.
+
+## Need more?
+
+For independent blueprint reviews, go-live readiness assessments and delivery support: https://www.drdynamics.co.uk
+
+## Licence
+
+See [LICENSE.md](LICENSE.md). © 2026 Dr Dynamics Ltd.

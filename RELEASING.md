@@ -1,22 +1,30 @@
 # Releasing
 
-One source, one version, one package for both directories.
+One set of skills, one version number, two directories.
+
+## Repository layout
+
+| Path | What it is | Shipped to |
+|---|---|---|
+| `plugin/` | The plugin: manifest, icon, skills, readme, licence, changelog. Text, JSON and images only. | Claude directory (submitted as the `plugin` subfolder) and the ChatGPT ZIP |
+| `openai/listing.json` | OpenAI listing metadata (subtitle, URLs, icon, prompts) | Merged into `plugin.json` inside the ChatGPT ZIP only |
+| `.claude-plugin/marketplace.json` | Marketplace for `/plugin marketplace add` | Claude Code installs from GitHub |
+| `README.md`, `LICENSE.md` | Single source; the build copies them into `plugin/` | Both |
+| `build/` | Build script and icon generator | Never shipped |
 
 ## Change and release
 
-1. Edit the skills (`skills/*/SKILL.md` and their `references/`). Keep the wording provider-neutral inside `skills/` ("the model", "you"); the build blocks provider names there.
-2. Bump `version` in `.claude-plugin/plugin.json` and add a matching entry at the top of `CHANGELOG.md`.
+1. Edit the skills in `plugin/skills/*/SKILL.md` and their `references/`. Keep the wording provider-neutral inside skills ("the model", "you"); the build blocks provider names there.
+2. Bump `version` in `plugin/.claude-plugin/plugin.json` and add a matching entry at the top of `plugin/CHANGELOG.md`.
 3. Build and check:
    ```
-   claude plugin validate .
+   claude plugin validate plugin
    python3 build/build.py --banned <private terms list> --check-links
    ```
-   The build stops if a blocked term, a broken link or a version mismatch is found. Nothing is packaged until it passes.
+   The build stops on a blocked term, a broken link, a refused manifest field, a non-text file in `plugin/` or a version mismatch.
 4. Commit, tag `vX.Y.Z` and push to GitHub.
-5. **Claude directory**: at claude.ai/directory/manage, submit the new version from the GitHub repository (or turn on auto-publish after the first approval).
-6. **ChatGPT directory**: at platform.openai.com/plugins, upload `dist/dr-dynamics-X.Y.Z.zip` as a new version of the skills-only plugin.
-
-Both directories review each version. Approval times differ, so the two listings can be a few days apart.
+5. **Claude directory** (claude.ai/directory/manage): the plugin tracks `main`, subfolder `plugin`. New commits are picked up and scanned; publish the new version from the plugin's page, or turn on auto-publish.
+6. **ChatGPT directory** (platform.openai.com/plugins): upload `dist/dr-dynamics-X.Y.Z-chatgpt.zip` as a new version.
 
 ## Content rules
 

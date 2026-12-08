@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0 — 2026-12-08
+
+- Repository restructured for the Claude directory: the plugin now lives in `plugin/` (text, JSON and images only); OpenAI listing metadata moved to `openai/listing.json` and merged into the ChatGPT ZIP at build time. No change to the skills.
+
 ## 1.1.3 — 2026-12-08
 
 - OpenAI listing metadata in plugin.json (`extensions.com.openai.interface`): subtitle, long description, category, website, support, privacy and terms URLs, icon, default prompts.

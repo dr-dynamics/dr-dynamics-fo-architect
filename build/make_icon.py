@@ -42,4 +42,4 @@ img.paste(GREEN, mask=ImageChops.multiply(ring, top))
 img.paste(YELLOW, mask=ImageChops.multiply(ring, ImageChops.invert(top)))
 
 out = img.resize((1024, 1024), Image.LANCZOS)
-out.save(str(Path(__file__).resolve().parent.parent / ".claude-plugin" / "icon.png"), optimize=True)
+out.save(str(Path(__file__).resolve().parent.parent / "plugin" / ".claude-plugin" / "icon.png"), optimize=True)
