@@ -7,7 +7,7 @@
         "shortDescription": "D365 F&O architect & reviews",
         "longDescription": "A senior Dynamics 365 Finance & Operations solution architect inside your assistant. Design and plan: architecture, fit-gap, configuration, integration, data migration, environments and ALM, security, performance, testing, cutover, change management and adoption. Review: blueprint reviews, health checks and go-live readiness, with a findings register that types each finding as an Assertion, Risk or Issue, plus questions that help uncover what is still hidden. Query: guidance and example SQL for non-production F&O databases, covering company and partition joins, date and currency handling, and a runbook for controlled data fixes. Look up: live, read-only lookups in the public F&O Data Reference for standard tables, fields, data entities and enum values, at the version each result states, with a link to the reference page. It covers standard Microsoft objects only; custom and ISV objects are not in it, and names that are not found are flagged. Standard first: answers aim to separate standard features from extensions, flag anything unverified, and point to current Microsoft Learn pages so you can check. Guidance is general and should be validated against your own solution and current Microsoft documentation. Independent work by Dr Dynamics Ltd; not affiliated with or endorsed by Microsoft.",
         "developerName": "Dr Dynamics Ltd",
-        "category": "Productivity",
+        "category": "Business & Operations",
         "capabilities": [],
         "websiteURL": "https://www.drdynamics.co.uk/tools/dr-dynamics-plugin",
         "supportURL": "https://www.drdynamics.co.uk/contact",
@@ -42,7 +42,7 @@
               "description": "Find amount and currency fields on a large table (paged result).",
               "prompt": "List the fields of LedgerJournalTrans that hold amounts and currency.",
               "tools_triggered": "get_table",
-              "expected_behavior": "Reads all pages of LedgerJournalTrans and lists AmountCurDebit, AmountCurCredit, CurrencyCode and related exchange-rate fields, citing the reference page and version."
+              "expected_behavior": "Lists the LedgerJournalTrans fields AmountCurDebit, AmountCurCredit, CurrencyCode and related exchange-rate fields, citing the reference page and version."
             },
             {
               "description": "Get enum values with their stored integers.",
