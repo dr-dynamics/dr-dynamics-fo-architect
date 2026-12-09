@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.0 — 2026-12-09
+
+- **Live reference lookups.** The plugin now bundles a remote MCP server, `fo-reference` (`https://mcp.drdynamics.co.uk/mcp`), with read-only lookups in the public F&O Data Reference: `search_objects`, `get_table`, `get_entity`, `get_enum`, `find_entities_for_table`. It covers standard Microsoft objects only, at the version each result states (currently 10.0.49).
+- `architect` and `sql`: new "Live reference lookups" section. Look up tables, fields, data entities and enum values before naming them and cite the reference page; "not found" means not in the standard reference (may be custom, ISV or misspelt; closest names offered); null keys mean "not in the reference data", never "no keys". Without the tools, names stay marked Unverified.
+- `sql`: look up table fields before writing a query and take enum integers from `get_enum`; say so where a value has no integer.
+- `review`: no change.
+- ChatGPT ZIP: includes `.mcp.json`, referenced from `.codex-plugin/plugin.json` as `mcpServers`.
+
 ## 1.2.1 — 2026-12-08
 
 - Directory listing links in plugin.json: homepage (plugin page), documentation, support, privacy policy and terms of service.

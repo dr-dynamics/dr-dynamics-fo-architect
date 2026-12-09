@@ -13,6 +13,18 @@ Help the user query F&O data safely and correctly. Most mistakes come from wrong
 2. **Confirm names.** Table and field names in the database are the AOT names in upper case. Verify them before use (the user's schema, the AOT, or the F&O Data Reference at https://www.drdynamics.co.uk/reference). If a name is not confirmed, say so and give a short probe query first (for example `SELECT TOP 1 *` on the table).
 3. **Label custom objects.** If a table or field is not standard (an extension, a partner customisation or an ISV), say so; Microsoft documentation does not cover it.
 
+## Live reference lookups
+
+When the F&O Data Reference tools are available (`search_objects`, `get_table`, `get_entity`, `get_enum`, `find_entities_for_table`):
+
+- Look up every table, field, data entity and enum value before you name it in an answer. Cite the page URL the tool returns, and state the version the result shows.
+- **Before writing a query**, call `get_table` for each table you use and take field names from the result. For every enum in a WHERE clause, CASE or join, call `get_enum` and use the integer values it returns. Where an enum value has no integer in the result, say so, and give a probe query to find it (for example `SELECT DISTINCT` on the column in a sandbox) instead of guessing the number.
+- **Not found** means the name is not in the standard reference at that version. Say it may be custom, ISV or misspelt, and offer the closest names the tool returns. For a field that is missing from a table the tool does find, say "not found" in those words and offer the closest field names from that table's field list (similar spelling or meaning), with the table's page URL.
+- System fields (`RECID`, `RECVERSION`, `DATAAREAID`, `PARTITION`, and `CREATEDDATETIME`, `CREATEDBY`, `MODIFIEDDATETIME`, `MODIFIEDBY` where the table turns them on) are often missing from the field list. A missing system field does not prove the column is absent: say it is unconfirmed and give a probe query.
+- Keys returned as null mean "not in the reference data". They never mean the table has no keys. Say the keys could not be confirmed and check them in the AOT or the database before relying on them for joins.
+
+When the tools are not available, follow step 2 above: mark the names **Unverified**, say how to check them, and start with a probe query.
+
 ## Writing queries
 
 - Read-only by default. One clear purpose per query.

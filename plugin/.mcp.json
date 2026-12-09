@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "fo-reference": {
+      "type": "http",
+      "url": "https://mcp.drdynamics.co.uk/mcp"
+    }
+  }
+}

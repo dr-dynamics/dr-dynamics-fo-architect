@@ -10,7 +10,13 @@ It is standard first, evidence-led and honest about uncertainty. It links to cur
 |---|---|
 | `architect` | Solution design, implementation planning, fit-gap, configuration, integration, data migration, environments and ALM, security, performance, testing, cutover, adoption, extensions and ISVs, development frameworks, "what's new" |
 | `review` | Blueprint reviews, area deep-dives, health checks and go-live readiness, with a typed findings register (Assertion / Risk / Issue) and the questions that uncover hidden risks |
-| `sql` | Safe SQL on F&O databases (non-production): correct joins, dates, currencies, and a runbook for controlled data fixes |
+| `sql` | Safe SQL on F&O databases (non-production): table fields and enum integers looked up in the F&O Data Reference, correct joins, dates, currencies, and a runbook for controlled data fixes |
+
+### Live lookups in the F&O Data Reference
+
+The plugin includes a connection to the public [F&O Data Reference](https://www.drdynamics.co.uk/reference) (`fo-reference`, `https://mcp.drdynamics.co.uk/mcp`). With it, `architect` and `sql` can look up standard tables, fields, data entities and enum values (including enum integers for SQL) before naming them, and link to the reference page for each one.
+
+The reference covers standard Microsoft objects only, at the version each result states (currently 10.0.49). It has no custom, ISV or customer objects and no data from any environment, and the lookups are read-only. A name that is not found may be custom, ISV or misspelt; the closest standard names are offered. If the connection is not available, names are marked Unverified, as before.
 
 Skills load by themselves when a request matches. To call one directly: `/dr-dynamics:architect`, `/dr-dynamics:review`, `/dr-dynamics:sql`.
 

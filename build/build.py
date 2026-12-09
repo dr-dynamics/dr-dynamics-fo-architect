@@ -4,6 +4,10 @@
 Layout:
   plugin/                 the plugin itself (text, JSON and images only).
                           The Claude directory is pointed at this folder.
+  plugin/.mcp.json        the bundled remote MCP server (F&O Data Reference):
+                          https only, host MCP_HOST. Written to the ChatGPT ZIP
+                          in the Codex form (url only) and referenced from
+                          .codex-plugin/plugin.json as mcpServers.
   openai/listing.json     OpenAI listing metadata, merged into plugin.json
                           as extensions.com.openai for the ChatGPT ZIP only.
   README.md, LICENSE.md   single source; copied into plugin/ by this script.
@@ -24,11 +28,14 @@ import sys
 import urllib.request
 import zipfile
 from pathlib import Path
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugin"
 MANIFEST = PLUGIN / ".claude-plugin" / "plugin.json"
 LISTING = ROOT / "openai" / "listing.json"
+MCP = PLUGIN / ".mcp.json"
+MCP_HOST = "mcp.drdynamics.co.uk"
 SYNCED = ["README.md", "LICENSE.md"]
 PROVIDER_WORDS = r"\b(Claude|Anthropic|ChatGPT|OpenAI|Codex|Cowork)\b"
 TEXT_SUFFIXES = {".md", ".json", ".txt", ".yaml", ".yml"}
@@ -62,6 +69,54 @@ def check_plugin_folder():
             errors.append(f"plugin/{rel}: starts with #!")
         if rel.name.lower() in {"claude.md", "claude.local.md", "agents.md"}:
             errors.append(f"plugin/{rel}: not allowed in the plugin folder")
+        if rel.name.lower() in {".mcp.json", "mcp.json", ".app.json"} and f != MCP:
+            errors.append(f"plugin/{rel}: MCP or app config is only allowed as plugin/.mcp.json")
+
+
+def check_mcp():
+    """plugin/.mcp.json: remote http servers only, https, host MCP_HOST, no headers."""
+    if not MCP.exists():
+        errors.append("plugin/.mcp.json is missing")
+        return None
+    try:
+        cfg = json.loads(MCP.read_text(encoding="utf-8"))
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"plugin/.mcp.json does not parse: {e}")
+        return None
+    servers = cfg.get("mcpServers") if isinstance(cfg, dict) else None
+    if not isinstance(servers, dict) or set(cfg) != {"mcpServers"} or not servers:
+        errors.append("plugin/.mcp.json: must hold only a non-empty mcpServers object")
+        return None
+    for name, s in servers.items():
+        where = f"plugin/.mcp.json: server {name!r}"
+        if not isinstance(s, dict):
+            errors.append(f"{where}: must be an object")
+            continue
+        extra = set(s) - {"type", "url"}
+        if extra:
+            errors.append(f"{where}: only type and url are allowed (found {sorted(extra)})")
+        if s.get("type") != "http":
+            errors.append(f'{where}: type must be "http"')
+        u = urlparse(str(s.get("url", "")))
+        if u.scheme != "https":
+            errors.append(f"{where}: url must use https")
+        if u.hostname != MCP_HOST or u.port not in (None, 443) or u.username or u.password:
+            errors.append(f"{where}: url host must be {MCP_HOST}")
+    return cfg
+
+
+def check_mcp_endpoint(url):
+    """An MCP endpoint answers POST, not GET: send an initialize request."""
+    body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {
+        "protocolVersion": "2025-06-18", "capabilities": {},
+        "clientInfo": {"name": "build-link-check", "version": "1"}}}).encode()
+    req = urllib.request.Request(url, data=body, method="POST", headers={
+        "Content-Type": "application/json", "Accept": "application/json, text/event-stream",
+        "User-Agent": "Mozilla/5.0 (link check)"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        text = r.read().decode("utf-8", "replace")
+    if '"serverInfo"' not in text:
+        raise ValueError("no MCP initialize result")
 
 
 def check_manifest():
@@ -159,6 +214,9 @@ def check_links():
     for u in sorted(urls):
         u = u.rstrip(".,;")
         try:
+            if urlparse(u).hostname == MCP_HOST:
+                check_mcp_endpoint(u)
+                continue
             req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (link check)"})
             with urllib.request.urlopen(req, timeout=20) as r:
                 status = r.status
@@ -169,7 +227,7 @@ def check_links():
     print(f"Link check: {len(urls)} URLs")
 
 
-def package_openai(m, extensions):
+def package_openai(m, extensions, mcp):
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
     out = dist / f"{m['name']}-{m['version']}-chatgpt.zip"
@@ -180,11 +238,18 @@ def package_openai(m, extensions):
              "author": m.get("author", {}), "homepage": m.get("homepage", ""),
              "repository": m.get("repository", ""), "license": m.get("license", ""),
              "keywords": m.get("keywords", []), "skills": "./skills/", "interface": iface}
+    codex_mcp = None
+    if mcp:
+        codex["mcpServers"] = "./.mcp.json"
+        # Codex form of the MCP config: a url per server, no transport type
+        codex_mcp = {"mcpServers": {n: {"url": s["url"]} for n, s in mcp["mcpServers"].items()}}
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for f in plugin_files():
             arc = Path(m["name"]) / f.relative_to(PLUGIN)
             if f == MANIFEST:
                 z.writestr(str(arc), json.dumps(merged, ensure_ascii=False, indent=2) + "\n")
+            elif f == MCP and codex_mcp:
+                z.writestr(str(arc), json.dumps(codex_mcp, ensure_ascii=False, indent=2) + "\n")
             else:
                 z.write(f, arc)
         # OpenAI's own manifest, so the portal uses our listing fields instead of generated defaults
@@ -202,6 +267,7 @@ def main():
     sync_shared()
     check_plugin_folder()
     m = check_manifest()
+    mcp = check_mcp()
     ext = check_listing()
     check_skills()
     if a.banned:
@@ -216,7 +282,7 @@ def main():
             print("ERROR:", e)
         print(f"\nFAILED with {len(errors)} error(s). Nothing packaged.")
         sys.exit(1)
-    out, sha = package_openai(m, ext)
+    out, sha = package_openai(m, ext, mcp)
     print(f"\nOK  Claude: push to GitHub (the directory reads plugin/)")
     print(f"OK  ChatGPT: {out.relative_to(ROOT)}\nsha256 {sha}")
 
