@@ -175,6 +175,11 @@ def package_openai(m, extensions):
     out = dist / f"{m['name']}-{m['version']}-chatgpt.zip"
     merged = dict(m)
     merged["extensions"] = extensions
+    iface = extensions["com.openai"]["interface"]
+    codex = {"name": m["name"], "version": m["version"], "description": m["description"],
+             "author": m.get("author", {}), "homepage": m.get("homepage", ""),
+             "repository": m.get("repository", ""), "license": m.get("license", ""),
+             "keywords": m.get("keywords", []), "skills": "./skills/", "interface": iface}
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for f in plugin_files():
             arc = Path(m["name"]) / f.relative_to(PLUGIN)
@@ -182,6 +187,9 @@ def package_openai(m, extensions):
                 z.writestr(str(arc), json.dumps(merged, ensure_ascii=False, indent=2) + "\n")
             else:
                 z.write(f, arc)
+        # OpenAI's own manifest, so the portal uses our listing fields instead of generated defaults
+        z.writestr(str(Path(m["name"]) / ".codex-plugin" / "plugin.json"),
+                   json.dumps(codex, ensure_ascii=False, indent=2) + "\n")
     return out, hashlib.sha256(out.read_bytes()).hexdigest()
 
 
