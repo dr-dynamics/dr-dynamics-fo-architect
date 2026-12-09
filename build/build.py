@@ -6,10 +6,13 @@ Layout:
                           The Claude directory is pointed at this folder.
   plugin/.mcp.json        the bundled remote MCP server (F&O Data Reference):
                           https only, host MCP_HOST. Written to the ChatGPT ZIP
-                          in the Codex form (url only) and referenced from
+                          in the OpenAI form (streamable-http, auth none, no
+                          $schema) and referenced from
                           .codex-plugin/plugin.json as mcpServers.
   openai/listing.json     OpenAI listing metadata, merged into plugin.json
-                          as extensions.com.openai for the ChatGPT ZIP only.
+                          as interface, and everything else under com.openai
+                          (review test cases, commerce) as extensions.com.openai,
+                          for the ChatGPT ZIP only.
   README.md, LICENSE.md   single source; copied into plugin/ by this script.
   build/                  this script and the icon generator (never shipped).
 
@@ -158,6 +161,14 @@ def check_listing():
             errors.append(f"openai/listing.json: {k} file not found in plugin/")
     if any(len(p) > 128 for p in iface.get("defaultPrompt", [])):
         errors.append("openai/listing.json: a defaultPrompt is over 128 characters")
+    rv = lj["extensions"]["com.openai"].get("review")
+    if rv is not None:
+        tc = rv.get("test_cases", {})
+        if len(tc.get("positive", [])) != 5 or len(tc.get("negative", [])) != 3:
+            errors.append("openai/listing.json: review needs 5 positive and 3 negative test cases")
+        for t in tc.get("positive", []):
+            if not all(t.get(k) for k in ("description", "prompt", "tools_triggered", "expected_behavior")):
+                errors.append("openai/listing.json: a positive test case is missing a field")
     return lj["extensions"]
 
 
@@ -238,11 +249,16 @@ def package_openai(m, extensions, mcp):
              "author": m.get("author", {}), "homepage": m.get("homepage", ""),
              "repository": m.get("repository", ""), "license": m.get("license", ""),
              "keywords": m.get("keywords", []), "skills": "./skills/", "interface": iface}
+    extra = {k: v for k, v in extensions["com.openai"].items() if k != "interface"}
+    if extra:  # review details (test cases) and other OpenAI settings belong under extensions
+        codex["extensions"] = {"com.openai": extra}
     codex_mcp = None
     if mcp:
         codex["mcpServers"] = "./.mcp.json"
-        # Codex form of the MCP config: a url per server, no transport type
-        codex_mcp = {"mcpServers": {n: {"url": s["url"]} for n, s in mcp["mcpServers"].items()}}
+        # OpenAI form: streamable-http, with the auth type the portal requires (public server, no sign-in).
+        codex_mcp = {"mcpServers": {n: {"type": "streamable-http", "url": s["url"],
+                                        "extensions": {"com.openai": {"auth": {"type": "none"}}}}
+                                    for n, s in mcp["mcpServers"].items()}}
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for f in plugin_files():
             arc = Path(m["name"]) / f.relative_to(PLUGIN)

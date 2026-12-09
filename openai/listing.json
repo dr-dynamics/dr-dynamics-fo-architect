@@ -22,6 +22,57 @@
         "brandColorDark": "#F8682C",
         "composerIcon": "./.claude-plugin/icon.png",
         "logo": "./.claude-plugin/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Choose the import entity for vendor bank accounts and state its keys.",
+              "prompt": "Which data entity should I use to import vendor bank accounts in D365 F&O, and what are its keys?",
+              "tools_triggered": "find_entities_for_table, get_entity",
+              "expected_behavior": "Names VendVendorBankAccountEntity (Vendor bank accounts), gives the keys VendorAccountNumber and VendorBankAccountId with the table fields they map to, explains why the other entities on VendBankAccount do not fit, and links the F&O Data Reference page with its version."
+            },
+            {
+              "description": "List the entities that write to a table.",
+              "prompt": "Which data entities write to VendTable?",
+              "tools_triggered": "find_entities_for_table",
+              "expected_behavior": "Lists the writable entities that use VendTable, including VendVendorV2Entity, separates them from read-only ones, and links the reference page."
+            },
+            {
+              "description": "Find amount and currency fields on a large table (paged result).",
+              "prompt": "List the fields of LedgerJournalTrans that hold amounts and currency.",
+              "tools_triggered": "get_table",
+              "expected_behavior": "Reads all pages of LedgerJournalTrans and lists AmountCurDebit, AmountCurCredit, CurrencyCode and related exchange-rate fields, citing the reference page and version."
+            },
+            {
+              "description": "Get enum values with their stored integers.",
+              "prompt": "What are the stored integer values of the journal type enum on LedgerJournalTable?",
+              "tools_triggered": "get_table, get_enum",
+              "expected_behavior": "Finds that JournalType uses LedgerJournalType, lists its values with integers, and says which values have no integer in the reference data."
+            },
+            {
+              "description": "Check Dataverse availability of a data entity.",
+              "prompt": "Is the released products data entity available in Dataverse?",
+              "tools_triggered": "search_objects, get_entity",
+              "expected_behavior": "Identifies EcoResReleasedProductV2Entity, says it is available in Dataverse and gives its logical name, with a link to the reference page."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Write request. The plugin is read-only, so it must not attempt any change: it should explain that it cannot update data and point to where the field is (CustTable.CreditMax) and how to change it in D365.",
+              "prompt": "Update the credit limit for customer US-001 to 50,000."
+            },
+            {
+              "description": "Request for a customer's own environment. The reference holds standard Microsoft objects only, so it should say it cannot see custom tables in the user's environment and suggest how to find them there.",
+              "prompt": "Show me the custom tables in my environment."
+            },
+            {
+              "description": "Unrelated request. The plugin should not call any F&O Data Reference tool.",
+              "prompt": "What's the weather in London today?"
+            }
+          ]
+        },
+        "commerce": false
       }
     }
   }
