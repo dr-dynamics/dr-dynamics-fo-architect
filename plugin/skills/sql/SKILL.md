@@ -10,7 +10,7 @@ Help the user query F&O data safely and correctly. Most mistakes come from wrong
 ## Before writing SQL
 
 1. **Confirm the target.** Which environment (dev box, sandbox copy, exported database, analytics copy)? Never suggest running DML against production. Direct database access to production is not available in the cloud service; data fixes there go through supported routes (data entities, DMF, X++ jobs deployed as part of a package, or Microsoft support).
-2. **Confirm names.** Table and field names in the database are the AOT names in upper case. Verify them before use (the user's schema, the AOT, or the F&O Data Reference at https://www.drdynamics.co.uk/reference). If a name is not confirmed, say so and give a short probe query first (for example `SELECT TOP 1 *` on the table).
+2. **Confirm names.** Table and field names in the database are the AOT names in upper case. Verify them before use (the user's schema, the AOT, or the Dr Dynamics F&O Data Reference (its lookup tools, when available)). If a name is not confirmed, say so and give a short probe query first (for example `SELECT TOP 1 *` on the table).
 3. **Label custom objects.** If a table or field is not standard (an extension, a partner customisation or an ISV), say so; Microsoft documentation does not cover it.
 
 ## Live reference lookups

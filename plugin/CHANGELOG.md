@@ -1,26 +1,28 @@
 # Changelog
 
-## 2.0.0 — 2026-12-09
+## 2.0.0 — 2026-12-10
 
-- **Live reference lookups.** The plugin now bundles a remote MCP server, `fo-reference` (`https://mcp.drdynamics.co.uk/mcp`), with read-only lookups in the public F&O Data Reference: `search_objects`, `get_table`, `get_entity`, `get_enum`, `find_entities_for_table`. It covers standard Microsoft objects only, at the version each result states (currently 10.0.49).
-- `architect` and `sql`: new "Live reference lookups" section. Look up tables, fields, data entities and enum values before naming them and cite the reference page; "not found" means not in the standard reference (may be custom, ISV or misspelt; closest names offered); null keys mean "not in the reference data", never "no keys". Without the tools, names stay marked Unverified.
-- `sql`: look up table fields before writing a query and take enum integers from `get_enum`; say so where a value has no integer.
+- **Live reference lookups.** The plugin now connects to a remote, read-only lookup service for the public F&O Data Reference by Dr Dynamics, with five lookups: search objects, get a table, get a data entity, get an enum, and find the data entities for a table. It covers standard Microsoft objects only, at the version each result states (currently 10.0.49).
+- `architect` and `sql`: new "Live reference lookups" section. Look up tables, fields, data entities and enum values before naming them and cite the reference page; "not found" means not in the standard reference (may be custom, ISV or misspelt; closest names offered); null keys mean "not in the reference data", never "no keys". Without the lookups, names stay marked Unverified.
+- `sql`: look up table fields before writing a query and take enum integers from the enum lookup; say so where a value has no integer.
 - `architect`: description now also covers checking F&O objects (is a table, field, entity or enum value standard; which entity loads a table; its keys and fields), so those questions load the skill. A field missing from a table that is found is reported as not found, with the closest field names from that table.
 - `sql`: system fields (RECID, DATAAREAID, CREATEDDATETIME and similar) may be missing from the reference field list; their absence is reported as unconfirmed, with a probe query.
-- `review`: no change.
-- ChatGPT ZIP: includes `.mcp.json`, referenced from `.codex-plugin/plugin.json` as `mcpServers`.
+- Skills and references no longer contain web addresses. Microsoft Learn sources are listed by their exact page titles; the model searches Microsoft Learn for the title and cites the link it finds.
+- The plugin readme is now a short description of the plugin, its skills, the lookups and the support and privacy pages. Setup instructions live in the repository readme only.
+- `review`: references list Microsoft Learn pages by title; no change to the review method.
+- ChatGPT package: includes the lookup connection.
 
 ## 1.2.1 — 2026-12-08
 
-- Directory listing links in plugin.json: homepage (plugin page), documentation, support, privacy policy and terms of service.
+- Directory listing links in the plugin manifest: plugin page, documentation, support, privacy policy and terms of service.
 
 ## 1.2.0 — 2026-12-08
 
-- Repository restructured for the Claude directory: the plugin now lives in `plugin/` (text, JSON and images only); OpenAI listing metadata moved to `openai/listing.json` and merged into the ChatGPT ZIP at build time. No change to the skills.
+- Repository restructured for the Claude directory: the plugin now lives in its own folder (text, JSON and images only); OpenAI listing metadata moved to a separate file and merged into the ChatGPT package at build time. No change to the skills.
 
 ## 1.1.3 — 2026-12-08
 
-- OpenAI listing metadata in plugin.json (`extensions.com.openai.interface`): subtitle, long description, category, website, support, privacy and terms URLs, icon, default prompts.
+- OpenAI listing metadata in the plugin manifest: subtitle, long description, category, website, support, privacy and terms links, icon, default prompts.
 
 ## 1.1.2 — 2026-12-08
 
@@ -34,7 +36,7 @@
 
 ## 1.1.0 — 2026-12-08
 
-- **Breaking:** plugin renamed to `dr-dynamics`; skills renamed to `architect`, `review`, `sql` (commands `/dr-dynamics:architect` etc.). A 1.0.0 install stops loading under its old name and must be uninstalled before the new name is installed; see Upgrading from 1.0.0 in README.md.
+- **Breaking:** plugin renamed to `dr-dynamics`; skills renamed to `architect`, `review`, `sql`. A 1.0.0 install stops loading under its old name and must be removed before the new name is added; the repository readme explains how.
 - `architect`: answers end with a short Sources list of Microsoft Learn pages; check Learn before marking a fact Unverified; flag approach-changing questions up front.
 - Data migration playbook: upgrade vs migration decision, sandbox-to-production database copy for the final load, performance levers, personal data in staging.
 - Cutover playbook: where the final load runs.

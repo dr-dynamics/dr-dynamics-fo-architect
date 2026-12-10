@@ -87,8 +87,8 @@ Checklists by review type. Each line is something to confirm; a "no" or "unknown
 
 ## Microsoft guidance to cite
 
-- Implementation guidance (Success by Design): https://learn.microsoft.com/dynamics365/guidance/implementation-guide/overview
-- Prepare to go live: https://learn.microsoft.com/dynamics365/guidance/implementation-guide/prepare-to-go-live
-- Go-live checklist: https://learn.microsoft.com/dynamics365/guidance/implementation-guide/prepare-go-live-checklist
-- Prepare for go-live (finance and operations): https://learn.microsoft.com/dynamics365/fin-ops-core/fin-ops/imp-lifecycle/prepare-go-live
-- Business process catalogue: https://learn.microsoft.com/dynamics365/guidance/business-processes/about
+- Implementation guidance (Success by Design): "What is the Dynamics 365 implementation guide?"
+- Prepare to go live: "Prepare to go live"
+- Go-live checklist: "Use the go-live checklist to make sure your solution is ready for go-live"
+- Prepare for go-live (finance and operations): "Prepare for go-live"
+- Business process catalogue: "Introduction to the business process catalog for Dynamics 365 apps and services"

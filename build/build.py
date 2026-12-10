@@ -13,7 +13,9 @@ Layout:
                           as interface, and everything else under com.openai
                           (review test cases, commerce) as extensions.com.openai,
                           for the ChatGPT ZIP only.
-  README.md, LICENSE.md   single source; copied into plugin/ by this script.
+  LICENSE.md              single source; copied into plugin/ by this script.
+                          plugin/README.md is its own short file (no setup
+                          steps); the full install guide is the root README.md.
   build/                  this script and the icon generator (never shipped).
 
 Usage (from the repository root):
@@ -39,7 +41,30 @@ MANIFEST = PLUGIN / ".claude-plugin" / "plugin.json"
 LISTING = ROOT / "openai" / "listing.json"
 MCP = PLUGIN / ".mcp.json"
 MCP_HOST = "mcp.drdynamics.co.uk"
-SYNCED = ["README.md", "LICENSE.md"]
+SYNCED = ["LICENSE.md"]
+# Claude directory content policy for plugin/ (see check_directory_policy).
+POLICY_EXEMPT = {"README.md", "CHANGELOG.md", "LICENSE.md"}
+LINK_FIELDS = {"url", "homepage", "repository", "documentationUrl", "supportUrl",
+               "privacyPolicyUrl", "termsOfServiceUrl"}
+TLDS = r"(?:com|net|org|io|ai|dev|app|ms|info|biz|co|us|eu|uk|de|fr|nl|ie|au|ca|gov|edu)"
+POLICY_RULES = [
+    ("web address", re.compile(r"https?://|\bwww\.", re.I)),
+    ("email address", re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")),
+    ("bare domain", re.compile(r"(?<![\w./-])(?:[a-z0-9-]+\.)+" + TLDS + r"(?:\." + TLDS + r")?(?![\w-])", re.I)),
+    ("package manager or download command",
+     re.compile(r"\b(?:npm|npx|pip|curl|wget|brew|winget)\b|\bgit\s+clone\b", re.I)),
+    ("$VARIABLE", re.compile(r"\$[A-Z][A-Z0-9_]*\b")),
+    ("settings or credentials file name",
+     re.compile(r"(?<![\w-])(?:\.mcp\.json|plugin\.json|settings\.json|\.env)(?![\w-])", re.I)),
+]
+# README, CHANGELOG and LICENSE may hold web addresses, but must not name these
+# files or fields, or carry install commands.
+EXEMPT_RULES = [
+    ("names a manifest or settings file or field",
+     re.compile(r"(?<![\w-])(?:\.mcp\.json|plugin\.json|settings\.json|\.env|mcpServers|\.codex-plugin)(?![\w-])", re.I)),
+    ("install command",
+     re.compile(r"(?:^|[\s`(])/plugin\b|\bclaude\s+plugin\b|\b(?:npm|npx|pip|curl|wget|brew|winget)\b|\bgit\s+clone\b|\$[A-Z][A-Z0-9_]*\b", re.I)),
+]
 PROVIDER_WORDS = r"\b(Claude|Anthropic|ChatGPT|OpenAI|Codex|Cowork)\b"
 TEXT_SUFFIXES = {".md", ".json", ".txt", ".yaml", ".yml"}
 ALLOWED_SUFFIXES = TEXT_SUFFIXES | {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
@@ -198,6 +223,46 @@ def check_skills():
                     errors.append(f"{f.relative_to(ROOT)}:{n}: provider-specific word in a skill")
 
 
+def _json_strings(node, key=None, path=""):
+    """Yield (path, text) for every key and string value, skipping link fields' values."""
+    if isinstance(node, dict):
+        for k, v in node.items():
+            yield f"{path}.{k}", k
+            yield from _json_strings(v, k, f"{path}.{k}")
+    elif isinstance(node, list):
+        for i, v in enumerate(node):
+            yield from _json_strings(v, key, f"{path}[{i}]")
+    elif isinstance(node, str) and key not in LINK_FIELDS:
+        yield path, node
+
+
+def check_directory_policy():
+    """Claude directory: no web addresses, emails, install/download commands, $VARS or
+    settings file names anywhere in plugin/, except web addresses in README, CHANGELOG,
+    LICENSE and the link fields of the manifests."""
+    for f in plugin_files():
+        if f.suffix not in TEXT_SUFFIXES:
+            continue
+        rel = f"plugin/{f.relative_to(PLUGIN).as_posix()}"
+        text = f.read_text(encoding="utf-8")
+        if f.parent == PLUGIN and f.name in POLICY_EXEMPT:
+            for n, line in enumerate(text.splitlines(), 1):
+                for what, rx in EXEMPT_RULES:
+                    hit = rx.search(line)
+                    if hit:
+                        errors.append(f"{rel}:{n}: {what}: {hit.group(0).strip()!r}")
+            continue
+        if f.suffix == ".json":
+            items = list(_json_strings(json.loads(text)))
+        else:
+            items = [(f":{n}", line) for n, line in enumerate(text.splitlines(), 1)]
+        for where, s in items:
+            for what, rx in POLICY_RULES:
+                hit = rx.search(s)
+                if hit:
+                    errors.append(f"{rel}{where}: {what}: {hit.group(0)!r}")
+
+
 def scanned_files():
     files = [f for f in plugin_files() if f.suffix in TEXT_SUFFIXES]
     files += [LISTING, ROOT / ".claude-plugin" / "marketplace.json"]
@@ -286,6 +351,7 @@ def main():
     mcp = check_mcp()
     ext = check_listing()
     check_skills()
+    check_directory_policy()
     if a.banned:
         print(f"Blocked-terms scan: {check_banned(a.banned)} terms checked")
     else:

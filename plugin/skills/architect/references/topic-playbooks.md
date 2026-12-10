@@ -1,6 +1,6 @@
 # Topic playbooks
 
-One section per area. Each gives the decisions that matter, the red flags to probe, and the questions to ask the team. These are a practitioner's checklists, not Microsoft text; for Microsoft's own guidance follow the links in `microsoft-sources.md`.
+One section per area. Each gives the decisions that matter, the red flags to probe, and the questions to ask the team. These are a practitioner's checklists, not Microsoft text; for Microsoft's own guidance see the pages listed in `microsoft-sources.md`.
 
 Contents: 1 Implementation architecture · 2 Environments and ALM · 3 Integration · 4 Data migration · 5 Security and compliance · 6 Performance · 7 Testing · 8 Cutover and go-live · 9 Post go-live and support · 10 Change management and adoption · 11 Finance design · 12 Extensions and ISVs · 13 Reporting and analytics
 
@@ -121,11 +121,11 @@ Contents: 1 Implementation architecture · 2 Environments and ALM · 3 Integrati
 - What is the rollback point if migration fails during cutover?
 
 **Microsoft guidance**
-- Optimize data migration: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/sysadmin/optimize-data-migration
-- Data management in the implementation guide: https://learn.microsoft.com/dynamics365/guidance/implementation-guide/data-management-product-specific-fo
-- Copy a sandbox database to production (golden configuration promotion): https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/database/dbmovement-scenario-goldenconfig
-- Importing vouchers with the general journal entity: https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/data-entities/tips-tricks-import-general-journal-entity
-- Upgrade from AX 2012 (cutover): https://learn.microsoft.com/dynamics365/fin-ops-core/dev-itpro/migration-upgrade/2012-upgrade-cutover
+- Optimize data migration: "Optimize data migration for finance and operations apps"
+- Data management in the implementation guide: "Manage data in finance and operations apps"
+- Copy a sandbox database to production (golden configuration promotion): "Golden configuration promotion"
+- Importing vouchers with the general journal entity: "Importing vouchers by using the General journal entity"
+- Upgrade from AX 2012 (cutover): "Upgrade from AX 2012 - Go live (Cutover)"
 
 ---
 
