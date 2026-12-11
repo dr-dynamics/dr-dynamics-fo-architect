@@ -227,6 +227,9 @@ def check_skills():
             errors.append(f"{s.relative_to(ROOT)}: frontmatter name must equal folder name")
         if not desc or not desc.group(1).strip() or len(desc.group(1)) > 1024:
             errors.append(f"{s.relative_to(ROOT)}: description missing or over 1024 characters")
+        elif not desc.group(1).strip()[0] in "'\"" and re.search(r": |\s#", desc.group(1)):
+            # an unquoted ": " or " #" breaks YAML: the skill would load with no description
+            errors.append(f"{s.relative_to(ROOT)}: description has ': ' or ' #' without quotes (YAML will not parse)")
         for ref in re.findall(r"`(references/[^`]+)`", text):
             if not (s.parent / ref).exists():
                 errors.append(f"{s.relative_to(ROOT)}: missing {ref}")
