@@ -9,7 +9,7 @@ Contents: 1 Implementation architecture · 2 Environments and ALM · 3 Integrati
 ## 1. Implementation architecture and solution design
 
 **Key decisions**
-- Scope by end-to-end process (record to report, order to cash, source to pay, and so on), not by module. Use Microsoft's business process catalogue as the baseline and mark each process: standard / configure / extend / ISV / out of scope. The end-to-end scenarios and their catalog IDs are in `learn-map.md`; look the processes below them up live on Learn.
+- Scope by end-to-end process (record to report, order to cash, source to pay, and so on), not by module. Use Microsoft's business process catalogue as the baseline and mark each process: standard / configure / extend / ISV / out of scope. The end-to-end scenarios and their catalog IDs are in the map in `microsoft-sources.md`; look the processes below them up live on Learn.
 - Legal-entity model and what is shared (global address book, shared products, centralised payments, intercompany).
 - Rollout strategy: big bang vs phased by country, entity or process; template-and-rollout for multi-country.
 - Where each master-data domain is mastered and how it flows.

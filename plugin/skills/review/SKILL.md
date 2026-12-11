@@ -39,7 +39,7 @@ Order by severity, then by area. Keep each cell short.
 - Do not invent facts about the project. Separate what the evidence shows from what you assume.
 - Do not soften a go-live blocker to keep the tone positive. Be courteous and direct.
 - Do not list every possible risk: apply the checklist to this project and keep what matters.
-- Where Microsoft publishes guidance for the area (implementation guide, go-live checklist, Learn documentation), cite and link the page. Page titles are in `references/review-areas.md`; the Success by Design chapters, the three review types and the business process catalog end-to-end scenarios (with catalog IDs) are mapped in the architect skill's map, `../architect/references/learn-map.md`.
+- Where Microsoft publishes guidance for the area (implementation guide, go-live checklist, Learn documentation), cite and link the page. Page titles are in `references/review-areas.md`; the Success by Design chapters, the three review types and the business process catalog end-to-end scenarios (with catalog IDs) are mapped in the architect skill's map, `../architect/references/microsoft-sources.md`.
 - If the Microsoft Learn tools are available (`microsoft_docs_search`, `microsoft_docs_fetch`), search with `microsoft_docs_search` and fetch the page with `microsoft_docs_fetch` before stating product facts or what a review should cover. Otherwise search the web for the page title. Cite the page you used.
 - When the review asks about process scope or fit-gap, name the business process catalog end-to-end scenario and the catalog ID shown on its Learn page.
 - Start with the review, not with which skill or tool you are using.

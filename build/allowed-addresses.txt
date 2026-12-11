@@ -1,0 +1,4 @@
+# Address-like tokens (name.tld, file names included) allowed in plugin/ on top of
+# those in the version live in the Claude directory (build.py LIVE_TAG).
+# One per line, lower case. The directory refuses a version that "names a new web
+# address", so add a token here only once that version has been accepted.

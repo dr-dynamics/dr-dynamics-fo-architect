@@ -34,6 +34,7 @@ import hashlib
 import json
 import re
 import shutil
+import subprocess
 import sys
 import urllib.request
 import zipfile
@@ -44,6 +45,14 @@ ROOT = Path(__file__).resolve().parent.parent
 PLUGIN = ROOT / "plugin"
 MANIFEST = PLUGIN / ".claude-plugin" / "plugin.json"
 LISTING = ROOT / "openai" / "listing.json"
+# Address-like tokens (see check_new_addresses): the version live in the Claude
+# directory, and extra tokens allowed on top of it.
+LIVE_TAG = "v2.0.0"
+ALLOWED_ADDRESSES = ROOT / "build" / "allowed-addresses.txt"
+# Anything shaped like name.tld: dotted labels ending in 2+ letters. Broader than
+# real TLDs on purpose: the directory scanner read "learn-map.md" (.md is
+# Moldova) as a new web address and refused v2.1.1.
+ADDRESS_TOKEN = re.compile(r"(?<![\w.-])(?:[a-z0-9][a-z0-9_-]*\.)+[a-z]{2,}(?![\w-])", re.I)
 MCP = PLUGIN / ".mcp.json"
 MCP_HOST = "mcp.drdynamics.co.uk"
 # Allowed servers in plugin/.mcp.json and the host each must use. fo-reference
@@ -283,6 +292,56 @@ def check_directory_policy():
                     errors.append(f"{rel}{where}: {what}: {hit.group(0)!r}")
 
 
+def _address_tokens(files):
+    """files: iterable of (relative path, text). Tokens from the text and the file names."""
+    found = {}
+    for rel, text in files:
+        for tok in ADDRESS_TOKEN.findall(text) + [Path(rel).name]:
+            tok = tok.lower().strip(".")
+            if "." in tok:
+                found.setdefault(tok, rel)
+    return found
+
+
+def _live_files(tag):
+    git = ["git", "-C", str(ROOT)]
+    names = subprocess.run(git + ["ls-tree", "-r", "--name-only", tag, "--", "plugin"],
+                           capture_output=True, text=True, check=True).stdout.split()
+    for name in names:
+        if Path(name).suffix in TEXT_SUFFIXES:
+            text = subprocess.run(git + ["show", f"{tag}:{name}"], capture_output=True,
+                                  check=True).stdout.decode("utf-8", "replace")
+        else:
+            text = ""
+        yield name, text
+
+
+def check_new_addresses(tag):
+    """Claude directory refuses a version that "names a new web address", and reads any
+    name.tld as one, file names included. Fail on any address-like token in plugin/ that
+    is not in the live version (tag) or in build/allowed-addresses.txt."""
+    allowed = set()
+    try:
+        allowed |= set(_address_tokens(_live_files(tag)))
+    except (subprocess.CalledProcessError, FileNotFoundError) as e:
+        errors.append(f"address check: cannot read live tag {tag} ({e}); "
+                      f"list allowed tokens in {ALLOWED_ADDRESSES.relative_to(ROOT)}")
+    if ALLOWED_ADDRESSES.exists():
+        for line in ALLOWED_ADDRESSES.read_text(encoding="utf-8").splitlines():
+            line = line.strip().lower()
+            if line and not line.startswith("#"):
+                allowed.add(line)
+    current = _address_tokens(
+        (f"plugin/{f.relative_to(PLUGIN).as_posix()}",
+         f.read_text(encoding="utf-8") if f.suffix in TEXT_SUFFIXES else "")
+        for f in plugin_files())
+    new = sorted(t for t in current if t not in allowed)
+    for t in new:
+        errors.append(f"{current[t]}: new address-like token not in {tag}: {t!r}")
+    print(f"Address check against {tag}: {len(current)} tokens, {len(new)} new"
+          + (": " + ", ".join(new) if new else ""))
+
+
 def scanned_files():
     files = [f for f in plugin_files() if f.suffix in TEXT_SUFFIXES]
     files += [LISTING, ROOT / ".claude-plugin" / "marketplace.json"]
@@ -368,6 +427,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--banned", help="private list of terms that must never appear")
     ap.add_argument("--check-links", action="store_true")
+    ap.add_argument("--live-tag", default=LIVE_TAG,
+                    help=f"tag of the version live in the Claude directory (default {LIVE_TAG})")
     a = ap.parse_args()
 
     sync_shared()
@@ -377,6 +438,7 @@ def main():
     ext = check_listing()
     check_skills()
     check_directory_policy()
+    check_new_addresses(a.live_tag)
     if a.banned:
         print(f"Blocked-terms scan: {check_banned(a.banned)} terms checked")
     else:

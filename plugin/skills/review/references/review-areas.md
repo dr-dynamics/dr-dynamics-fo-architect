@@ -94,4 +94,4 @@ Checklists by review type. Each line is something to confirm; a "no" or "unknown
 - Prepare for go-live (finance and operations): "Prepare for go-live"
 - Business process catalogue: "Introduction to the business process catalog for Dynamics 365 apps and services"
 - End-to-end scenarios with catalog IDs: "What are the end-to-end scenarios and business processes in Dynamics 365?"
-- Chapter by chapter, and each end-to-end scenario's pages: the architect skill's map, `../architect/references/learn-map.md`.
+- Chapter by chapter, and each end-to-end scenario's pages: the architect skill's map, `../architect/references/microsoft-sources.md`.
