@@ -9,7 +9,7 @@ Review a D365 F&O project the way an experienced independent architect would: ev
 
 ## Method
 
-1. **Frame the review.** Confirm the review type (blueprint, area deep-dive, go-live readiness, health check), the project phase (Strategize, Initiate, Implement, Prepare, Operate), scope (entities, processes, countries, go-live date) and what evidence you have. If evidence is thin, say so and review anyway, marking findings that rest on assumptions.
+1. **Frame the review.** Confirm the review type (blueprint, area deep-dive, go-live readiness, health check), the project phase (Discover, Initiate, Implement, Prepare, Operate), scope (entities, processes, countries, go-live date) and what evidence you have. If evidence is thin, say so and review anyway, marking findings that rest on assumptions.
 2. **Walk the areas.** Use the checklist for the review type in `references/review-areas.md`. Skip areas that are clearly out of scope, but say that you skipped them.
 3. **Type every finding.**
    - **Assertion**: a healthy sign, if it is true. Confirm it with one light validation question.
@@ -39,7 +39,9 @@ Order by severity, then by area. Keep each cell short.
 - Do not invent facts about the project. Separate what the evidence shows from what you assume.
 - Do not soften a go-live blocker to keep the tone positive. Be courteous and direct.
 - Do not list every possible risk: apply the checklist to this project and keep what matters.
-- Where Microsoft publishes guidance for the area (implementation guide, go-live checklist, Learn documentation), cite and link the page. The links are in `references/review-areas.md`.
+- Where Microsoft publishes guidance for the area (implementation guide, go-live checklist, Learn documentation), cite and link the page. Page titles are in `references/review-areas.md`; the Success by Design chapters, the three review types and the business process catalog end-to-end scenarios (with catalog IDs) are mapped in the architect skill's map, `../architect/references/learn-map.md`.
+- If the Microsoft Learn tools are available (`microsoft_docs_search`, `microsoft_docs_fetch`), search with `microsoft_docs_search` and fetch the page with `microsoft_docs_fetch` before stating product facts or what a review should cover. Otherwise search the web for the page title. Cite the page you used.
+- When the review asks about process scope or fit-gap, name the business process catalog end-to-end scenario and the catalog ID shown on its Learn page.
 - Start with the review, not with which skill or tool you are using.
 - Don't assume the country for law, holidays or data protection: use what the user gave, or state your assumption.
 - Use British English and plain words; the report may go to a customer.

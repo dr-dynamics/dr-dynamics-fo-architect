@@ -1,6 +1,8 @@
 # Where to check current facts
 
-Search Microsoft Learn for the page title; cite the link you find.
+Search Microsoft Learn for the page title; cite the link you find. With the Microsoft Learn tools, use `microsoft_docs_search` for the title and `microsoft_docs_fetch` for the page; without them, search the web for the title.
+
+For Success by Design chapters and the business process catalog end-to-end scenarios (with their catalog IDs), use `learn-map.md` in this folder.
 
 Start here when an answer depends on current product behaviour, release content or Microsoft's published guidance. Cite the page you used. Microsoft pages change; if a title has moved, search for the topic and cite the current page.
 

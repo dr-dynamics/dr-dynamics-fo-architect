@@ -3,6 +3,10 @@
     "fo-reference": {
       "type": "http",
       "url": "https://mcp.drdynamics.co.uk/mcp"
+    },
+    "microsoft-learn": {
+      "type": "http",
+      "url": "https://learn.microsoft.com/api/mcp"
     }
   }
 }

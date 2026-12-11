@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.0 — 2026-12-11
+
+- **Live Microsoft Learn lookups.** The plugin now also connects to Microsoft's public Microsoft Learn documentation server (Microsoft's service, under Microsoft's terms). With it, the skills search Microsoft Learn and read the current page before stating product or methodology facts, and cite it. Questions sent through these lookups go to Microsoft Learn. Without it, the skills search the web for the page title, or give the title so you can check it.
+- **Map of Success by Design and the business process catalog** (in the architect skill, our own words, titles and IDs only): the five Success by Design phases and three review types, each implementation guide chapter with its Learn page title and search keywords, and the catalog's end-to-end scenarios with their catalog IDs and Learn page titles. No Microsoft text is included; the content comes live from Learn.
+- `architect`: new "Microsoft Learn lookups" section. Methodology questions go to the matching Success by Design page; scope, fit-gap and process questions go to the matching end-to-end scenario page, quoting the catalog ID shown there.
+- `review` and `sql`: use the same lookups and map; reviews name the end-to-end scenario and catalog ID for scope findings.
+- Lifecycle phases renamed to match current Microsoft Learn: Discover, Initiate, Implement, Prepare, Operate. The solution blueprint review starts in Discover.
+- ChatGPT package: unchanged connections (F&O Data Reference only); the skills fall back to web search for Microsoft Learn pages.
+
 ## 2.0.0 — 2026-12-10
 
 - **Live reference lookups.** The plugin now connects to a remote, read-only lookup service for the public F&O Data Reference by Dr Dynamics, with five lookups: search objects, get a table, get a data entity, get an enum, and find the data entities for a table. It covers standard Microsoft objects only, at the version each result states (currently 10.0.49).

@@ -1,8 +1,8 @@
 {
   "name": "dr-dynamics",
   "displayName": "Dr Dynamics F&O Architect",
-  "version": "2.0.0",
-  "description": "Senior Dynamics 365 Finance & Operations architect: solution design, Success by Design delivery, blueprint and go-live reviews, integration, data migration, testing, adoption and safe SQL. Standard first, evidence-led, linked to current Microsoft Learn, with live lookups of standard tables, fields, data entities and enums in the public F&O Data Reference.",
+  "version": "2.1.0",
+  "description": "Senior Dynamics 365 Finance & Operations architect: solution design, Success by Design delivery, blueprint and go-live reviews, integration, data migration, testing, adoption and safe SQL. Standard first, evidence-led, with live Microsoft Learn lookups for Success by Design and the business process catalog, and live lookups of standard tables, fields, data entities and enums in the public F&O Data Reference.",
   "author": {
     "name": "Dr Dynamics Ltd",
     "url": "https://www.drdynamics.co.uk"

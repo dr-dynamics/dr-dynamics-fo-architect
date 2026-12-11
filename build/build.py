@@ -4,10 +4,15 @@
 Layout:
   plugin/                 the plugin itself (text, JSON and images only).
                           The Claude directory is pointed at this folder.
-  plugin/.mcp.json        the bundled remote MCP server (F&O Data Reference):
-                          https only, host MCP_HOST. Written to the ChatGPT ZIP
-                          in the OpenAI form (streamable-http, auth none, no
-                          $schema) and referenced from
+  plugin/.mcp.json        the bundled remote MCP servers, https only, each on
+                          its own host (MCP_HOSTS): fo-reference (ours, the
+                          F&O Data Reference) and microsoft-learn (Microsoft's
+                          public Learn MCP server, Claude build only).
+                          Written to the ChatGPT ZIP in the OpenAI form
+                          (streamable-http, auth none, no $schema) with
+                          fo-reference ONLY: OpenAI verifies the domain of
+                          every MCP server in a plugin, and we cannot verify
+                          learn.microsoft.com. Referenced from
                           .codex-plugin/plugin.json as mcpServers.
   openai/listing.json     OpenAI listing metadata, merged into plugin.json
                           as interface, and everything else under com.openai
@@ -41,6 +46,13 @@ MANIFEST = PLUGIN / ".claude-plugin" / "plugin.json"
 LISTING = ROOT / "openai" / "listing.json"
 MCP = PLUGIN / ".mcp.json"
 MCP_HOST = "mcp.drdynamics.co.uk"
+# Allowed servers in plugin/.mcp.json and the host each must use.
+MCP_HOSTS = {"fo-reference": MCP_HOST, "microsoft-learn": "learn.microsoft.com"}
+# Servers left out of the ChatGPT ZIP: OpenAI verifies the domain of every MCP
+# server in a plugin, and learn.microsoft.com is not a domain we can verify.
+# The skills fall back to a web search for the page title without it.
+OPENAI_MCP_SERVERS = {"fo-reference"}
+MCP_ENDPOINTS = set()
 SYNCED = ["LICENSE.md"]
 # Claude directory content policy for plugin/ (see check_directory_policy).
 POLICY_EXEMPT = {"README.md", "CHANGELOG.md", "LICENSE.md"}
@@ -102,7 +114,7 @@ def check_plugin_folder():
 
 
 def check_mcp():
-    """plugin/.mcp.json: remote http servers only, https, host MCP_HOST, no headers."""
+    """plugin/.mcp.json: remote http servers only, https, each on its MCP_HOSTS host, no headers."""
     if not MCP.exists():
         errors.append("plugin/.mcp.json is missing")
         return None
@@ -128,8 +140,10 @@ def check_mcp():
         u = urlparse(str(s.get("url", "")))
         if u.scheme != "https":
             errors.append(f"{where}: url must use https")
-        if u.hostname != MCP_HOST or u.port not in (None, 443) or u.username or u.password:
-            errors.append(f"{where}: url host must be {MCP_HOST}")
+        if name not in MCP_HOSTS:
+            errors.append(f"{where}: unknown server (allowed: {sorted(MCP_HOSTS)})")
+        elif u.hostname != MCP_HOSTS[name] or u.port not in (None, 443) or u.username or u.password:
+            errors.append(f"{where}: url host must be {MCP_HOSTS[name]}")
     return cfg
 
 
@@ -283,14 +297,15 @@ def check_banned(path):
     return len(terms)
 
 
-def check_links():
-    urls = set()
+def check_links(mcp):
+    MCP_ENDPOINTS.update(s["url"] for s in (mcp or {}).get("mcpServers", {}).values())
+    urls = set(MCP_ENDPOINTS)
     for f in scanned_files():
         urls.update(re.findall(r"https://[^\s)`>\]\"']+", f.read_text(encoding="utf-8")))
     for u in sorted(urls):
         u = u.rstrip(".,;")
         try:
-            if urlparse(u).hostname == MCP_HOST:
+            if u in MCP_ENDPOINTS:
                 check_mcp_endpoint(u)
                 continue
             req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (link check)"})
@@ -318,19 +333,23 @@ def package_openai(m, extensions, mcp):
     if extra:  # review details (test cases) and other OpenAI settings belong under extensions
         codex["extensions"] = {"com.openai": extra}
     codex_mcp = None
-    if mcp:
+    # ChatGPT gets fo-reference only (see OPENAI_MCP_SERVERS): no Microsoft Learn server.
+    servers = {n: s for n, s in (mcp or {}).get("mcpServers", {}).items() if n in OPENAI_MCP_SERVERS}
+    if servers:
         codex["mcpServers"] = "./.mcp.json"
         # OpenAI form: streamable-http, with the auth type the portal requires (public server, no sign-in).
         codex_mcp = {"mcpServers": {n: {"type": "streamable-http", "url": s["url"],
                                         "extensions": {"com.openai": {"auth": {"type": "none"}}}}
-                                    for n, s in mcp["mcpServers"].items()}}
+                                    for n, s in servers.items()}}
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for f in plugin_files():
             arc = Path(m["name"]) / f.relative_to(PLUGIN)
             if f == MANIFEST:
                 z.writestr(str(arc), json.dumps(merged, ensure_ascii=False, indent=2) + "\n")
-            elif f == MCP and codex_mcp:
-                z.writestr(str(arc), json.dumps(codex_mcp, ensure_ascii=False, indent=2) + "\n")
+            elif f == MCP:
+                # never copy the Claude config as is: it holds the Learn server
+                if codex_mcp:
+                    z.writestr(str(arc), json.dumps(codex_mcp, ensure_ascii=False, indent=2) + "\n")
             else:
                 z.write(f, arc)
         # OpenAI's own manifest, so the portal uses our listing fields instead of generated defaults
@@ -357,7 +376,7 @@ def main():
     else:
         errors.append("no --banned list given: the release is not checked for client or personal names")
     if a.check_links:
-        check_links()
+        check_links(mcp)
 
     if errors:
         for e in errors:

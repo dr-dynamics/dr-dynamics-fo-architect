@@ -25,6 +25,10 @@ When the F&O Data Reference tools are available (`search_objects`, `get_table`, 
 
 When the tools are not available, follow step 2 above: mark the names **Unverified**, say how to check them, and start with a probe query.
 
+## Product behaviour and process context
+
+The Data Reference gives names, not behaviour. When a query depends on how a feature works (posting, settlement, a status flow), and the Microsoft Learn tools are available (`microsoft_docs_search`, `microsoft_docs_fetch`), search with `microsoft_docs_search` and fetch the page with `microsoft_docs_fetch` before stating it. Otherwise search the web for the page title. Cite the page you used. For a reconciliation or investigation framed by a business process, name the business process catalog end-to-end scenario it belongs to (for example Record to report, or Source to pay) using the architect skill's map, `../architect/references/learn-map.md`, and the ID shown on its Learn page.
+
 ## Writing queries
 
 - Read-only by default. One clear purpose per query.

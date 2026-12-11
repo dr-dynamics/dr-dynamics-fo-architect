@@ -18,12 +18,25 @@ The plugin includes a connection to the public [F&O Data Reference](https://www.
 
 The reference covers standard Microsoft objects only, at the version each result states (currently 10.0.49). It has no custom, ISV or customer objects and no data from any environment, and the lookups are read-only. A name that is not found may be custom, ISV or misspelt; the closest standard names are offered. If the connection is not available, names are marked Unverified, as before.
 
+### Live sources
+
+| Source | Whose | What it is used for |
+|---|---|---|
+| `fo-reference` (`https://mcp.drdynamics.co.uk/mcp`) | Ours (Dr Dynamics) | Standard tables, fields, data entities and enums in the [F&O Data Reference](https://www.drdynamics.co.uk/reference) |
+| `microsoft-learn` (`https://learn.microsoft.com/api/mcp`) | Microsoft's [Microsoft Learn MCP server](https://learn.microsoft.com/training/support/mcp): public, no sign-in, used under Microsoft's terms ([Microsoft APIs Terms of Use](https://learn.microsoft.com/legal/microsoft-apis/terms-of-use)) | Current Microsoft Learn pages: Success by Design, the implementation guide, the business process catalog end-to-end scenarios, product documentation |
+
+When the Learn tools are used, the question (or a search phrase drawn from it) is sent to learn.microsoft.com. The skills carry a short map, in our own words, of the Success by Design chapters and the business process catalog end-to-end scenarios (page titles and catalog IDs only); the content itself is read live. Without the Learn server, the skills search the web for the page title.
+
+The ChatGPT package includes `fo-reference` only: OpenAI verifies the domain of every MCP server in a plugin, and learn.microsoft.com is not ours to verify.
+
 Skills load by themselves when a request matches. To call one directly: `/dr-dynamics:architect`, `/dr-dynamics:review`, `/dr-dynamics:sql`.
 
 ## Example prompts
 
 - Help me design a D365 F&O implementation architecture.
 - What's new in D365 F&O and what's coming?
+- Where in Success by Design does the solution blueprint review happen, and what does it cover?
+- Which BPC end-to-end process covers vendor invoices, and what is its ID?
 - What are the best practices for data migration?
 - How should I design integrations between D365 and external systems?
 - Give me guidance on change management and adoption.

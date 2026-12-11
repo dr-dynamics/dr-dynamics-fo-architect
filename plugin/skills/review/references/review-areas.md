@@ -2,7 +2,7 @@
 
 Checklists by review type. Each line is something to confirm; a "no" or "unknown" becomes a Risk or an Issue. Written from practitioner experience. For Microsoft's own guidance follow the links at the end.
 
-## Solution blueprint review (any phase, ideally end of Initiate)
+## Solution blueprint review (starts in Discover, completed through Initiate; can be repeated at any phase)
 
 - **Scope and processes**: scope defined by end-to-end process; each process mapped to standard, configuration, extension, ISV or out of scope; differentiating processes identified.
 - **Organisation model**: legal entities, operating units, intercompany flows and shared data decided and documented.
@@ -88,7 +88,10 @@ Checklists by review type. Each line is something to confirm; a "no" or "unknown
 ## Microsoft guidance to cite
 
 - Implementation guidance (Success by Design): "What is the Dynamics 365 implementation guide?"
+- Success by Design phases and reviews: "Introduction to Success by Design"
 - Prepare to go live: "Prepare to go live"
 - Go-live checklist: "Use the go-live checklist to make sure your solution is ready for go-live"
 - Prepare for go-live (finance and operations): "Prepare for go-live"
 - Business process catalogue: "Introduction to the business process catalog for Dynamics 365 apps and services"
+- End-to-end scenarios with catalog IDs: "What are the end-to-end scenarios and business processes in Dynamics 365?"
+- Chapter by chapter, and each end-to-end scenario's pages: the architect skill's map, `../architect/references/learn-map.md`.
