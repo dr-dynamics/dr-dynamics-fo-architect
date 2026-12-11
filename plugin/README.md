@@ -20,11 +20,11 @@ The plugin connects to the public F&O Data Reference by Dr Dynamics (https://www
 
 The lookups are read-only. The reference covers standard Microsoft objects only, at the version each result states. It holds no custom, ISV or customer objects and no data from any environment. A name that is not found may be custom, ISV or misspelt, and the closest standard names are offered. If the lookups are not available, names are marked Unverified.
 
-## Live Microsoft Learn lookups
+## Microsoft Learn lookups
 
-The plugin also connects to Microsoft Learn's public documentation server. This is Microsoft's service, not ours, and its use is under Microsoft's terms. With it, the skills search Microsoft Learn and read the current page before stating product facts, Success by Design guidance or business process catalog details, and cite the page. When these lookups are used, your question (or a search phrase drawn from it) is sent to Microsoft Learn.
+The plugin's only connection is the F&O Data Reference above. For live Microsoft Learn lookups in Claude, you can also connect Microsoft's own Microsoft Learn connector from the Claude directory. That connector is Microsoft's service, not ours, and its use is under Microsoft's terms; when it is used, your question (or a search phrase drawn from it) is sent to Microsoft Learn. With it, the skills search Microsoft Learn and read the current page before stating product facts, Success by Design guidance or business process catalog details, and cite the page. Without it, the skills search the web for the page title instead.
 
-The skills carry a short map, in our own words, of the Success by Design phases, reviews and implementation guide chapters, and of the business process catalog end-to-end scenarios with their catalog IDs. The guidance itself is read live from Microsoft Learn; none of it is copied into the plugin. If the Microsoft Learn lookups are not available, the skills search the web for the page title instead.
+The skills carry a short map, in our own words, of the Success by Design phases, reviews and implementation guide chapters, and of the business process catalog end-to-end scenarios with their catalog IDs. The guidance itself is read from Microsoft Learn at answer time; none of it is copied into the plugin.
 
 ## Example prompts
 

@@ -5,14 +5,14 @@ Layout:
   plugin/                 the plugin itself (text, JSON and images only).
                           The Claude directory is pointed at this folder.
   plugin/.mcp.json        the bundled remote MCP servers, https only, each on
-                          its own host (MCP_HOSTS): fo-reference (ours, the
-                          F&O Data Reference) and microsoft-learn (Microsoft's
-                          public Learn MCP server, Claude build only).
+                          its own host (MCP_HOSTS). Only fo-reference (ours,
+                          the F&O Data Reference): the Claude directory does
+                          not accept third-party servers automatically, so
+                          Microsoft Learn is left to Microsoft's own connector.
                           Written to the ChatGPT ZIP in the OpenAI form
-                          (streamable-http, auth none, no $schema) with
-                          fo-reference ONLY: OpenAI verifies the domain of
-                          every MCP server in a plugin, and we cannot verify
-                          learn.microsoft.com. Referenced from
+                          (streamable-http, auth none, no $schema), limited
+                          to OPENAI_MCP_SERVERS (OpenAI verifies the domain of
+                          every MCP server in a plugin). Referenced from
                           .codex-plugin/plugin.json as mcpServers.
   openai/listing.json     OpenAI listing metadata, merged into plugin.json
                           as interface, and everything else under com.openai
@@ -46,11 +46,14 @@ MANIFEST = PLUGIN / ".claude-plugin" / "plugin.json"
 LISTING = ROOT / "openai" / "listing.json"
 MCP = PLUGIN / ".mcp.json"
 MCP_HOST = "mcp.drdynamics.co.uk"
-# Allowed servers in plugin/.mcp.json and the host each must use.
-MCP_HOSTS = {"fo-reference": MCP_HOST, "microsoft-learn": "learn.microsoft.com"}
-# Servers left out of the ChatGPT ZIP: OpenAI verifies the domain of every MCP
-# server in a plugin, and learn.microsoft.com is not a domain we can verify.
-# The skills fall back to a web search for the page title without it.
+# Allowed servers in plugin/.mcp.json and the host each must use. fo-reference
+# only: the Claude directory refused v2.1.0, which added Microsoft's Learn
+# server, as "MCP servers that can't be accepted automatically". Users who want
+# live Learn lookups connect Microsoft's own Learn connector; the skills use the
+# Learn tools when present and otherwise search the web for the page title.
+MCP_HOSTS = {"fo-reference": MCP_HOST}
+# Servers allowed in the ChatGPT ZIP: OpenAI verifies the domain of every MCP
+# server in a plugin, so only servers on domains we own.
 OPENAI_MCP_SERVERS = {"fo-reference"}
 MCP_ENDPOINTS = set()
 SYNCED = ["LICENSE.md"]
@@ -336,7 +339,7 @@ def package_openai(m, extensions, mcp):
     if extra:  # review details (test cases) and other OpenAI settings belong under extensions
         codex["extensions"] = {"com.openai": extra}
     codex_mcp = None
-    # ChatGPT gets fo-reference only (see OPENAI_MCP_SERVERS): no Microsoft Learn server.
+    # ChatGPT gets OPENAI_MCP_SERVERS only.
     servers = {n: s for n, s in (mcp or {}).get("mcpServers", {}).items() if n in OPENAI_MCP_SERVERS}
     if servers:
         codex["mcpServers"] = "./.mcp.json"
@@ -350,7 +353,7 @@ def package_openai(m, extensions, mcp):
             if f == MANIFEST:
                 z.writestr(str(arc), json.dumps(merged, ensure_ascii=False, indent=2) + "\n")
             elif f == MCP:
-                # never copy the Claude config as is: it holds the Learn server
+                # never copy the Claude config as is: OpenAI needs its own form
                 if codex_mcp:
                     z.writestr(str(arc), json.dumps(codex_mcp, ensure_ascii=False, indent=2) + "\n")
             else:

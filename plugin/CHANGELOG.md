@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.1 — 2026-12-11
+
+- **Microsoft Learn server removed from the plugin.** The plugin's only connection is again the F&O Data Reference, as in 2.0.0. For live Microsoft Learn lookups in Claude, connect Microsoft's own Microsoft Learn connector from the Claude directory; the skills use its tools when they are available and otherwise search the web for the page title. No change to the skills or the Success by Design and business process catalog map.
+- Readmes updated to match. ChatGPT package unchanged apart from the version.
+
 ## 2.1.0 — 2026-12-11
 
 - **Live Microsoft Learn lookups.** The plugin now also connects to Microsoft's public Microsoft Learn documentation server (Microsoft's service, under Microsoft's terms). With it, the skills search Microsoft Learn and read the current page before stating product or methodology facts, and cite it. Questions sent through these lookups go to Microsoft Learn. Without it, the skills search the web for the page title, or give the title so you can check it.

@@ -20,14 +20,15 @@ The reference covers standard Microsoft objects only, at the version each result
 
 ### Live sources
 
+The plugin uses one server of its own, in both Claude and ChatGPT:
+
 | Source | Whose | What it is used for |
 |---|---|---|
 | `fo-reference` (`https://mcp.drdynamics.co.uk/mcp`) | Ours (Dr Dynamics) | Standard tables, fields, data entities and enums in the [F&O Data Reference](https://www.drdynamics.co.uk/reference) |
-| `microsoft-learn` (`https://learn.microsoft.com/api/mcp`) | Microsoft's [Microsoft Learn MCP server](https://learn.microsoft.com/training/support/mcp): public, no sign-in, used under Microsoft's terms ([Microsoft APIs Terms of Use](https://learn.microsoft.com/legal/microsoft-apis/terms-of-use)) | Current Microsoft Learn pages: Success by Design, the implementation guide, the business process catalog end-to-end scenarios, product documentation |
 
-When the Learn tools are used, the question (or a search phrase drawn from it) is sent to learn.microsoft.com. The skills carry a short map, in our own words, of the Success by Design chapters and the business process catalog end-to-end scenarios (page titles and catalog IDs only); the content itself is read live. Without the Learn server, the skills search the web for the page title.
+For Microsoft Learn (Success by Design, the implementation guide, the business process catalog end-to-end scenarios, product documentation), the skills carry a short map, in our own words, of the Success by Design chapters and the business process catalog end-to-end scenarios (page titles and catalog IDs only); the content itself is read live. If Microsoft Learn tools are available, the skills search Learn and fetch the current page; otherwise they search the web for the page title.
 
-The ChatGPT package includes `fo-reference` only: OpenAI verifies the domain of every MCP server in a plugin, and learn.microsoft.com is not ours to verify.
+**Live Microsoft Learn lookups in Claude:** also connect Microsoft's own [Microsoft Learn connector](https://claude.com/connectors/microsoft-learn) from the Claude directory. It is Microsoft's service, used under Microsoft's terms; when its tools are used, the question (or a search phrase drawn from it) is sent to learn.microsoft.com. The plugin does not bundle it (2.1.0 did; 2.1.1 removed it so the plugin's servers stay the ones the Claude directory has accepted).
 
 Skills load by themselves when a request matches. To call one directly: `/dr-dynamics:architect`, `/dr-dynamics:review`, `/dr-dynamics:sql`.
 
