@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.3 — 2026-12-14
+
+- The review and SQL skills now refer to the Success by Design and business process catalog map in words (the map in the architect skill's Microsoft sources reference) instead of by path; no change to behaviour.
+
 ## 2.1.2 — 2026-12-11
 
 - The Success by Design and business process catalog map now sits inside the architect skill's Microsoft sources reference as its own section, instead of a separate file; no change to its content or to how the skills use it.

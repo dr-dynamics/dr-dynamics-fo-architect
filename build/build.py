@@ -49,10 +49,12 @@ LISTING = ROOT / "openai" / "listing.json"
 # directory, and extra tokens allowed on top of it.
 LIVE_TAG = "v2.0.0"
 ALLOWED_ADDRESSES = ROOT / "build" / "allowed-addresses.txt"
-# Anything shaped like name.tld: dotted labels ending in 2+ letters. Broader than
-# real TLDs on purpose: the directory scanner read "learn-map.md" (.md is
-# Moldova) as a new web address and refused v2.1.1.
-ADDRESS_TOKEN = re.compile(r"(?<![\w.-])(?:[a-z0-9][a-z0-9_-]*\.)+[a-z]{2,}(?![\w-])", re.I)
+# Any token with a dot followed by a letter, slashes and ../ paths included.
+# Deliberately broad: the directory scanner read "learn-map.md" (.md is Moldova)
+# as a new web address and refused v2.1.1, then refused v2.1.2 for the relative
+# path "../architect/references/microsoft-sources.md", which the older,
+# name.tld-only pattern had cut down to a token already present.
+ADDRESS_TOKEN = re.compile(r"[^\s|()`*\"']*[A-Za-z0-9]\.[A-Za-z][^\s|()`*\"',;:]*")
 MCP = PLUGIN / ".mcp.json"
 MCP_HOST = "mcp.drdynamics.co.uk"
 # Allowed servers in plugin/.mcp.json and the host each must use. fo-reference
@@ -297,7 +299,7 @@ def _address_tokens(files):
     found = {}
     for rel, text in files:
         for tok in ADDRESS_TOKEN.findall(text) + [Path(rel).name]:
-            tok = tok.lower().strip(".")
+            tok = tok.rstrip(".")
             if "." in tok:
                 found.setdefault(tok, rel)
     return found
@@ -318,8 +320,9 @@ def _live_files(tag):
 
 def check_new_addresses(tag):
     """Claude directory refuses a version that "names a new web address", and reads any
-    name.tld as one, file names included. Fail on any address-like token in plugin/ that
-    is not in the live version (tag) or in build/allowed-addresses.txt."""
+    name.tld as one, file names and relative paths included. Fail on any token with a
+    dot followed by a letter in plugin/ that is not, exactly, in the live version (tag)
+    or in build/allowed-addresses.txt."""
     allowed = set()
     try:
         allowed |= set(_address_tokens(_live_files(tag)))
@@ -328,7 +331,7 @@ def check_new_addresses(tag):
                       f"list allowed tokens in {ALLOWED_ADDRESSES.relative_to(ROOT)}")
     if ALLOWED_ADDRESSES.exists():
         for line in ALLOWED_ADDRESSES.read_text(encoding="utf-8").splitlines():
-            line = line.strip().lower()
+            line = line.strip()
             if line and not line.startswith("#"):
                 allowed.add(line)
     current = _address_tokens(
@@ -338,8 +341,9 @@ def check_new_addresses(tag):
     new = sorted(t for t in current if t not in allowed)
     for t in new:
         errors.append(f"{current[t]}: new address-like token not in {tag}: {t!r}")
-    print(f"Address check against {tag}: {len(current)} tokens, {len(new)} new"
-          + (": " + ", ".join(new) if new else ""))
+    print(f"Address check against {tag}: {len(current)} tokens, {len(new)} new")
+    for t in new:
+        print(f"  new token: {t}  ({current[t]})")
 
 
 def scanned_files():
