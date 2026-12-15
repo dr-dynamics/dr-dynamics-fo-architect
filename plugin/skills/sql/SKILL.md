@@ -10,12 +10,12 @@ Help the user query F&O data safely and correctly. Most mistakes come from wrong
 ## Before writing SQL
 
 1. **Confirm the target.** Which environment (dev box, sandbox copy, exported database, analytics copy)? Never suggest running DML against production. Direct database access to production is not available in the cloud service; data fixes there go through supported routes (data entities, DMF, X++ jobs deployed as part of a package, or Microsoft support).
-2. **Confirm names.** Table and field names in the database are the AOT names in upper case. Verify them before use (the user's schema, the AOT, or the Dr Dynamics F&O Data Reference (its lookup tools, when available)). If a name is not confirmed, say so and give a short probe query first (for example `SELECT TOP 1 *` on the table).
+2. **Confirm names.** Table and field names in the database are the AOT names in upper case. Verify them before use (the user's schema, the AOT, or the Dr Dynamics F&O Reference (its lookup tools, when available)). If a name is not confirmed, say so and give a short probe query first (for example `SELECT TOP 1 *` on the table).
 3. **Label custom objects.** If a table or field is not standard (an extension, a partner customisation or an ISV), say so; Microsoft documentation does not cover it.
 
 ## Live reference lookups
 
-When the F&O Data Reference tools are available (`search_objects`, `get_table`, `get_entity`, `get_enum`, `find_entities_for_table`):
+When the Dr Dynamics F&O Reference tools are available (`search_objects`, `get_table`, `get_entity`, `get_enum`, `find_entities_for_table`):
 
 - Look up every table, field, data entity and enum value before you name it in an answer. Cite the page URL the tool returns, and state the version the result shows.
 - **Before writing a query**, call `get_table` for each table you use and take field names from the result. For every enum in a WHERE clause, CASE or join, call `get_enum` and use the integer values it returns. Where an enum value has no integer in the result, say so, and give a probe query to find it (for example `SELECT DISTINCT` on the column in a sandbox) instead of guessing the number.
@@ -27,7 +27,11 @@ When the tools are not available, follow step 2 above: mark the names **Unverifi
 
 ## Product behaviour and process context
 
-The Data Reference gives names, not behaviour. When a query depends on how a feature works (posting, settlement, a status flow), and the Microsoft Learn tools are available (`microsoft_docs_search`, `microsoft_docs_fetch`), search with `microsoft_docs_search` and fetch the page with `microsoft_docs_fetch` before stating it. Otherwise search the web for the page title. Cite the page you used. For a reconciliation or investigation framed by a business process, name the business process catalog end-to-end scenario it belongs to (for example Record to report, or Source to pay) using the map in the architect skill's Microsoft sources reference, and the ID shown on its Learn page.
+The F&O Reference gives names, not behaviour. When a query depends on how a feature works (posting, settlement, a status flow) and you can browse, check current Microsoft Learn first and say that the answer came from there. Cite the page you used. For a reconciliation or investigation framed by a business process, name the business process catalog end-to-end scenario it belongs to (for example Record to report, or Source to pay) using the map in the architect skill's Microsoft sources reference, and the ID shown on its Learn page.
+
+## Where the data is in the client
+
+When the user wants to check a result in the application, or asks where a field is shown, call `where_is_field` (or `find_navigation` for a page) and give numbered click steps from the primary path: the menu path, "Open a record" when it goes through a list page, then the tab and group for the field. Mention other menus in one line ("Also under: …"). Add the note "Standard path at the stated version; features, configuration keys, security roles, personalisation and customisations can change what you see." Never invent a path when the tools return nothing; say so and offer the closest names they return.
 
 ## Writing queries
 
@@ -42,7 +46,7 @@ Only on non-production copies, or as a script for a supported route. Always prov
 1. **Pre-flight**: count the rows that will change, with the exact WHERE clause.
 2. **Before image**: select and save the rows (keys and the columns that will change).
 3. **Change**: one statement, idempotent WHERE (re-running changes nothing), stamp the modified-by field with a change or ticket reference, and increase the record version.
-4. **Verify**: count again and compare with the pre-flight; check the business result in the application.
+4. **Verify**: count again and compare with the pre-flight; check the business result in the application (give the click steps to the page, as above).
 5. **Evidence and rollback**: keep the before image and a rollback statement.
 
 ## Answering

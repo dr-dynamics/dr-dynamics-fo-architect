@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.0 — 2026-12-15
+
+- **Navigation tools.** The Dr Dynamics F&O Reference now also says where things are in the client, with three more lookups: find the menu path to a page or menu item, find where a table field is shown (form, tab and group), and get a form's outline. `architect`, `review` and `sql` give numbered click steps from the primary menu path, mention other menus that open the same page in one line, add "Open a record" when the path goes through a list page, give the tab and group for fields, and always add the note that the path is standard at the stated version and that features, configuration keys, security roles, personalisation and customisations can change what you see. When the lookups return nothing, the skills say so and do not invent a path.
+- **Microsoft Learn guidance back to the 2.0.0 style.** The skills no longer name tools or connections other than the plugin's own. When the answer depends on current product facts and the model can browse, it checks current Microsoft Learn first and says that the answer came from there. The Success by Design and business process catalog map stays, in our own words.
+- **Rename.** The F&O Data Reference is now called the Dr Dynamics F&O Reference, in the skills, readme, changelog and listings.
+
 ## 2.1.3 — 2026-12-14
 
 - The review and SQL skills now refer to the Success by Design and business process catalog map in words (the map in the architect skill's Microsoft sources reference) instead of by path; no change to behaviour.
@@ -10,20 +16,20 @@
 
 ## 2.1.1 — 2026-12-11
 
-- Microsoft Learn server removed from the plugin (its only connection is again the F&O Data Reference); for live Learn lookups, connect Microsoft's own Microsoft Learn connector.
+- Microsoft Learn server removed from the plugin; its only connection is again the Dr Dynamics F&O Reference.
 
 ## 2.1.0 — 2026-12-11
 
-- **Live Microsoft Learn lookups.** The plugin now also connects to Microsoft's public Microsoft Learn documentation server (Microsoft's service, under Microsoft's terms). With it, the skills search Microsoft Learn and read the current page before stating product or methodology facts, and cite it. Questions sent through these lookups go to Microsoft Learn. Without it, the skills search the web for the page title, or give the title so you can check it.
+- **Microsoft Learn.** The plugin also connected to Microsoft's public Microsoft Learn documentation server (removed again in 2.1.1). The skills read the current Learn page before stating product or methodology facts, and cite it.
 - **Map of Success by Design and the business process catalog** (in the architect skill, our own words, titles and IDs only): the five Success by Design phases and three review types, each implementation guide chapter with its Learn page title and search keywords, and the catalog's end-to-end scenarios with their catalog IDs and Learn page titles. No Microsoft text is included; the content comes live from Learn.
-- `architect`: new "Microsoft Learn lookups" section. Methodology questions go to the matching Success by Design page; scope, fit-gap and process questions go to the matching end-to-end scenario page, quoting the catalog ID shown there.
-- `review` and `sql`: use the same lookups and map; reviews name the end-to-end scenario and catalog ID for scope findings.
+- `architect`: new section on Success by Design and the business process catalog. Methodology questions go to the matching Success by Design page; scope, fit-gap and process questions go to the matching end-to-end scenario page, quoting the catalog ID shown there.
+- `review` and `sql`: use the same map; reviews name the end-to-end scenario and catalog ID for scope findings.
 - Lifecycle phases renamed to match current Microsoft Learn: Discover, Initiate, Implement, Prepare, Operate. The solution blueprint review starts in Discover.
-- ChatGPT package: unchanged connections (F&O Data Reference only); the skills fall back to web search for Microsoft Learn pages.
+- ChatGPT package: unchanged connections (Dr Dynamics F&O Reference only).
 
 ## 2.0.0 — 2026-12-10
 
-- **Live reference lookups.** The plugin now connects to a remote, read-only lookup service for the public F&O Data Reference by Dr Dynamics, with five lookups: search objects, get a table, get a data entity, get an enum, and find the data entities for a table. It covers standard Microsoft objects only, at the version each result states (currently 10.0.49).
+- **Live reference lookups.** The plugin now connects to a remote, read-only lookup service for the public Dr Dynamics F&O Reference, with five lookups: search objects, get a table, get a data entity, get an enum, and find the data entities for a table. It covers standard Microsoft objects only, at the version each result states (currently 10.0.49).
 - `architect` and `sql`: new "Live reference lookups" section. Look up tables, fields, data entities and enum values before naming them and cite the reference page; "not found" means not in the standard reference (may be custom, ISV or misspelt; closest names offered); null keys mean "not in the reference data", never "no keys". Without the lookups, names stay marked Unverified.
 - `sql`: look up table fields before writing a query and take enum integers from the enum lookup; say so where a value has no integer.
 - `architect`: description now also covers checking F&O objects (is a table, field, entity or enum value standard; which entity loads a table; its keys and fields), so those questions load the skill. A field missing from a table that is found is reported as not found, with the closest field names from that table.

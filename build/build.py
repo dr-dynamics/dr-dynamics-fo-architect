@@ -6,7 +6,7 @@ Layout:
                           The Claude directory is pointed at this folder.
   plugin/.mcp.json        the bundled remote MCP servers, https only, each on
                           its own host (MCP_HOSTS). Only fo-reference (ours,
-                          the F&O Data Reference): the Claude directory does
+                          the Dr Dynamics F&O Reference): the Claude directory does
                           not accept third-party servers automatically, so
                           Microsoft Learn is left to Microsoft's own connector.
                           Written to the ChatGPT ZIP in the OpenAI form
@@ -91,6 +91,17 @@ EXEMPT_RULES = [
     ("install command",
      re.compile(r"(?:^|[\s`(])/plugin\b|\bclaude\s+plugin\b|\b(?:npm|npx|pip|curl|wget|brew|winget)\b|\bgit\s+clone\b|\$[A-Z][A-Z0-9_]*\b", re.I)),
 ]
+# The only tool names plugin/ may contain: the plugin's own server tools (fo-reference).
+# The Claude directory refused v2.1.x, whose skills told the model to call another
+# server's tools by name; instructions to call software the user did not ask for
+# are against its review criteria. check_tool_names fails on any other tool-like
+# identifier (snake_case in backticks, or after call/use) and on naming a connector.
+OWN_TOOLS = {"search_objects", "get_table", "get_entity", "get_enum", "find_entities_for_table",
+             "find_navigation", "where_is_field", "get_form"}
+SNAKE = r"[A-Za-z][A-Za-z0-9]*(?:_[A-Za-z0-9]+)+"
+TOOL_LIKE = [re.compile(r"`(" + SNAKE + r")`"),
+             re.compile(r"\b(?:call|calls|calling|use|uses|using)\s+(?:the\s+)?`?(" + SNAKE + r")\b", re.I)]
+OTHER_CONNECTION = re.compile(r"\bconnectors?\b", re.I)
 PROVIDER_WORDS = r"\b(Claude|Anthropic|ChatGPT|OpenAI|Codex|Cowork)\b"
 TEXT_SUFFIXES = {".md", ".json", ".txt", ".yaml", ".yml"}
 ALLOWED_SUFFIXES = TEXT_SUFFIXES | {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
@@ -252,6 +263,22 @@ def check_skills():
             for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
                 if re.search(PROVIDER_WORDS, line):
                     errors.append(f"{f.relative_to(ROOT)}:{n}: provider-specific word in a skill")
+
+
+def check_tool_names():
+    """Only the plugin's own tools may be named in plugin/, and no other connector."""
+    for f in plugin_files():
+        if f.suffix not in TEXT_SUFFIXES:
+            continue
+        rel = f"plugin/{f.relative_to(PLUGIN).as_posix()}"
+        for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+            for rx in TOOL_LIKE:
+                for name in rx.findall(line):
+                    if name not in OWN_TOOLS:
+                        errors.append(f"{rel}:{n}: tool-like name that is not one of the plugin's own tools: {name!r}")
+            hit = OTHER_CONNECTION.search(line)
+            if hit:
+                errors.append(f"{rel}:{n}: names a connector ({hit.group(0)!r}); the plugin names only its own tools")
 
 
 def _json_strings(node, key=None, path=""):
@@ -442,6 +469,7 @@ def main():
     ext = check_listing()
     check_skills()
     check_directory_policy()
+    check_tool_names()
     check_new_addresses(a.live_tag)
     if a.banned:
         print(f"Blocked-terms scan: {check_banned(a.banned)} terms checked")

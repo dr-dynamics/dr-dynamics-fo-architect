@@ -1,6 +1,6 @@
 # Where to check current facts
 
-Search Microsoft Learn for the page title; cite the link you find. With the Microsoft Learn tools, use `microsoft_docs_search` for the title and `microsoft_docs_fetch` for the page; without them, search the web for the title.
+Search Microsoft Learn for the page title; cite the link you find.
 
 For Success by Design chapters and the business process catalog end-to-end scenarios (with their catalog IDs), see the section "Map: Success by Design and the business process catalog" at the end of this file.
 
@@ -59,7 +59,7 @@ Start here when an answer depends on current product behaviour, release content 
 
 ## Object names (tables, data entities, enums)
 
-- The Dr Dynamics F&O Data Reference (standard tables, data entities and enums): use its lookup tools, when available.
+- The Dr Dynamics F&O Reference (standard tables, data entities, enums, and where forms and fields are in the client): use its lookup tools, when available.
 
 ## Map: Success by Design and the business process catalog
 
@@ -69,8 +69,8 @@ Titles read from the live Microsoft Learn table of contents of the Dynamics 365 
 
 ### How to use this map
 
-- **If the Microsoft Learn tools are available** (`microsoft_docs_search`, `microsoft_docs_fetch`): search with `microsoft_docs_search` for the page title (add "Dynamics 365" and the keywords if the first search misses), then fetch the page with `microsoft_docs_fetch` before stating any product or methodology fact. Cite the page you used, with its link.
-- **Otherwise**: search the web for the page title plus "Microsoft Learn", read the page if you can, and cite it. If you cannot browse, give the title so the user can find it, and mark the fact as not checked.
+- When you can browse, search Microsoft Learn for the page title (add "Dynamics 365" and the keywords if the first search misses), read the current page before stating any product or methodology fact, and cite it with its link. Say that the answer came from there.
+- If you cannot browse, give the title so the user can find it, and mark the fact as not checked.
 - Quote catalog IDs as the live page shows them, not from memory or from this section alone. If the page and this section differ, the page wins: say so.
 
 ### Success by Design

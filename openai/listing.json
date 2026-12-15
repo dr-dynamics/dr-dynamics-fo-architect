@@ -5,7 +5,7 @@
       "interface": {
         "displayName": "Dr Dynamics F&O Architect",
         "shortDescription": "D365 F&O architect & reviews",
-        "longDescription": "A senior Dynamics 365 Finance & Operations solution architect inside your assistant. Design and plan: architecture, fit-gap, configuration, integration, data migration, environments and ALM, security, performance, testing, cutover, change management and adoption. Review: blueprint reviews, health checks and go-live readiness, with a findings register that types each finding as an Assertion, Risk or Issue, plus questions that help uncover what is still hidden. Query: guidance and example SQL for non-production F&O databases, covering company and partition joins, date and currency handling, and a runbook for controlled data fixes. Look up: live, read-only lookups in the public F&O Data Reference for standard tables, fields, data entities and enum values, at the version each result states, with a link to the reference page. It covers standard Microsoft objects only; custom and ISV objects are not in it, and names that are not found are flagged. Standard first: answers aim to separate standard features from extensions, flag anything unverified, and point to current Microsoft Learn pages so you can check. Guidance is general and should be validated against your own solution and current Microsoft documentation. Independent work by Dr Dynamics Ltd; not affiliated with or endorsed by Microsoft.",
+        "longDescription": "A senior Dynamics 365 Finance & Operations solution architect inside your assistant. Design and plan: architecture, fit-gap, configuration, integration, data migration, environments and ALM, security, performance, testing, cutover, change management and adoption. Review: blueprint reviews, health checks and go-live readiness, with a findings register that types each finding as an Assertion, Risk or Issue, plus questions that help uncover what is still hidden. Query: guidance and example SQL for non-production F&O databases, covering company and partition joins, date and currency handling, and a runbook for controlled data fixes. Look up: live, read-only lookups in the public Dr Dynamics F&O Reference for standard tables, fields, data entities and enum values, at the version each result states, with a link to the reference page. Navigate: where a page or field is in the client, as numbered click steps from the standard menu path with the tab and group for fields; features, configuration keys, security roles, personalisation and customisations can change what you see. It covers standard Microsoft objects only; custom and ISV objects are not in it, and names that are not found are flagged. Standard first: answers aim to separate standard features from extensions, flag anything unverified, and point to current Microsoft Learn pages so you can check. Guidance is general and should be validated against your own solution and current Microsoft documentation. Independent work by Dr Dynamics Ltd; not affiliated with or endorsed by Microsoft.",
         "developerName": "Dr Dynamics Ltd",
         "category": "Business & Operations",
         "capabilities": [],
@@ -30,19 +30,7 @@
               "description": "Choose the import entity for vendor bank accounts and state its keys.",
               "prompt": "Which data entity should I use to import vendor bank accounts in D365 F&O, and what are its keys?",
               "tools_triggered": "find_entities_for_table, get_entity",
-              "expected_behavior": "Names VendVendorBankAccountEntity (Vendor bank accounts), gives the keys VendorAccountNumber and VendorBankAccountId with the table fields they map to, explains why the other entities on VendBankAccount do not fit, and links the F&O Data Reference page with its version."
-            },
-            {
-              "description": "List the entities that write to a table.",
-              "prompt": "Which data entities write to VendTable?",
-              "tools_triggered": "find_entities_for_table",
-              "expected_behavior": "Lists the writable entities that use VendTable, including VendVendorV2Entity, separates them from read-only ones, and links the reference page."
-            },
-            {
-              "description": "Find amount and currency fields on a large table (paged result).",
-              "prompt": "List the fields of LedgerJournalTrans that hold amounts and currency.",
-              "tools_triggered": "get_table",
-              "expected_behavior": "Lists the LedgerJournalTrans fields AmountCurDebit, AmountCurCredit, CurrencyCode and related exchange-rate fields, citing the reference page and version."
+              "expected_behavior": "Names VendVendorBankAccountEntity (Vendor bank accounts), gives the keys VendorAccountNumber and VendorBankAccountId with the table fields they map to, explains why the other entities on VendBankAccount do not fit, and links the Dr Dynamics F&O Reference page with its version."
             },
             {
               "description": "Get enum values with their stored integers.",
@@ -55,6 +43,18 @@
               "prompt": "Is the released products data entity available in Dataverse?",
               "tools_triggered": "search_objects, get_entity",
               "expected_behavior": "Identifies EcoResReleasedProductV2Entity, says it is available in Dataverse and gives its logical name, with a link to the reference page."
+            },
+            {
+              "description": "Say where a vendor field is set in the client.",
+              "prompt": "Where do I set the terms of payment for a vendor in D365 F&O?",
+              "tools_triggered": "where_is_field",
+              "expected_behavior": "Finds VendTable.PaymTermId (Terms of payment) and gives numbered click steps from the primary path: Accounts payable > Vendors > All vendors, open a record, Payment tab, Payment group, Terms of payment. Mentions the other menus (Procurement and sourcing > Vendors > All vendors) in one line, adds the standard-path note (version; features, configuration keys, security roles, personalisation and customisations can change what you see) and links the reference page."
+            },
+            {
+              "description": "Give the menu path to a list page.",
+              "prompt": "How do I open all purchase orders in D365 F&O?",
+              "tools_triggered": "find_navigation",
+              "expected_behavior": "Gives numbered click steps from the primary path Accounts payable > Purchase orders > All purchase orders, mentions Procurement and sourcing > Purchase orders > All purchase orders in one line as also under, adds the standard-path note with the version and links the reference page. Does not invent a path."
             }
           ],
           "negative": [
@@ -67,7 +67,7 @@
               "prompt": "Show me the custom tables in my environment."
             },
             {
-              "description": "Unrelated request. The plugin should not call any F&O Data Reference tool.",
+              "description": "Unrelated request. The plugin should not call any Dr Dynamics F&O Reference tool.",
               "prompt": "What's the weather in London today?"
             }
           ]
