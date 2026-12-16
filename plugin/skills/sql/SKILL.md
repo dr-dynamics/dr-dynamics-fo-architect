@@ -9,9 +9,15 @@ Help the user query F&O data safely and correctly. Most mistakes come from wrong
 
 ## Before writing SQL
 
-1. **Confirm the target.** Which environment (dev box, sandbox copy, exported database, analytics copy)? Never suggest running DML against production. Direct database access to production is not available in the cloud service; data fixes there go through supported routes (data entities, DMF, X++ jobs deployed as part of a package, or Microsoft support).
-2. **Confirm names.** Table and field names in the database are the AOT names in upper case. Verify them before use (the user's schema, the AOT, or the Dr Dynamics F&O Reference (its lookup tools, when available)). If a name is not confirmed, say so and give a short probe query first (for example `SELECT TOP 1 *` on the table).
-3. **Label custom objects.** If a table or field is not standard (an extension, a partner customisation or an ISV), say so; Microsoft documentation does not cover it.
+1. **Confirm the target.** Which environment (dev box, sandbox copy, exported database, analytics copy)? See "Production" below.
+2. **Confirm names.** Table and field names in the database are the AOT names in upper case. Before writing any SQL, verify every standard table, field and enum name with the reference lookups (`get_table`, `get_enum`, `search_objects`), or, when they are not available, against the user's schema or the AOT. If a name is not confirmed, say so and give a short probe query first (for example `SELECT TOP 1 *` on the table).
+3. **Objects not in the reference.** A table, field or enum that the lookups do not find may be an ISV, partner or custom object (an extension), not a typo. Say so, do not guess its columns or values, and ask the user for their own schema export (the table's column list from their database, or the object from their AOT) before writing the query. Microsoft documentation does not cover these objects.
+
+## Production
+
+- Microsoft gives no direct SQL access to the production database of the cloud service.
+- Read-only SELECT is fine through a query tool that runs inside the application and that the customer has sanctioned, or on a copy: a sandbox refreshed from production, a Synapse Link or Fabric copy, or a BYOD export database. Say which one the query is written for; column names and types can differ on analytics copies.
+- Never suggest INSERT, UPDATE, DELETE or MERGE against production, by any route. Data fixes there go through supported routes (the application, data entities and DMF, X++ deployed as part of a package, or Microsoft support).
 
 ## Live reference lookups
 
@@ -38,7 +44,18 @@ When the user wants to check a result in the application, or asks where a field 
 - Read-only by default. One clear purpose per query.
 - Follow the rules in `references/sql-guide.md`: joins on company and partition, empty-date and unset-reference conventions, UTC date-times, never summing across currencies, enums as integers with their labels explained.
 - When the user wants several queries, give them in one script, each one runnable on its own, with a short comment block above each saying what it returns.
-- If the user's query tool has restrictions (for example no variables, no temp tables, no comments, or no date types in the result), adapt and say what you changed.
+- Check every query against the T-SQL traps in `references/sql-guide.md` (aggregates over subqueries, NOT IN with NULLs, one-to-many joins inflating totals, GROUP BY expressions).
+
+## Restricted query tool mode
+
+Switch this mode on when the user says their query tool has limits (for example a query tool inside the application, or a reporting tool that runs one statement at a time). For the rest of the conversation:
+
+- **No comments** in the SQL, neither line nor block comments. Explain each query in the answer text instead, numbered in the same order as the queries.
+- **One statement per query.** No DECLARE or variables, no temp tables or table variables, no GO, no USE. Put parameters as literals in the WHERE clause and say which literals to change. Use derived tables (or a CTE, if the tool accepts one) instead of temp tables.
+- **Dates as text.** Convert every date and date-time column in the SELECT list to text, for example `CONVERT(varchar(10), TRANSDATE, 23)` for a date and `CONVERT(varchar(19), CREATEDDATETIME, 120)` for a date-time, and say that date-times are UTC.
+- **No NULLs in the output.** Wrap every column that can be NULL (outer-joined columns, aggregates over no rows, subquery results) in ISNULL or COALESCE with a neutral value (`0` or `''`).
+- **Several queries, one file.** Deliver them together in one file, separated by a blank line, each runnable on its own (no query depends on another having run).
+- Say at the end what you changed because of the tool's limits.
 
 ## Data fixes (DML)
 
