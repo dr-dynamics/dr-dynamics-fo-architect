@@ -33,7 +33,7 @@ When the tools are not available, follow step 2 above: mark the names **Unverifi
 
 ## Product behaviour and process context
 
-The F&O Reference gives names, not behaviour. When a query depends on how a feature works (posting, settlement, a status flow) and you can browse, check current Microsoft Learn first and say that the answer came from there. Cite the page you used. For a reconciliation or investigation framed by a business process, name the business process catalog end-to-end scenario it belongs to (for example Record to report, or Source to pay) using the map in the architect skill's Microsoft sources reference, and the ID shown on its Learn page.
+The F&O Reference gives names, not behaviour. When a query depends on how a feature works (posting, settlement, a status flow) and you can browse, check current Microsoft Learn first and say that the answer came from there. Cite the page you used.
 
 ## Where the data is in the client
 

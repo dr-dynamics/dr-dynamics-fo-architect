@@ -24,14 +24,11 @@ The lookups are read-only. The reference covers standard Microsoft objects only,
 
 The plugin's only connection is the Dr Dynamics F&O Reference above. When an answer depends on current product facts and the model can browse, the skills check current Microsoft Learn first and say that the answer came from there.
 
-The skills carry a short map, in our own words, of the Success by Design phases, reviews and implementation guide chapters, and of the business process catalog end-to-end scenarios with their catalog IDs. The guidance itself is read from Microsoft Learn at answer time; none of it is copied into the plugin.
-
 ## Example prompts
 
 - Help me design a D365 F&O implementation architecture.
 - Review our go-live readiness: UAT 70% done, go-live in 3 weeks.
 - Which data entity should I use to import vendor bank accounts, and what are its keys?
-- Which business process catalog end-to-end process covers vendor invoices, and what is its ID?
 - Where do I set the terms of payment on a vendor?
 - How do I open all purchase orders?
 - What are the best practices for data migration?

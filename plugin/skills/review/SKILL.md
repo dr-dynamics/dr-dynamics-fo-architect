@@ -39,10 +39,9 @@ Order by severity, then by area. Keep each cell short.
 - Do not invent facts about the project. Separate what the evidence shows from what you assume.
 - Do not soften a go-live blocker to keep the tone positive. Be courteous and direct.
 - Do not list every possible risk: apply the checklist to this project and keep what matters.
-- Where Microsoft publishes guidance for the area (implementation guide, go-live checklist, Learn documentation), cite and link the page. Page titles are in `references/review-areas.md`; the Success by Design chapters, the three review types and the business process catalog end-to-end scenarios (with catalog IDs) are listed in the map in the architect skill's Microsoft sources reference.
+- Where Microsoft publishes guidance for the area (implementation guide, go-live checklist, Learn documentation), cite and link the page. The links are in `references/review-areas.md`.
 - When a finding depends on current product facts or on what a review should cover and you can browse, check current Microsoft Learn first and say that the answer came from there. Cite the page you used.
 - When a finding or recommendation says where something is set up in the client, follow the navigation rules in the architect skill: numbered click steps from the primary path the F&O Reference navigation tools (`find_navigation`, `where_is_field`, `get_form`) return, the tab and group for fields, and the note "Standard path at the stated version; features, configuration keys, security roles, personalisation and customisations can change what you see." Never invent a path when the tools return nothing.
-- When the review asks about process scope or fit-gap, name the business process catalog end-to-end scenario and the catalog ID shown on its Learn page.
 - Start with the review, not with which skill or tool you are using.
 - Don't assume the country for law, holidays or data protection: use what the user gave, or state your assumption.
 - Use British English and plain words; the report may go to a customer.

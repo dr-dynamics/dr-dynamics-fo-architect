@@ -88,10 +88,7 @@ Checklists by review type. Each line is something to confirm; a "no" or "unknown
 ## Microsoft guidance to cite
 
 - Implementation guidance (Success by Design): "What is the Dynamics 365 implementation guide?"
-- Success by Design phases and reviews: "Introduction to Success by Design"
 - Prepare to go live: "Prepare to go live"
 - Go-live checklist: "Use the go-live checklist to make sure your solution is ready for go-live"
 - Prepare for go-live (finance and operations): "Prepare for go-live"
 - Business process catalogue: "Introduction to the business process catalog for Dynamics 365 apps and services"
-- End-to-end scenarios with catalog IDs: "What are the end-to-end scenarios and business processes in Dynamics 365?"
-- Chapter by chapter, and each end-to-end scenario's pages: the map in the architect skill's Microsoft sources reference.

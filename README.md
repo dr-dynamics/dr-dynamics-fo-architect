@@ -26,9 +26,9 @@ The plugin uses one server of its own, in both Claude and ChatGPT:
 |---|---|---|
 | `fo-reference` (`https://mcp.drdynamics.co.uk/mcp`) | Ours (Dr Dynamics) | Standard tables, fields, data entities and enums, and where forms and fields are in the client, in the [Dr Dynamics F&O Reference](https://www.drdynamics.co.uk/reference) |
 
-For Microsoft Learn (Success by Design, the implementation guide, the business process catalog end-to-end scenarios, product documentation), the skills carry a short map, in our own words, of the Success by Design chapters and the business process catalog end-to-end scenarios (page titles and catalog IDs only); the content itself is read live. When an answer depends on current product facts and the model can browse, the skills check current Microsoft Learn first and say that the answer came from there.
+For Microsoft Learn (Success by Design, the implementation guide, product documentation): when an answer depends on current product facts and the model can browse, the skills check current Microsoft Learn first and say that the answer came from there.
 
-The skills name no tools other than the plugin's own (2.1.x named Microsoft Learn tools; 2.2.0 went back to the 2.0.0 wording).
+The skills name no tools other than the plugin's own (2.1.x named Microsoft Learn tools; 2.2.0 went back to the 2.0.0 wording). The Success by Design / business process catalog map (2.1.0 to 2.2.0) is held back from 2.2.1.
 
 Skills load by themselves when a request matches. To call one directly: `/dr-dynamics:architect`, `/dr-dynamics:review`, `/dr-dynamics:sql`.
 
@@ -37,7 +37,6 @@ Skills load by themselves when a request matches. To call one directly: `/dr-dyn
 - Help me design a D365 F&O implementation architecture.
 - What's new in D365 F&O and what's coming?
 - Where in Success by Design does the solution blueprint review happen, and what does it cover?
-- Which BPC end-to-end process covers vendor invoices, and what is its ID?
 - Where do I set the terms of payment on a vendor?
 - How do I open all purchase orders?
 - What are the best practices for data migration?
