@@ -21,10 +21,20 @@ Layout:
   LICENSE.md              single source; copied into plugin/ by this script.
                           plugin/README.md is its own short file (no setup
                           steps); the full install guide is the root README.md.
+  copilot/                Microsoft 365 Copilot declarative agent source: agent.json
+                          (listing texts, starters, MCP action), instructions.md,
+                          app-id.txt (the app id; never change it), color.png and
+                          outline.png (build/make_icon.py --copilot). Written to
+                          dist/copilot/ with copies of plugin/skills/ and zipped as
+                          dist/<name>-<version>-copilot.zip.
   build/                  this script and the icon generator (never shipped).
 
 Usage (from the repository root):
     python3 build/build.py --banned <private terms list> [--check-links]
+        [--target all|chatgpt|copilot] [--validate-schemas]
+
+--validate-schemas downloads Microsoft's published JSON schemas for the Copilot
+manifests and validates dist/copilot/ against them (needs the jsonschema package).
 
 The terms list is kept OUTSIDE this repository. One term per line; lines
 starting with # are ignored. Matching is whole-word, case-insensitive.
@@ -67,6 +77,7 @@ MCP_HOSTS = {"fo-reference": MCP_HOST}
 # server in a plugin, so only servers on domains we own.
 OPENAI_MCP_SERVERS = {"fo-reference"}
 MCP_ENDPOINTS = set()
+COPILOT_BUILT = []    # non-empty once dist/copilot/ is written in this run
 SYNCED = ["LICENSE.md"]
 # Claude directory content policy for plugin/ (see check_directory_policy).
 POLICY_EXEMPT = {"README.md", "CHANGELOG.md", "LICENSE.md"}
@@ -109,6 +120,22 @@ CLAUDE_KEYS = {"name", "displayName", "version", "description", "author", "homep
                "repository", "license", "keywords", "icon", "categories", "tags",
                "contributors", "_comment", "$comment",
                "privacyPolicyUrl", "supportUrl", "termsOfServiceUrl", "documentationUrl"}
+
+COPILOT = ROOT / "copilot"
+COPILOT_DIST = ROOT / "dist" / "copilot"
+APP_MANIFEST_VERSION = "1.31"
+DA_VERSION = "v1.9"
+PLUGIN_SCHEMA_VERSION = "v2.4"
+COPILOT_SCHEMAS = {
+    "manifest.json": f"https://developer.microsoft.com/json-schemas/teams/v{APP_MANIFEST_VERSION}/MicrosoftTeams.schema.json",
+    "declarativeAgent.json": f"https://developer.microsoft.com/json-schemas/copilot/declarative-agent/{DA_VERSION}/schema.json",
+    "ai-plugin.json": f"https://developer.microsoft.com/json-schemas/copilot/plugin/{PLUGIN_SCHEMA_VERSION}/schema.json",
+}
+COPILOT_ICONS = {"color.png": (192, 192), "outline.png": (32, 32)}
+# Agent Store: no URLs, emojis, hidden characters or instructional phrases in the
+# texts that can steer the model (description, instructions, starters, plugin descriptions).
+STORE_PHRASES = re.compile(r"\b(ignore|delete|reset|new instructions|if the user says|answer in bold|do not print)\b", re.I)
+HIDDEN_OR_EMOJI = re.compile("[​-‏‪-‮⁠-⁤﻿\U0001F000-\U0001FFFF☀-➿]")
 
 errors = []
 
@@ -377,6 +404,9 @@ def scanned_files():
     files = [f for f in plugin_files() if f.suffix in TEXT_SUFFIXES]
     files += [LISTING, ROOT / ".claude-plugin" / "marketplace.json"]
     files += [f for f in ROOT.glob("*.md")]
+    # the Copilot build output, when it was written in this run
+    files += [f for f in sorted(COPILOT_DIST.rglob("*")) if f.is_file() and f.suffix in TEXT_SUFFIXES] \
+        if COPILOT_BUILT else []
     return files
 
 
@@ -454,12 +484,228 @@ def package_openai(m, extensions, mcp):
     return out, hashlib.sha256(out.read_bytes()).hexdigest()
 
 
+def _png_size(path):
+    head = path.read_bytes()[:24]
+    if head[:8] != b"\x89PNG\r\n\x1a\n":
+        return None
+    return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+
+
+def _skill_frontmatter(text):
+    fm = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+    if not fm:
+        return None, text
+    return fm.group(1), text[fm.end():]
+
+
+def build_copilot(m):
+    """Write dist/copilot/: app manifest, declarative agent, MCP plugin manifest,
+    icons and copies of the skills. Skills are copied unchanged."""
+    try:
+        src = json.loads((COPILOT / "agent.json").read_text(encoding="utf-8"))
+        instructions = (COPILOT / "instructions.md").read_text(encoding="utf-8").strip()
+        app_id = (COPILOT / "app-id.txt").read_text(encoding="utf-8").strip()
+    except Exception as e:  # noqa: BLE001
+        errors.append(f"copilot/: cannot read the agent source: {e}")
+        return None
+    if not re.fullmatch(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", app_id):
+        errors.append("copilot/app-id.txt: must hold one lower-case GUID")
+    if COPILOT_DIST.exists():
+        shutil.rmtree(COPILOT_DIST)
+    COPILOT_DIST.mkdir(parents=True)
+    name, act = src["name"], src["action"]
+
+    manifest = {
+        "$schema": COPILOT_SCHEMAS["manifest.json"],
+        "manifestVersion": APP_MANIFEST_VERSION,
+        "version": m["version"],
+        "id": app_id,
+        "developer": {"name": src["developerName"], "websiteUrl": src["websiteUrl"],
+                      "privacyUrl": src["privacyUrl"], "termsOfUseUrl": src["termsOfUseUrl"]},
+        "icons": {"color": "color.png", "outline": "outline.png"},
+        "name": {"short": name, "full": name},
+        "description": {"short": src["shortDescription"], "full": src["description"]},
+        "accentColor": src["accentColor"],
+        "copilotAgents": {"declarativeAgents": [{"id": "declarativeAgent", "file": "declarativeAgent.json"}]},
+    }
+    agent = {
+        "$schema": COPILOT_SCHEMAS["declarativeAgent.json"],
+        "version": DA_VERSION,
+        "name": name,
+        "description": src["description"],
+        "instructions": instructions,
+        "disclaimer": {"text": src["disclaimer"]},
+        "conversation_starters": src["conversationStarters"],
+        "actions": [{"id": act["id"], "file": "ai-plugin.json"}],
+        "agent_skills": [{"folder": f"skills/{s}"} for s in src["skills"]],
+    }
+    if src.get("webSearchSites"):
+        agent["capabilities"] = [{"name": "WebSearch", "sites": [{"url": u} for u in src["webSearchSites"]]}]
+    plugin = {
+        "$schema": COPILOT_SCHEMAS["ai-plugin.json"],
+        "schema_version": PLUGIN_SCHEMA_VERSION,
+        "name_for_human": name,
+        "namespace": act["namespace"],
+        "description_for_human": act["descriptionForHuman"],
+        "description_for_model": act["descriptionForModel"],
+        "privacy_policy_url": src["privacyUrl"],
+        "legal_info_url": src["termsOfUseUrl"],
+        # dynamic tool discovery: no pinned functions, every server tool resolved at runtime
+        "functions": [],
+        "runtimes": [{"type": "RemoteMCPServer", "auth": {"type": "None"},
+                      "spec": {"url": act["url"]}, "run_for_functions": ["*"]}],
+    }
+    for fname, doc in (("manifest.json", manifest), ("declarativeAgent.json", agent), ("ai-plugin.json", plugin)):
+        (COPILOT_DIST / fname).write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    for icon in COPILOT_ICONS:
+        shutil.copyfile(COPILOT / icon, COPILOT_DIST / icon)
+    for s in src["skills"]:
+        shutil.copytree(PLUGIN / "skills" / s, COPILOT_DIST / "skills" / s)
+    COPILOT_BUILT.append(True)
+    return {"manifest": manifest, "agent": agent, "plugin": plugin, "src": src}
+
+
+def check_copilot(m, built):
+    """Microsoft limits for the declarative agent, app manifest, plugin manifest and skills,
+    plus the Agent Store text rules. Prints the character counts."""
+    if not built:
+        return
+    man, agent, plugin, src = built["manifest"], built["agent"], built["plugin"], built["src"]
+    where = "dist/copilot"
+
+    def limit(label, text, n, minimum=1):
+        size = len(text)
+        print(f"  {label}: {size} / {n}")
+        if size > n or len(text.strip()) < minimum:
+            errors.append(f"{where}: {label} is {size} characters (limit {n})")
+
+    print("Copilot limits:")
+    limit("agent name", agent["name"], 100)
+    limit("agent description", agent["description"], 1000)
+    limit("agent instructions", agent["instructions"], 8000)
+    if len(agent["instructions"]) > 3000:
+        print("  note: instructions are over the 3,000-character target")
+    limit("disclaimer", agent["disclaimer"]["text"], 500)
+    limit("app name (short)", man["name"]["short"], 30)
+    limit("app description (short)", man["description"]["short"], 80)
+    limit("app description (full)", man["description"]["full"], 4000)
+    limit("developer name", man["developer"]["name"], 32)
+    limit("plugin description_for_human", plugin["description_for_human"], 100)
+    limit("plugin description_for_model", plugin["description_for_model"], 2048)
+    starters = agent["conversation_starters"]
+    print(f"  conversation starters: {len(starters)} / 12")
+    if not 3 <= len(starters) <= 12:
+        errors.append(f"{where}: needs 3 to 12 conversation starters (has {len(starters)})")
+    if len({s.get('title') for s in starters}) != len(starters):
+        errors.append(f"{where}: conversation starter titles must be unique")
+    print(f"  agent skills: {len(agent['agent_skills'])} / 8")
+    if len(agent["agent_skills"]) > 8:
+        errors.append(f"{where}: more than 8 agent skills")
+    if not (man["name"]["short"] == agent["name"] == plugin["name_for_human"]):
+        errors.append(f"{where}: app name, agent name and plugin name_for_human must be identical")
+    if man["version"] != m["version"]:
+        errors.append(f"{where}: manifest version {man['version']} does not match plugin.json {m['version']}")
+
+    # Agent Store text rules
+    steer = [("agent description", agent["description"]), ("agent instructions", agent["instructions"]),
+             ("app description (short)", man["description"]["short"]),
+             ("plugin description_for_human", plugin["description_for_human"]),
+             ("plugin description_for_model", plugin["description_for_model"]),
+             ("disclaimer", agent["disclaimer"]["text"])]
+    steer += [(f"starter {i + 1}", f"{s.get('title', '')} {s['text']}") for i, s in enumerate(starters)]
+    for label, text in steer:
+        for what, rx in (("web address", re.compile(r"https?://|\bwww\.", re.I)),
+                         ("instructional phrase", STORE_PHRASES),
+                         ("emoji or hidden character", HIDDEN_OR_EMOJI)):
+            hit = rx.search(text)
+            if hit:
+                errors.append(f"{where}: {label}: {what} not allowed by the Agent Store: {hit.group(0)!r}")
+
+    # files: only text files and the two icons; skill host limits
+    files = sorted(f for f in COPILOT_DIST.rglob("*") if f.is_file())
+    for f in files:
+        rel = f.relative_to(COPILOT_DIST).as_posix()
+        if f.suffix.lower() == ".png":
+            if rel not in COPILOT_ICONS:
+                errors.append(f"{where}/{rel}: only color.png and outline.png may be images")
+            elif _png_size(f) != COPILOT_ICONS[rel]:
+                errors.append(f"{where}/{rel}: must be {COPILOT_ICONS[rel][0]}x{COPILOT_ICONS[rel][1]} PNG (is {_png_size(f)})")
+        elif f.suffix not in {".md", ".json"}:
+            errors.append(f"{where}/{rel}: not a text file this package may hold")
+    skill_files = [f for f in files if f.relative_to(COPILOT_DIST).parts[0] == "skills"]
+    print(f"  skill files: {len(skill_files)} / 350")
+    if len(skill_files) > 350:
+        errors.append(f"{where}: more than 350 files across the skills")
+    for f in skill_files:
+        depth = len(f.relative_to(COPILOT_DIST / "skills").parts) - 1   # folders inside skills/
+        if depth > 3:
+            errors.append(f"{where}/{f.relative_to(COPILOT_DIST).as_posix()}: folder depth over 3")
+    for s in agent["agent_skills"]:
+        skill = COPILOT_DIST / s["folder"] / "SKILL.md"
+        if not skill.exists():
+            errors.append(f"{where}/{s['folder']}: SKILL.md missing")
+            continue
+        fm, body = _skill_frontmatter(skill.read_text(encoding="utf-8"))
+        nm = re.search(r"^name:\s*(.+)$", fm or "", re.M)
+        if not nm or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", nm.group(1).strip()) or len(nm.group(1).strip()) > 64 \
+                or nm.group(1).strip() != Path(s["folder"]).name:
+            errors.append(f"{where}/{s['folder']}/SKILL.md: name must be lower-case, hyphenated, at most 64 and equal the folder")
+        print(f"  skill {Path(s['folder']).name} instructions: {len(body)} / 20000")
+        if len(body) >= 20000:
+            errors.append(f"{where}/{s['folder']}/SKILL.md: instructions must be under 20,000 characters")
+    for ref in [a["file"] for a in agent["actions"]] + list(man["icons"].values()) \
+            + [d["file"] for d in man["copilotAgents"]["declarativeAgents"]]:
+        if not (COPILOT_DIST / ref).exists():
+            errors.append(f"{where}: referenced file {ref} is missing")
+    host = urlparse(plugin["runtimes"][0]["spec"]["url"])
+    if host.scheme != "https" or host.hostname != MCP_HOST:
+        errors.append(f"{where}/ai-plugin.json: MCP url must be https on {MCP_HOST}")
+
+
+def validate_copilot_schemas():
+    """Validate dist/copilot/ JSON files against Microsoft's published schemas."""
+    try:
+        import jsonschema
+    except ImportError:
+        errors.append("--validate-schemas needs the jsonschema package")
+        return
+    for fname, url in COPILOT_SCHEMAS.items():
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (schema check)"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                schema = json.loads(r.read().decode("utf-8-sig"))
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"schema {url}: cannot download ({e})")
+            continue
+        doc = json.loads((COPILOT_DIST / fname).read_text(encoding="utf-8"))
+        cls = jsonschema.validators.validator_for(schema)
+        found = sorted(cls(schema).iter_errors(doc), key=lambda e: list(e.path))
+        for e in found:
+            errors.append(f"dist/copilot/{fname}: schema: {'/'.join(map(str, e.path)) or '(root)'}: {e.message[:300]}")
+        print(f"Schema check {fname} against {url.split('json-schemas/')[1]}: {len(found)} error(s)")
+
+
+def package_copilot(m):
+    out = ROOT / "dist" / f"{m['name']}-{m['version']}-copilot.zip"
+    files = sorted(f for f in COPILOT_DIST.rglob("*") if f.is_file())
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+        for f in files:   # manifest.json and the icons at the ZIP root
+            z.write(f, f.relative_to(COPILOT_DIST).as_posix())
+    if out.stat().st_size > 10 * 1024 * 1024:
+        print("WARNING: the Copilot package is over 10 MB")
+    return out, hashlib.sha256(out.read_bytes()).hexdigest()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--banned", help="private list of terms that must never appear")
     ap.add_argument("--check-links", action="store_true")
     ap.add_argument("--live-tag", default=LIVE_TAG,
                     help=f"tag of the version live in the Claude directory (default {LIVE_TAG})")
+    ap.add_argument("--target", choices=["all", "chatgpt", "copilot"], default="all",
+                    help="which ZIPs to build (the plugin checks always run)")
+    ap.add_argument("--validate-schemas", action="store_true",
+                    help="validate dist/copilot/ against Microsoft's published JSON schemas")
     a = ap.parse_args()
 
     sync_shared()
@@ -471,6 +717,12 @@ def main():
     check_directory_policy()
     check_tool_names()
     check_new_addresses(a.live_tag)
+    copilot = None
+    if a.target in ("all", "copilot") and m:
+        copilot = build_copilot(m)
+        check_copilot(m, copilot)
+        if a.validate_schemas and copilot:
+            validate_copilot_schemas()
     if a.banned:
         print(f"Blocked-terms scan: {check_banned(a.banned)} terms checked")
     else:
@@ -483,9 +735,13 @@ def main():
             print("ERROR:", e)
         print(f"\nFAILED with {len(errors)} error(s). Nothing packaged.")
         sys.exit(1)
-    out, sha = package_openai(m, ext, mcp)
     print(f"\nOK  Claude: push to GitHub (the directory reads plugin/)")
-    print(f"OK  ChatGPT: {out.relative_to(ROOT)}\nsha256 {sha}")
+    if a.target in ("all", "chatgpt"):
+        out, sha = package_openai(m, ext, mcp)
+        print(f"OK  ChatGPT: {out.relative_to(ROOT)}\nsha256 {sha}")
+    if copilot:
+        out, sha = package_copilot(m)
+        print(f"OK  Copilot: {out.relative_to(ROOT)}\nsha256 {sha}")
 
 
 if __name__ == "__main__":

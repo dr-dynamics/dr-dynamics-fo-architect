@@ -1,0 +1,48 @@
+{
+  "_comment": "Source for the Microsoft 365 Copilot declarative agent. build/build.py writes dist/copilot/ from this file, copilot/instructions.md, copilot/app-id.txt (never change it), the two icons here and plugin/skills/. No web addresses in description, shortDescription, disclaimer or conversationStarters (Agent Store rule).",
+  "name": "Dr Dynamics F&O Architect",
+  "developerName": "Dr Dynamics Ltd",
+  "websiteUrl": "https://www.drdynamics.co.uk/tools/dr-dynamics-plugin",
+  "privacyUrl": "https://www.drdynamics.co.uk/privacy-policy",
+  "termsOfUseUrl": "https://www.drdynamics.co.uk/terms",
+  "supportUrl": "https://www.drdynamics.co.uk/contact",
+  "accentColor": "#F8682C",
+  "shortDescription": "D365 F&O architecture, reviews, safe SQL and standard object lookups",
+  "description": "A senior Dynamics 365 Finance & Operations solution architect in Microsoft 365 Copilot. Design and plan: architecture, fit-gap, configuration, integration, data migration, environments and ALM, security, performance, testing, cutover, change management and adoption. Review: solution blueprint reviews, health checks and go-live readiness, with a findings register that types each finding as an assertion, risk or issue. Query: example SQL for non-production F&O databases, covering company and partition joins, date and currency handling, and a runbook for controlled data fixes. Look up: read-only lookups in the public Dr Dynamics F&O Reference for standard tables, fields, data entities, enum values, forms and menu paths, at the version each result states, with a link to cite. Standard first: answers separate standard features from extensions and flag anything unverified. Independent work by Dr Dynamics Ltd; not affiliated with or endorsed by Microsoft.",
+  "disclaimer": "Independent work by Dr Dynamics Ltd. Not affiliated with or endorsed by Microsoft. Guidance is general; validate it against your own solution and current Microsoft documentation.",
+  "conversationStarters": [
+    {
+      "title": "Find a field",
+      "text": "Where do I set the terms of payment for a vendor in D365 F&O?"
+    },
+    {
+      "title": "Choose a data entity",
+      "text": "Which data entity should I use to import vendor bank accounts in D365 F&O, and what are its keys?"
+    },
+    {
+      "title": "Open a list page",
+      "text": "How do I open all purchase orders in D365 F&O?"
+    },
+    {
+      "title": "Blueprint review",
+      "text": "Run a solution blueprint review on our F&O design. What do you need from me?"
+    },
+    {
+      "title": "Reconcile AP to GL",
+      "text": "Write a SQL query to reconcile the accounts payable subledger to the general ledger in a sandbox database."
+    },
+    {
+      "title": "Enum values",
+      "text": "What are the stored integer values of the journal type enum on LedgerJournalTable?"
+    }
+  ],
+  "action": {
+    "id": "foReference",
+    "namespace": "foreference",
+    "url": "https://mcp.drdynamics.co.uk/mcp",
+    "descriptionForHuman": "Read-only lookups of standard D365 F&O tables, fields, entities, enums, forms and menu paths.",
+    "descriptionForModel": "Read-only lookups in the public Dr Dynamics F&O Reference of standard Dynamics 365 Finance & Operations objects: tables, fields, data entities, enums, forms and menu paths, at the version each result states. Use it to check an object name before stating it, to find the data entity that loads a table, to list enum values, and to say where a form or field is in the client. It holds no custom, ISV or customer objects and no data from any environment. Every result has a reference page link to cite."
+  },
+  "webSearchSites": ["https://learn.microsoft.com"],
+  "skills": ["architect", "review", "sql"]
+}

@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "description": "Local build tools for the Copilot target. Not shipped.",
+  "devDependencies": {
+    "@microsoft/m365agentstoolkit-cli": "^1.1.19",
+    "@microsoft/wiqd": "1.4.0"
+  }
+}
