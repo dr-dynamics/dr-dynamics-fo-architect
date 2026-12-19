@@ -13,6 +13,10 @@ Dr Dynamics F&O Architect is a declarative agent for Microsoft 365 Copilot Chat.
 - **No Dynamics 365 environment.** The agent never connects to one and needs no customer data.
 - **Environment validity:** the MCP server is public and stays online for as long as the offer is listed, so these notes stay valid for health checks.
 
+## Open the agent from Agents
+
+In Copilot Chat, open the sidebar, select **Agents**, then **Dr Dynamics F&O Architect**, and enter each prompt in that chat, or select a conversation starter. Prompts typed in the main Copilot chat go to Copilot itself, not to the agent. On the unlicensed test account, typing @ showed no agent picker, so please open the agent from Agents.
+
 ## First use: one consent prompt
 
 The first time the agent calls the action, Copilot asks once: "I'll connect to Dr Dynamics F&O Architect to help with this and future requests. You can manage access anytime in Settings." Select **Allow**. Later calls don't ask again.

@@ -34,6 +34,8 @@ To do the same in the Teams admin center, go to Teams apps > Manage apps, select
 ## What users see
 
 - The agent appears in Copilot Chat under Agents as "Dr Dynamics F&O Architect", with six conversation starters and the disclaimer at the bottom.
+- **Tell users to open the agent from Agents.** In Copilot Chat (on the web, in the Windows app, in Teams or in the Outlook Copilot pane), they open the Copilot sidebar, select **Agents**, then **Dr Dynamics F&O Architect**, and ask their question in that chat. A conversation starter works too. Copilot doesn't pass questions typed in the main Copilot chat to the agent on its own. Those questions get Copilot's general answer, without the agent's checks or citations. In our tests on accounts without a Copilot licence, typing @ didn't show an agent picker, so don't rely on @mention.
+- To keep the agent at the top of users' Agents list, pin it for them. In the Microsoft 365 admin center, go to **Agents** > **All agents**, open the **...** menu, select **Manage pinned agents**, then **Pin agent**. You can pin it for everyone or for chosen users or groups. This needs the AI Administrator role, works only for an agent that is deployed to users, and can take up to six hours to show.
 - The first time it looks something up, Copilot asks each user once to allow the connection to Dr Dynamics F&O Architect. The user selects **Allow**. They can withdraw this later in Copilot settings.
 
 ## Update
