@@ -85,6 +85,7 @@ These match the app manifest, which the Store requires. Before submitting, check
 
 - **Pricing:** free. No in-app purchases. In Partner Center, answer "No" to additional purchases and "No" to Microsoft Entra ID / single sign-on.
 - **Licensing note:** works with Microsoft 365 Copilot Chat, and no Microsoft 365 Copilot licence is required. What we tested: on 19 December 2026 the agent was sideloaded into our own tenant and run on an account without a Copilot licence, which Copilot shows as "M365 Copilot (Basic)". All six conversation starters and prompts for all eight lookups worked. The debug panel showed every lookup returning 200 OK, and each answer cited the reference page and version 10.0.49. We ran three conversation starters each in Copilot Chat on the web, in Copilot in Teams on the web and in the Copilot pane in Outlook on the web; all three clients passed.
+- **How to open it:** in Copilot Chat (on the web, in the Windows app, in Teams or in the Outlook Copilot pane), open the Copilot sidebar, select **Agents**, then **Dr Dynamics F&O Architect**, and ask the question in that chat. A conversation starter works too. Copilot doesn't pass questions typed in the main Copilot chat to the agent on its own. Those questions get Copilot's general answer, without the agent's checks or citations. In our tests on accounts without a Copilot licence, typing @ didn't show an agent picker, so don't rely on @mention.
 
 ## Screenshots
 
