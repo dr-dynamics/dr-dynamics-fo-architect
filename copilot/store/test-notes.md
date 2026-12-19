@@ -139,6 +139,7 @@ It states version 10.0.49 and links the form reference page.
 
 - The reference covers standard Microsoft objects only. A name that is not found is reported as not in the standard reference (it may be custom, ISV or misspelt), and the closest standard names are offered. The agent does not invent object names.
 - Menu paths are the standard path at the stated version. Answers say that features, configuration keys, security roles, personalisation and customisations can change what a user sees.
+- Every tool call is a read-only lookup; the server answers in under half a second (measured 0.29-0.40 s for get_table). Most of the response time is Copilot's own reasoning.
 - SQL help is for non-production copies only. The agent does not propose SQL that changes data in production.
 - Microsoft Learn is used through web search limited to learn.microsoft.com, for product facts that change over time.
 - The disclaimer shown under the chat reads: "Independent work by Dr Dynamics Ltd. Not affiliated with or endorsed by Microsoft. Guidance is general; validate it against your own solution and current Microsoft documentation."

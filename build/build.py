@@ -715,7 +715,11 @@ def package_copilot(m):
     files = sorted(f for f in COPILOT_DIST.rglob("*") if f.is_file())
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for f in files:   # manifest.json and the icons at the ZIP root
-            z.write(f, f.relative_to(COPILOT_DIST).as_posix())
+            # fixed timestamp: the same sources give the same ZIP and sha256
+            info = zipfile.ZipInfo(f.relative_to(COPILOT_DIST).as_posix(), (1980, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            info.external_attr = 0o644 << 16
+            z.writestr(info, f.read_bytes())
     if out.stat().st_size > 10 * 1024 * 1024:
         print("WARNING: the Copilot package is over 10 MB")
     return out, hashlib.sha256(out.read_bytes()).hexdigest()

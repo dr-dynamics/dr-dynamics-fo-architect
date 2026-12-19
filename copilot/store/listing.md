@@ -84,7 +84,7 @@ These match the app manifest, which the Store requires. Before submitting, check
 ## Pricing and licensing
 
 - **Pricing:** free. No in-app purchases. In Partner Center, answer "No" to additional purchases and "No" to Microsoft Entra ID / single sign-on.
-- **Licensing note:** works with Microsoft 365 Copilot Chat, and no Microsoft 365 Copilot licence is required. What we tested: on 19 December 2026 the agent was sideloaded into our own tenant and run on an account without a Copilot licence, which Copilot shows as "M365 Copilot (Basic)". All six conversation starters and prompts for all eight lookups worked. The debug panel showed every lookup returning 200 OK, and each answer cited the reference page and version 10.0.49. We tested Copilot Chat on the web; see the client test in the submission report for Teams and Outlook.
+- **Licensing note:** works with Microsoft 365 Copilot Chat, and no Microsoft 365 Copilot licence is required. What we tested: on 19 December 2026 the agent was sideloaded into our own tenant and run on an account without a Copilot licence, which Copilot shows as "M365 Copilot (Basic)". All six conversation starters and prompts for all eight lookups worked. The debug panel showed every lookup returning 200 OK, and each answer cited the reference page and version 10.0.49. We ran conversation starters in Copilot Chat on the web and in the Copilot pane in Outlook on the web; both passed.
 
 ## Screenshots
 
@@ -92,9 +92,9 @@ Five screenshots, 1366x768 PNG, each under 1 MB, in `copilot/store/screenshots/`
 
 | File | Caption |
 |---|---|
-| `01-field-location.png` | Find where a field is set, with the reference version and a link to the reference page. |
+| `01-field-location.png` | Ask where a field is set and get the menu path, the form, table and field, and the reference page and version. |
 | `02-data-entity-keys.png` | Choose the data entity for an import and see its keys, checked against the reference. |
-| `03-menu-path.png` | Get the standard menu path to a list page, with the form and menu item it opens. |
+| `03-menu-path.png` | Ask for the standard menu path to a list page, with a citation to the reference. |
 | `04-reconciliation-sql.png` | Read-only reconciliation SQL for a sandbox, built on standard tables checked in the reference. |
 | `05-blueprint-review.png` | A blueprint review that checks the standard objects in your design and cites them. |
 
