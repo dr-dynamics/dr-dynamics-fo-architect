@@ -84,7 +84,7 @@ These match the app manifest, which the Store requires. Before submitting, check
 ## Pricing and licensing
 
 - **Pricing:** free. No in-app purchases. In Partner Center, answer "No" to additional purchases and "No" to Microsoft Entra ID / single sign-on.
-- **Licensing note:** works with Microsoft 365 Copilot Chat, and no Microsoft 365 Copilot licence is required. What we tested: on 19 December 2026 the agent was sideloaded into our own tenant and run on an account without a Copilot licence, which Copilot shows as "M365 Copilot (Basic)". All six conversation starters and prompts for all eight lookups worked. The debug panel showed every lookup returning 200 OK, and each answer cited the reference page and version 10.0.49. We ran conversation starters in Copilot Chat on the web and in the Copilot pane in Outlook on the web; both passed.
+- **Licensing note:** works with Microsoft 365 Copilot Chat, and no Microsoft 365 Copilot licence is required. What we tested: on 19 December 2026 the agent was sideloaded into our own tenant and run on an account without a Copilot licence, which Copilot shows as "M365 Copilot (Basic)". All six conversation starters and prompts for all eight lookups worked. The debug panel showed every lookup returning 200 OK, and each answer cited the reference page and version 10.0.49. We ran three conversation starters each in Copilot Chat on the web, in Copilot in Teams on the web and in the Copilot pane in Outlook on the web; all three clients passed.
 
 ## Screenshots
 
