@@ -135,7 +135,11 @@ COPILOT_ICONS = {"color.png": (192, 192), "outline.png": (32, 32)}
 # Agent Store: no URLs, emojis, hidden characters or instructional phrases in the
 # texts that can steer the model (description, instructions, starters, plugin descriptions).
 STORE_PHRASES = re.compile(r"\b(ignore|delete|reset|new instructions|if the user says|answer in bold|do not print)\b", re.I)
-HIDDEN_OR_EMOJI = re.compile("[​-‏‪-‮⁠-⁤﻿\U0001F000-\U0001FFFF☀-➿]")
+HIDDEN_OR_EMOJI = re.compile("[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff\U0001F000-\U0001FFFF\u2600-\u27bf\u2b00-\u2bff\ufe0f]")
+# web addresses, including bare domains such as example.co.uk
+WEB_ADDRESS = re.compile(r"https?://|\bwww\.|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|net|org|io|ai|dev|app|uk|eu|microsoft)\b", re.I)
+STORE_LISTING = COPILOT / "store" / "listing.md"
+LONG_DESCRIPTION_WORDS = 500   # Teams Store long description, Must fix
 
 errors = []
 
@@ -407,6 +411,8 @@ def scanned_files():
     # the Copilot build output, when it was written in this run
     files += [f for f in sorted(COPILOT_DIST.rglob("*")) if f.is_file() and f.suffix in TEXT_SUFFIXES] \
         if COPILOT_BUILT else []
+    # the Agent Store submission pack (listing, test notes, admin note)
+    files += sorted((COPILOT / "store").glob("*.md"))
     return files
 
 
@@ -524,7 +530,8 @@ def build_copilot(m):
                       "privacyUrl": src["privacyUrl"], "termsOfUseUrl": src["termsOfUseUrl"]},
         "icons": {"color": "color.png", "outline": "outline.png"},
         "name": {"short": name, "full": name},
-        "description": {"short": src["shortDescription"], "full": src["description"]},
+        # full = the Partner Center long description, word for word (Store rule)
+        "description": {"short": src["shortDescription"], "full": src.get("longDescription", src["description"])},
         "accentColor": src["accentColor"],
         "copilotAgents": {"declarativeAgents": [{"id": "declarativeAgent", "file": "declarativeAgent.json"}]},
     }
@@ -607,19 +614,37 @@ def check_copilot(m, built):
         errors.append(f"{where}: manifest version {man['version']} does not match plugin.json {m['version']}")
 
     # Agent Store text rules
-    steer = [("agent description", agent["description"]), ("agent instructions", agent["instructions"]),
+    steer = [("agent name", agent["name"]), ("app name", man["name"]["full"]),
+             ("agent description", agent["description"]), ("agent instructions", agent["instructions"]),
              ("app description (short)", man["description"]["short"]),
+             ("app description (full)", man["description"]["full"]),
              ("plugin description_for_human", plugin["description_for_human"]),
              ("plugin description_for_model", plugin["description_for_model"]),
              ("disclaimer", agent["disclaimer"]["text"])]
     steer += [(f"starter {i + 1}", f"{s.get('title', '')} {s['text']}") for i, s in enumerate(starters)]
     for label, text in steer:
-        for what, rx in (("web address", re.compile(r"https?://|\bwww\.", re.I)),
+        for what, rx in (("web address", WEB_ADDRESS),
                          ("instructional phrase", STORE_PHRASES),
                          ("emoji or hidden character", HIDDEN_OR_EMOJI)):
             hit = rx.search(text)
             if hit:
-                errors.append(f"{where}: {label}: {what} not allowed by the Agent Store: {hit.group(0)!r}")
+                errors.append(f"{where}: {label}: {what} not allowed by the Agent Store: {hit.group(0)!a}")
+
+    # Store listing: the manifest descriptions must match Partner Center word for word
+    short, full = man["description"]["short"], man["description"]["full"]
+    words = len(full.split())
+    print(f"  app description (full): {words} / {LONG_DESCRIPTION_WORDS} words")
+    if words > LONG_DESCRIPTION_WORDS:
+        errors.append(f"{where}: app description (full) is {words} words (Store limit {LONG_DESCRIPTION_WORDS})")
+    if short.strip() == full.strip() or short.strip() in full:
+        errors.append(f"{where}: the short description must differ from, and not be repeated in, the full description")
+    if STORE_LISTING.exists():
+        listing = STORE_LISTING.read_text(encoding="utf-8").replace("\r\n", "\n")
+        for label, text in (("short description", short), ("long description", full)):
+            if text.replace("\r\n", "\n") not in listing:
+                errors.append(f"{STORE_LISTING.relative_to(ROOT).as_posix()}: does not contain the manifest {label} word for word")
+    else:
+        errors.append(f"{STORE_LISTING.relative_to(ROOT).as_posix()}: missing (the Partner Center listing pack)")
 
     # files: only text files and the two icons; skill host limits
     files = sorted(f for f in COPILOT_DIST.rglob("*") if f.is_file())

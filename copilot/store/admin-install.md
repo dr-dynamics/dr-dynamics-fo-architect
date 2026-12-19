@@ -1,0 +1,55 @@
+# Admin install note: Dr Dynamics F&O Architect
+
+For Microsoft 365 administrators who install the agent from the ZIP file rather than from the Agent Store.
+
+## What you are installing
+
+- **What it is:** a declarative agent for Microsoft 365 Copilot Chat, in `dr-dynamics-2.2.1-copilot.zip`. It has three skills (architect, review, sql) and one read-only action, which looks up standard Dynamics 365 finance and operations objects in the public Dr Dynamics F&O Reference.
+- **Access:** no sign-in and no app registration. It reads nothing from your tenant and nothing from your Dynamics 365 environment.
+- **Licences:** works for users with Microsoft 365 Copilot Chat. No Microsoft 365 Copilot licence is required.
+- **Network:** the action calls the lookup service at mcp.drdynamics.co.uk over HTTPS. The agent's web search is limited to learn.microsoft.com.
+
+## Before you start
+
+- You need a Global Administrator or AI Administrator role in the Microsoft 365 admin center. In the Teams admin center, Teams Administrator also works.
+- Custom app upload must be allowed in your organisation. In the Teams admin center, go to Teams apps > Manage apps > Actions > Org-wide app settings, then Custom apps. Changes can take a few hours to apply.
+
+## Upload the ZIP to your organisation catalog
+
+1. In the Microsoft 365 admin center, go to **Agents** > **All agents** and select **Add agent** (some tenants show **Upload custom agent**).
+2. Choose `dr-dynamics-2.2.1-copilot.zip`. The file is validated. Select **Next**.
+3. Check the name (Dr Dynamics F&O Architect), the icon and the host products.
+4. Under **Publish**, choose who can install the agent: everyone, or specific users or groups. For a pilot, choose a single test group or **Just me**.
+5. Optional: under **Deploy**, choose who gets it preinstalled.
+6. Select **Next**, review, and finish.
+
+To do the same in the Teams admin center, go to Teams apps > Manage apps, select **Upload new app**, then allow the app and assign it with an app setup policy.
+
+## Approve and assign users
+
+- If your tenant sends custom agents for review, open the request under **Agents** > **All agents** > **Requests**, check the details and approve it.
+- To change who can use it later, open the agent in **Agents** > **All agents** and edit its users. **Available to** controls who can install it. **Installed to** controls who gets it preinstalled.
+- The agent asks for no Microsoft Graph or Entra ID permissions, so no admin consent is needed.
+
+## What users see
+
+- The agent appears in Copilot Chat under Agents as "Dr Dynamics F&O Architect", with six conversation starters and the disclaimer at the bottom.
+- The first time it looks something up, Copilot asks each user once to allow the connection to Dr Dynamics F&O Architect. The user selects **Allow**. They can withdraw this later in Copilot settings.
+
+## Update
+
+Upload the new ZIP to the same agent. The app id stays the same between versions, so it replaces the existing agent and users keep it.
+
+## Remove it
+
+- **Stop new use:** open the agent in **Agents** > **All agents** and select **Block**. Blocking also removes it for users who already have it.
+- **Uninstall:** select the agent and choose **Uninstall** to remove it from the users or groups it was installed for.
+- **Delete:** select **Delete** to take it out of your catalog. Deleted agents can be restored for 30 days.
+
+Removing the agent leaves nothing behind in your tenant: it stores no data there.
+
+## Support
+
+https://www.drdynamics.co.uk/contact
+
+Independent work by Dr Dynamics Ltd. Not affiliated with or endorsed by Microsoft.
