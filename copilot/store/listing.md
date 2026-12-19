@@ -45,6 +45,9 @@ What it does not do
 Requirements
 Works with Microsoft 365 Copilot Chat in the Microsoft 365 Copilot app, Microsoft Teams and Outlook. No sign-in, no separate account and no Microsoft 365 Copilot licence are needed. Your administrator may need to make the agent available in your organisation, and the first lookup asks you once to allow the connection.
 
+How to open it
+In Copilot Chat (on the web, in the Windows app, in Teams or in the Outlook Copilot pane), open the Copilot sidebar, select Agents, then Dr Dynamics F&O Architect, and ask your question in that chat. A conversation starter works too. Copilot doesn't pass questions typed in the main Copilot chat to the agent on its own. Those questions get Copilot's general answer, without the agent's checks or citations. Typing @ to pick an agent isn't available on every account, so open the agent from Agents.
+
 Support
 Use the support link on this listing to ask a question or to report a problem with an answer.
 
