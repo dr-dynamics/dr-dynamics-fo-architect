@@ -5,6 +5,8 @@
 - **New name.** The assistant is now called Dr Dynamics F&O Assistant (before: Dr Dynamics F&O Architect). The plugin name `dr-dynamics` and the skills `architect`, `review` and `sql` keep their names, so an installed plugin updates as usual.
 - **Error messages.** The plugin's server now also explains error messages of the standard application (F&O Troubleshooter by Dr Dynamics), with four more tools: find an error message, get its causes, checks and solution, see which messages a standard class, table or form can raise, and send feedback. The first three only read. The feedback tool sends a text only after the user has seen it and agreed.
 - New descriptions and example prompts, first for the people who use the system every day, then for consultants, administrators and developers.
+- `architect`: answers about error messages, fields, forms and menu paths no longer carry labels such as Standard. Answers about design, reviews, development and SQL keep them, and a name or path that could not be checked is still marked Unverified.
+- `sql`: the guide now states the signs of vendor and customer transactions. They are the same as in the general ledger, so a reconciliation takes the subledger amount minus the ledger amount, never the sum.
 - `sql`: one sentence about the restricted query tool mode reworded. No change to behaviour.
 
 ## 2.2.1 — 2026-12-18

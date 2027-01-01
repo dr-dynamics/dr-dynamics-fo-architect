@@ -41,7 +41,7 @@ General conventions of the Dynamics 365 Finance & Operations database, for inves
 
 - Never add amounts in different currencies. Group by currency, or use the accounting-currency or reporting-currency amount fields where the table has them.
 - General ledger account entries carry the amount in transaction, accounting and reporting currency; pick one deliberately and say which.
-- Sign conventions differ by table (debit positive / credit negative in the ledger; quantities negative for issues in inventory transactions). State the convention you used.
+- Sign conventions: in the general ledger (AccountingCurrencyAmount) a debit is positive and a credit is negative. VendTrans and CustTrans follow the same rule: a vendor invoice is negative, a vendor payment is positive, a customer invoice is positive, a customer payment is negative. So in a reconciliation the difference is the subledger amount minus the ledger amount, never the sum. Inventory transactions: issues have negative quantities. State the convention you used.
 - Quantities may be in different units of measure; check the unit before summing.
 
 ## 6. Ledger and dimensions

@@ -25,7 +25,7 @@ Your assistant for Microsoft Dynamics 365 finance and operations apps
 
 ## Long description
 
-Paste it as plain text, without bold marks: Microsoft approved the listing of December 2026 as plain text. It is 450 words and 2,697 characters; the Store limits are 500 words (Must fix) and 4,000 characters.
+Paste it as plain text, without bold marks: Microsoft approved the listing of December 2026 as plain text. It is 451 words and 2,715 characters; the Store limits are 500 words (Must fix) and 4,000 characters.
 
 ```text
 Dr Dynamics F&O Assistant is an agent for Microsoft Copilot. It helps the people who work with Microsoft Dynamics 365 finance and operations apps every day, and the consultants who support them: what an error message means, where a field or a form is, and how a standard process works.
@@ -51,7 +51,7 @@ What you should know
 - Error explanations come from an analysis of the standard code. Each answer says whether it has been checked. Not every message has an explanation yet.
 - Error messages must be in English.
 - The text of an error message goes to the Dr Dynamics server to find the explanation. It is not stored. Remove names and numbers first.
-- When you say that an answer helped or was wrong, it can send this feedback to Dr Dynamics. It shows you the text first and sends it only after you agree.
+- To send feedback about an answer, ask for it, for example: Send feedback to Dr Dynamics: this answer helped. It shows you the text first and sends it only after you agree.
 
 Requirements
 It works in the Microsoft 365 Copilot app, Microsoft Teams and Outlook. No sign-in, no separate account and no Microsoft 365 Copilot licence are needed. Your administrator may need to allow the agent, and the first lookup asks you once to allow the connection. To open it, select Agents in Copilot, then Dr Dynamics F&O Assistant.

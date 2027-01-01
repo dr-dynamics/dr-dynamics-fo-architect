@@ -37,5 +37,5 @@ One set of skills, one version number, three targets: the Claude directory, the 
 
 - No Microsoft text: link to Microsoft Learn instead of copying it.
 - No customer names, people, internal tools or customer-specific facts.
-- Standard / extension / ISV / unverified labelling stays in every answer structure.
+- Standard / extension / ISV / unverified labelling stays in answers about design, reviews, development and SQL. Answers about error messages, fields, forms and menu paths have no such labels, except unverified for a name or path that could not be checked. The rule is in `copilot/instructions.md` and in the architect skill; change both together.
 - Claude directory policy, enforced by the build for everything in `plugin/`: no web addresses or bare domains, email addresses, install or download commands (package manager names, `git clone`), `$UPPERCASE` variables, or names of settings and credentials files. Exceptions: web addresses may appear in `plugin/README.md`, `plugin/CHANGELOG.md`, `plugin/LICENSE.md` and the link fields of the plugin manifest and MCP config; those three files must still not name the manifest or MCP config files or fields, or carry install commands. Skills cite Microsoft Learn pages by exact title and the model finds the link at answer time.

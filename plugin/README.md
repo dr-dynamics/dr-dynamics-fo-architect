@@ -20,7 +20,7 @@ What you should know
 - Error explanations come from an analysis of the standard code. Each answer says whether it has been checked. Not every message has an explanation yet.
 - Error messages must be in English.
 - The text of an error message goes to the Dr Dynamics server to find the explanation. It is not stored. Remove names and numbers first.
-- When you say that an answer helped or was wrong, it can send this feedback to Dr Dynamics. It shows you the text first and sends it only after you agree.
+- To send feedback about an answer, ask for it, for example: Send feedback to Dr Dynamics: this answer helped. It shows you the text first and sends it only after you agree.
 
 Built by Dr Dynamics, an independent D365 F&O consultancy. Not affiliated with or endorsed by Microsoft.
 
