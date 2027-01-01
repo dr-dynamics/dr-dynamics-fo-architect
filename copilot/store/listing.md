@@ -95,22 +95,20 @@ These match the app manifest, which the Store requires. Before submitting, check
 ## Pricing and licensing
 
 - **Pricing:** free. No in-app purchases. In Partner Center, answer "No" to additional purchases and "No" to Microsoft Entra ID / single sign-on.
-- **Licensing note:** works with Microsoft 365 Copilot Chat, and no Microsoft 365 Copilot licence is required. What we tested: on 19 December 2026 version 2.2.1, under its old name and with its six starters and eight lookups, was sideloaded into our own tenant and run on an account without a Copilot licence, which Copilot shows as "M365 Copilot (Basic)". All six conversation starters and prompts for all eight lookups worked. The debug panel showed every lookup returning 200 OK, and each answer cited the reference page and version 10.0.49. We ran three conversation starters each in Copilot Chat on the web, in Copilot in Teams on the web and in the Copilot pane in Outlook on the web; all three clients passed.
+- **Licensing note:** works with Microsoft 365 Copilot Chat, and no Microsoft 365 Copilot licence is required. What we tested: on 19 December 2026 version 2.2.1, under its old name and with its six starters and eight lookups, was sideloaded into our own tenant and run on an account without a Copilot licence, which Copilot shows as "M365 Copilot (Basic)". All six conversation starters and prompts for all eight lookups worked. The debug panel showed every lookup returning 200 OK, and each answer cited the reference page and version 10.0.49. We ran three conversation starters each in Copilot Chat on the web, in Copilot in Teams on the web and in the Copilot pane in Outlook on the web; all three clients passed. On 1 January 2027 version 2.3.0 was tested in Copilot Chat on the web with all eight conversation starters and the error, feedback and "not found" prompts. Teams and Outlook were not tested again.
 - **How to open it:** in Copilot Chat (on the web, in the Windows app, in Teams or in the Outlook Copilot pane), open the Copilot sidebar, select **Agents**, then **Dr Dynamics F&O Assistant**, and ask the question in that chat. A conversation starter works too. Copilot doesn't pass questions typed in the main Copilot chat to the agent on its own. Those questions get Copilot's general answer, without the agent's checks or citations. In our tests on accounts without a Copilot licence, typing @ didn't show an agent picker, so don't rely on @mention.
 
 ## Screenshots
 
-**To do before the submission:** the five files below still show the old name. Retake them with the sideloaded 2.3.0 package and put the captions inside the pictures, as Microsoft accepted on 24 December 2026. One screenshot should show an error message.
-
-Five screenshots, 1366x768 PNG, each under 1 MB, in `copilot/store/screenshots/`. Each comes from a fresh chat with the installed agent. They are cropped to the chat area: no user name, no browser frame, no emoji, no client data. The Store requires a caption for each:
+Five screenshots, 1366x768 PNG, each under 1 MB, in `copilot/store/screenshots/`. Each comes from a fresh chat with the installed agent. They are cropped to the chat area: no user name, no browser frame, no client data. The captions are also inside the pictures, in a shorter form. The Store requires a caption for each:
 
 | File | Caption |
 |---|---|
-| `01-field-location.png` | Ask where a field is set and get the menu path, the form, table and field, and the reference page and version. |
-| `02-data-entity-keys.png` | Choose the data entity for an import and see its keys, checked against the reference. |
-| `03-menu-path.png` | Ask for the standard menu path to a list page, with a citation to the reference. |
-| `04-reconciliation-sql.png` | Read-only reconciliation SQL for a sandbox, built on standard tables checked in the reference. |
-| `05-blueprint-review.png` | A blueprint review that checks the standard objects in your design and cites them. |
+| `01-error-message.png` | Explain an error message: what it means in plain words, then what to check, step by step, with the menu paths. |
+| `02-field-location.png` | Find where a field is set: the menu path, the tab and the field, with a link to the source. |
+| `03-data-entity-keys.png` | Check the keys of a data entity: the entity, its staging table and its key fields for an import. |
+| `04-reconciliation-sql.png` | Write read-only SQL for a test database: reconciliation queries on standard tables, with links to the tables in the reference. |
+| `05-blueprint-review.png` | Review a solution design: which documents it needs and what it checks in each one. |
 
 ## Release notes: version 2.3.0
 
