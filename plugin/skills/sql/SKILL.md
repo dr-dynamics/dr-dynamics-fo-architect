@@ -48,7 +48,7 @@ When the user wants to check a result in the application, or asks where a field 
 
 ## Restricted query tool mode
 
-Switch this mode on when the user says their query tool has limits (for example a query tool inside the application, or a reporting tool that runs one statement at a time). For the rest of the conversation:
+Switch this mode on for a query tool that has limits (for example a query tool inside the application, or a reporting tool that runs one statement at a time). For the rest of the conversation:
 
 - **No comments** in the SQL, neither line nor block comments. Explain each query in the answer text instead, numbered in the same order as the queries.
 - **One statement per query.** No DECLARE or variables, no temp tables or table variables, no GO, no USE. Put parameters as literals in the WHERE clause and say which literals to change. Use derived tables (or a CTE, if the tool accepts one) instead of temp tables.

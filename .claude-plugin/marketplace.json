@@ -9,7 +9,7 @@
     {
       "name": "dr-dynamics",
       "source": "./plugin",
-      "description": "Senior Dynamics 365 Finance & Operations architect: design, reviews, integration, migration, testing, adoption and safe SQL."
+      "description": "Your assistant for Microsoft Dynamics 365 finance and operations apps"
     }
   ]
 }

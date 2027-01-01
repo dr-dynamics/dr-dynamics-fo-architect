@@ -1,10 +1,32 @@
-# Dr Dynamics – D365 F&O Architect
+# Dr Dynamics F&O Assistant
 
-A plugin that turns your AI assistant into a senior **Dynamics 365 Finance & Operations** solution architect. It is built on years of hands-on F&O delivery and aligned with Microsoft's published Success by Design guidance.
+Your assistant for Microsoft Dynamics 365 finance and operations apps (D365 F&O), for the people who use the system every day and for the consultants who support them.
 
-It is standard first, evidence-led and honest about uncertainty. It links to current Microsoft Learn pages instead of guessing.
+For accountants, treasurers and key users
+- Paste an error message. You get what it means, the usual causes and what to check, in plain words.
+- Ask where something is. You get the menu path, the form and the tab.
+- Ask how a standard process works, for example vendor payments or bank reconciliation. You get the steps in plain words.
 
-## What it does
+For consultants, administrators and developers
+- Design and plan: architecture, fit-gap, configuration, integration, data migration, security, performance, testing and cutover.
+- Review: blueprint reviews, health checks and go-live readiness, with findings typed as Assertion, Risk or Issue.
+- Look up standard tables, fields, data entities, enums, forms and menu items, and trace an error message to the standard logic behind it.
+- Query safely: SQL for a test database, with the correct company and partition joins.
+
+What you should know
+- It covers the standard Microsoft application only (Dynamics 365 Finance, Dynamics 365 Supply Chain Management and the other finance and operations apps). It does not cover Business Central or the Dynamics 365 CRM apps, and it does not know your customisations or ISV solutions.
+- Answers about error messages, fields and forms name the application version.
+- It does not connect to your Dynamics 365 environment and does not read your data.
+- Error explanations come from an analysis of the standard code. Each answer says whether it has been checked. Not every message has an explanation yet.
+- Error messages must be in English.
+- The text of an error message goes to the Dr Dynamics server to find the explanation. It is not stored. Remove names and numbers first.
+- To send feedback about an answer, ask for it, for example: Send feedback to Dr Dynamics: this answer helped. It shows you the text first and sends it only after you agree.
+
+Built by Dr Dynamics, an independent D365 F&O consultancy. Not affiliated with or endorsed by Microsoft.
+
+Until January 2027 it was called Dr Dynamics F&O Architect.
+
+## Skills
 
 | Skill | Use it for |
 |---|---|
@@ -18,13 +40,17 @@ The plugin includes a connection to the public [Dr Dynamics F&O Reference](https
 
 The reference covers standard Microsoft objects only, at the version each result states (currently 10.0.49). It has no custom, ISV or customer objects and no data from any environment, and the lookups are read-only. A name that is not found may be custom, ISV or misspelt; the closest standard names are offered. If the connection is not available, names are marked Unverified, as before.
 
+### Error messages
+
+The same server explains error messages, warnings and infolog texts of the standard application (F&O Troubleshooter by Dr Dynamics): what the message means, the usual causes, what to check and the solution. Each answer states its status and the application version. Three of these tools only read. The fourth sends feedback to Dr Dynamics, and only after you have seen the text and agreed.
+
 ### Live sources
 
 The plugin uses one server of its own, in both Claude and ChatGPT:
 
 | Source | Whose | What it is used for |
 |---|---|---|
-| `fo-reference` (`https://mcp.drdynamics.co.uk/mcp`) | Ours (Dr Dynamics) | Standard tables, fields, data entities and enums, and where forms and fields are in the client, in the [Dr Dynamics F&O Reference](https://www.drdynamics.co.uk/reference) |
+| `fo-reference` (`https://mcp.drdynamics.co.uk/mcp`) | Ours (Dr Dynamics) | Standard tables, fields, data entities and enums, and where forms and fields are in the client, in the [Dr Dynamics F&O Reference](https://www.drdynamics.co.uk/reference). Error messages of the standard application, from the F&O Troubleshooter by Dr Dynamics |
 
 For Microsoft Learn (Success by Design, the implementation guide, product documentation): when an answer depends on current product facts and the model can browse, the skills check current Microsoft Learn first and say that the answer came from there.
 
@@ -34,15 +60,12 @@ Skills load by themselves when a request matches. To call one directly: `/dr-dyn
 
 ## Example prompts
 
-- Help me design a D365 F&O implementation architecture.
-- What's new in D365 F&O and what's coming?
-- Where in Success by Design does the solution blueprint review happen, and what does it cover?
-- Where do I set the terms of payment on a vendor?
-- How do I open all purchase orders?
-- What are the best practices for data migration?
+- What does this message mean and what should I check: The transactions on voucher GNJL000123 do not balance as per 31/12/2026. (accounting currency: 0.10 - reporting currency: 0.00)
+- Where do I set the terms of payment for a vendor?
+- What is the menu path to the bank statements for bank reconciliation?
 - How should I design integrations between D365 and external systems?
-- Give me guidance on change management and adoption.
-- Provide testing strategy guidance.
+- Review our go-live readiness: UAT is 70% done, no performance test, go-live in 3 weeks.
+- Write SQL for a test database to list open customer invoices per company.
 
 ## Install
 
