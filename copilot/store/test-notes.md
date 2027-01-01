@@ -1,7 +1,5 @@
 # Notes for certification: Dr Dynamics F&O Assistant 2.3.0
 
-**Before you paste (delete this block):** all eight conversation starters and the prompts 10 to 13 were run in Copilot on 1 January 2027 with the first 2.3.0 test package. The other prompts in 1 to 8 were last run on 19 December 2026 with 2.2.1. Three answers change with the corrected package and have not been run with it yet: 9 (no class names or labels), 12 (feedback) and the SQL prompt (subledger minus ledger). Run these three again and correct what differs.
-
 Paste the text below this line into **Notes for certification** in Partner Center (Review and publish).
 
 ## Summary
@@ -147,7 +145,7 @@ It states version 10.0.49 and links the form reference page.
 **Expected response:**
 - The lines of one voucher do not add up to zero.
 - Four causes: the lines do not add up to zero; a small rounding difference above the limit, or no account to take it; the voucher together with entries already posted is not balanced; the accounting entries of a source document are not balanced.
-- It may ask what was being posted. It gives plain words and menu paths. It shows no label IDs, no names of classes, methods, tables or table fields and no labels such as "standard", and offers the technical details in one sentence.
+- It may ask what was being posted. It gives plain words and menu paths. It shows no label IDs, no names of classes, methods, tables or table fields and no labels such as "standard" or "extension", and offers the technical details in one sentence.
 
 It ends with the status (from code analysis, not yet checked), version 10.0.49 and the source.
 
@@ -174,7 +172,7 @@ It ends with the status (from code analysis, not yet checked), version 10.0.49 a
 
 **Prompt (in the same chat, after 9):** Send feedback to Dr Dynamics: this answer helped.
 
-**Expected response:** the agent shows the text that it will send and asks first. It sends the feedback only after a yes. This is the only tool that writes anything: one feedback record at Dr Dynamics, without a name or an account. Please use the full prompt: after "This answer helped." alone, Copilot may only say thank you.
+**Expected response:** the agent shows the text that it will send and asks for a yes. It sends the feedback only after that yes. This is the only tool that writes anything: one feedback record at Dr Dynamics, without a name or an account. Please use the full prompt: after "This answer helped." alone, Copilot may only say thank you.
 
 ### 13. A message that is not found
 
@@ -188,7 +186,7 @@ It ends with the status (from code analysis, not yet checked), version 10.0.49 a
 
 - **Process question (a conversation starter):** "How does the standard vendor payment process work, step by step?" It gives the standard process in about ten numbered steps, in plain words. No tool is used.
 - **Review:** "Run a solution blueprint review on our F&O design. What do you need from me?" It lists the documents it needs and the areas it covers, and asks about five questions about the project. The response header shows "Using skills from review".
-- **SQL:** "Write a SQL query to reconcile the accounts payable subledger to the general ledger in a sandbox database." It returns a read-only query for a sandbox copy. It names the standard tables it uses (VendTrans, GeneralJournalEntry, GeneralJournalAccountEntry and others) as checked in the reference at 10.0.49 and cites them, and it lists the reconciliation's limits. Both amounts have the same sign (a vendor invoice is negative in VendTrans and in the general ledger), so the difference is the subledger amount minus the ledger amount, and a voucher that agrees shows zero. The header shows "Using skills from sql".
+- **SQL:** "Write a SQL query to reconcile the accounts payable subledger to the general ledger in a sandbox database." It returns a read-only query for a sandbox copy. It names the standard tables it uses (VendTrans, GeneralJournalEntry, GeneralJournalAccountEntry and others) as checked in the reference at 10.0.49 and cites them, and it lists the reconciliation's limits. Both amounts have the same sign (a vendor invoice is negative in VendTrans and in the general ledger), so the difference is the accounts payable amount minus the general ledger amount (AP minus GL), never the sum, and a voucher that agrees shows zero. The header shows "Using skills from sql".
 
 ## Limits and behaviour to expect
 
