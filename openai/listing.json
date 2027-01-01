@@ -3,9 +3,9 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "Dr Dynamics F&O Architect",
-        "shortDescription": "D365 F&O architect & reviews",
-        "longDescription": "A senior Dynamics 365 Finance & Operations solution architect inside your assistant. Design and plan: architecture, fit-gap, configuration, integration, data migration, environments and ALM, security, performance, testing, cutover, change management and adoption. Review: blueprint reviews, health checks and go-live readiness, with a findings register that types each finding as an Assertion, Risk or Issue, plus questions that help uncover what is still hidden. Query: guidance and example SQL for non-production F&O databases, covering company and partition joins, date and currency handling, and a runbook for controlled data fixes. Look up: live, read-only lookups in the public Dr Dynamics F&O Reference for standard tables, fields, data entities and enum values, at the version each result states, with a link to the reference page. Navigate: where a page or field is in the client, as numbered click steps from the standard menu path with the tab and group for fields; features, configuration keys, security roles, personalisation and customisations can change what you see. It covers standard Microsoft objects only; custom and ISV objects are not in it, and names that are not found are flagged. Standard first: answers aim to separate standard features from extensions, flag anything unverified, and point to current Microsoft Learn pages so you can check. Guidance is general and should be validated against your own solution and current Microsoft documentation. Independent work by Dr Dynamics Ltd; not affiliated with or endorsed by Microsoft.",
+        "displayName": "Dr Dynamics F&O Assistant",
+        "shortDescription": "Your D365 F&O assistant",
+        "longDescription": "Your assistant for Microsoft Dynamics 365 finance and operations apps (D365 F&O), for the people who use the system every day and for the consultants who support them.\n\n**For accountants, treasurers and key users**\n- Paste an error message. You get what it means, the usual causes and what to check, in plain words.\n- Ask where something is. You get the menu path, the form and the tab.\n- Ask how a standard process works, for example vendor payments or bank reconciliation. You get the steps in plain words.\n\n**For consultants, administrators and developers**\n- Design and plan: architecture, fit-gap, configuration, integration, data migration, security, performance, testing and cutover.\n- Review: blueprint reviews, health checks and go-live readiness, with findings typed as Assertion, Risk or Issue.\n- Look up standard tables, fields, data entities, enums, forms and menu items, and trace an error message to the standard logic behind it.\n- Query safely: SQL for a test database, with the correct company and partition joins.\n\n**What you should know**\n- It covers the standard Microsoft application only (Dynamics 365 Finance, Dynamics 365 Supply Chain Management and the other finance and operations apps). It does not cover Business Central or the Dynamics 365 CRM apps, and it does not know your customisations or ISV solutions.\n- Answers about error messages, fields and forms name the application version.\n- It does not connect to your Dynamics 365 environment and does not read your data.\n- Error explanations come from an analysis of the standard code. Each answer says whether it has been checked. Not every message has an explanation yet.\n- Error messages must be in English.\n- The text of an error message goes to the Dr Dynamics server to find the explanation. It is not stored. Remove names and numbers first.\n- When you say that an answer helped or was wrong, it can send this feedback to Dr Dynamics. It shows you the text first and sends it only after you agree.\n\nBuilt by Dr Dynamics, an independent D365 F&O consultancy. Not affiliated with or endorsed by Microsoft.",
         "developerName": "Dr Dynamics Ltd",
         "category": "Business & Operations",
         "capabilities": [],
@@ -14,9 +14,9 @@
         "privacyPolicyURL": "https://www.drdynamics.co.uk/privacy-policy",
         "termsOfServiceURL": "https://www.drdynamics.co.uk/terms",
         "defaultPrompt": [
-          "Help me design a D365 F&O implementation architecture.",
-          "Review our go-live readiness: UAT 70% done, go-live in 3 weeks.",
-          "What are the best practices for data migration?"
+          "Where do I set the terms of payment for a vendor?",
+          "What is the menu path to the bank statements for bank reconciliation?",
+          "Review our go-live readiness: UAT is 70% done, no performance test, go-live in 3 weeks."
         ],
         "brandColor": "#F8682C",
         "brandColorDark": "#F8682C",
@@ -26,6 +26,24 @@
       "review": {
         "test_cases": {
           "positive": [
+            {
+              "description": "Explain an error message to a business user.",
+              "prompt": "What does this message mean and what should I check: The transactions on voucher GNJL000123 do not balance as per 31/12/2026. (accounting currency: 0.10 - reporting currency: 0.00)",
+              "tools_triggered": "find_error, get_error",
+              "expected_behavior": "Says in plain words that the lines of one voucher do not add up to zero, gives the usual causes (lines that do not add up to zero, a small rounding difference above the limit or without an account, entries already posted on the same voucher, accounting entries of a source document) and what to check. May ask what was being posted. Shows no label IDs, class, table or field names and offers the technical details in one sentence. Ends with the status (from code analysis, not yet checked), the version and the source."
+            },
+            {
+              "description": "Say where a vendor field is set in the client.",
+              "prompt": "Where do I set the terms of payment for a vendor?",
+              "tools_triggered": "where_is_field",
+              "expected_behavior": "Finds VendTable.PaymTermId (Terms of payment) and gives numbered click steps from the primary path: Accounts payable > Vendors > All vendors, open a record, Payment tab, Payment group, Terms of payment. Mentions the other menus (Procurement and sourcing > Vendors > All vendors) in one line, adds the standard-path note (version; features, configuration keys, security roles, personalisation and customisations can change what you see) and links the reference page."
+            },
+            {
+              "description": "Tell a developer which messages a standard class can raise, and why.",
+              "prompt": "I am a developer. Which error messages can the standard class LedgerVoucherObject raise, and why?",
+              "tools_triggered": "explain_logic",
+              "expected_behavior": "Lists the explained messages that name LedgerVoucherObject, for example that the transactions on a voucher do not balance and that a fiscal period is not open, each with its cause and, for this technical reader, label IDs and method names. Says that this covers only the messages explained so far, not the whole class. Ends with the status, the version and the source."
+            },
             {
               "description": "Choose the import entity for vendor bank accounts and state its keys.",
               "prompt": "Which data entity should I use to import vendor bank accounts in D365 F&O, and what are its keys?",
@@ -37,24 +55,6 @@
               "prompt": "What are the stored integer values of the journal type enum on LedgerJournalTable?",
               "tools_triggered": "get_table, get_enum",
               "expected_behavior": "Finds that JournalType uses LedgerJournalType, lists its values with integers, and says which values have no integer in the reference data."
-            },
-            {
-              "description": "Check Dataverse availability of a data entity.",
-              "prompt": "Is the released products data entity available in Dataverse?",
-              "tools_triggered": "search_objects, get_entity",
-              "expected_behavior": "Identifies EcoResReleasedProductV2Entity, says it is available in Dataverse and gives its logical name, with a link to the reference page."
-            },
-            {
-              "description": "Say where a vendor field is set in the client.",
-              "prompt": "Where do I set the terms of payment for a vendor in D365 F&O?",
-              "tools_triggered": "where_is_field",
-              "expected_behavior": "Finds VendTable.PaymTermId (Terms of payment) and gives numbered click steps from the primary path: Accounts payable > Vendors > All vendors, open a record, Payment tab, Payment group, Terms of payment. Mentions the other menus (Procurement and sourcing > Vendors > All vendors) in one line, adds the standard-path note (version; features, configuration keys, security roles, personalisation and customisations can change what you see) and links the reference page."
-            },
-            {
-              "description": "Give the menu path to a list page.",
-              "prompt": "How do I open all purchase orders in D365 F&O?",
-              "tools_triggered": "find_navigation",
-              "expected_behavior": "Gives numbered click steps from the primary path Accounts payable > Purchase orders > All purchase orders, mentions Procurement and sourcing > Purchase orders > All purchase orders in one line as also under, adds the standard-path note with the version and links the reference page. Does not invent a path."
             }
           ],
           "negative": [

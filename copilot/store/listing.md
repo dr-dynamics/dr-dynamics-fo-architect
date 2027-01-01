@@ -1,13 +1,13 @@
-# Partner Center listing: Dr Dynamics F&O Architect 2.2.1
+# Partner Center listing: Dr Dynamics F&O Assistant 2.3.0
 
 Offer type: Microsoft 365 and Copilot > Apps and agents for Microsoft 365 and Copilot.
-Package: `dist/dr-dynamics-2.2.1-copilot.zip`. The app id is in `copilot/app-id.txt`; never change it.
+Package: `dist/dr-dynamics-2.3.0-copilot.zip`. The app id is in `copilot/app-id.txt`; never change it.
 
 The short and long descriptions below are the app manifest's `description.short` and `description.full`, word for word. The Store requires the manifest and the listing to match, and `build/build.py` stops if they drift. To change either one, edit `copilot/agent.json` (`shortDescription`, `longDescription`) and this file together.
 
 ## Offer name
 
-Dr Dynamics F&O Architect
+Dr Dynamics F&O Assistant
 
 (25 characters. Partner Center allows 50 and recommends 30; the manifest short name allows 30. It must be the same as the manifest name, the agent name and the plugin's display name, which it is.)
 
@@ -19,39 +19,44 @@ Dr Dynamics Ltd
 
 ## Short description (summary)
 
-Dynamics 365 F&O architecture, reviews, safe SQL and standard object lookups
+Your assistant for Microsoft Dynamics 365 finance and operations apps
 
-(76 characters. The manifest allows 80, and Partner Center allows 100 with 70 recommended. The manifest limit applies because the two must match.)
+(69 characters. The manifest allows 80, and Partner Center allows 100 with 70 recommended. The manifest limit applies because the two must match.)
 
 ## Long description
 
-Paste it as plain text. It is 330 words and 2,072 characters; the Store limits are 500 words (Must fix) and 4,000 characters.
+It is 393 words and 2,368 characters; the Store limits are 500 words (Must fix) and 4,000 characters. The bold marks and bullets are Markdown, which the Teams Store guidelines ask for. Check in the Partner Center preview that they show as formatting. If they do not, the manifest and this file must change together.
 
 ```text
-Dr Dynamics F&O Architect is an agent for Microsoft 365 Copilot Chat. It helps solution architects, consultants and finance and operations teams who implement or run Microsoft Dynamics 365 finance and operations apps.
+Dr Dynamics F&O Assistant is an agent for Microsoft Copilot. It helps the people who work with Microsoft Dynamics 365 finance and operations apps every day, and the consultants who support them: what an error message means, where a field or a form is, and how a standard process works.
 
-What it does
-- Design and plan: architecture, fit-gap, configuration, integration, data migration, environments and ALM, security, performance, testing, cutover, change management and adoption.
-- Review: solution blueprint reviews, health checks and go-live readiness, with a findings register that types each finding as an assertion, risk or issue.
-- Query: example SQL for non-production databases (a sandbox or tier-2 copy, a development environment or an exported database), covering company and partition joins, date and currency handling, and a runbook for controlled data fixes.
-- Look up: read-only lookups in the public Dr Dynamics F&O Reference for standard tables, fields, data entities, enum values, forms and menu paths. Each answer states the reference version it used, for example 10.0.49, and links the reference page.
+**For accountants, treasurers and key users**
+- Paste an error message. You get what it means, the usual causes and what to check, in plain words.
+- Ask where something is. You get the menu path, the form and the tab.
+- Ask how a standard process works, for example vendor payments or bank reconciliation. You get the steps in plain words.
 
-What it does not do
-- It covers standard Microsoft objects only. Custom, partner and ISV objects are not in the reference, and names that are not found are flagged as unverified.
-- It is read-only. It does not connect to your Dynamics 365 environment, does not read or change your business data and does not run SQL for you.
-- The reference holds no customer data, and the agent needs none to work.
-- Guidance is general. Validate it against your own solution and current Microsoft documentation.
+**For consultants, administrators and developers**
+- Look up standard tables, fields, data entities, enums, forms and menu items.
+- Trace an error message to the standard logic behind it.
+- Get help with solution design, reviews and queries for a test database.
 
-Requirements
-Works with Microsoft 365 Copilot Chat in the Microsoft 365 Copilot app, Microsoft Teams and Outlook. No sign-in, no separate account and no Microsoft 365 Copilot licence are needed. Your administrator may need to make the agent available in your organisation, and the first lookup asks you once to allow the connection.
+**Try asking**
+- What does this message mean: The transactions on voucher GNJL000123 do not balance as per 31/12/2026. (accounting currency: 0.10 - reporting currency: 0.00)
+- Where do I set the terms of payment for a vendor?
 
-How to open it
-In Copilot Chat (on the web, in the Windows app, in Teams or in the Outlook Copilot pane), open the Copilot sidebar, select Agents, then Dr Dynamics F&O Architect, and ask your question in that chat. A conversation starter works too. Copilot doesn't pass questions typed in the main Copilot chat to the agent on its own. Those questions get Copilot's general answer, without the agent's checks or citations. Typing @ to pick an agent isn't available on every account, so open the agent from Agents.
+**What you should know**
+- It covers the standard Microsoft application only (Dynamics 365 Finance, Dynamics 365 Supply Chain Management and the other finance and operations apps). It does not cover Business Central or the Dynamics 365 CRM apps, and it does not know your customisations or ISV solutions.
+- Answers about error messages, fields and forms name the application version.
+- It does not connect to your Dynamics 365 environment and does not read your data.
+- Error explanations come from an analysis of the standard code. Each answer says whether it has been checked. Not every message has an explanation yet.
+- Error messages must be in English.
+- The text of an error message goes to the Dr Dynamics server to find the explanation. It is not stored. Remove names and numbers first.
+- When you say that an answer helped or was wrong, it can send this feedback to Dr Dynamics. It shows you the text first and sends it only after you agree.
 
-Support
-Use the support link on this listing to ask a question or to report a problem with an answer.
+Get started: https://www.drdynamics.co.uk/tools/dr-dynamics-plugin
+Help and contact: https://www.drdynamics.co.uk/contact
 
-Independent work by Dr Dynamics Ltd. Not affiliated with or endorsed by Microsoft.
+Independent work by Dr Dynamics Ltd. Not affiliated with or endorsed by Microsoft. Guidance is general. Check it against your own solution and current Microsoft documentation.
 ```
 
 ## Categories
@@ -87,10 +92,12 @@ These match the app manifest, which the Store requires. Before submitting, check
 ## Pricing and licensing
 
 - **Pricing:** free. No in-app purchases. In Partner Center, answer "No" to additional purchases and "No" to Microsoft Entra ID / single sign-on.
-- **Licensing note:** works with Microsoft 365 Copilot Chat, and no Microsoft 365 Copilot licence is required. What we tested: on 19 December 2026 the agent was sideloaded into our own tenant and run on an account without a Copilot licence, which Copilot shows as "M365 Copilot (Basic)". All six conversation starters and prompts for all eight lookups worked. The debug panel showed every lookup returning 200 OK, and each answer cited the reference page and version 10.0.49. We ran three conversation starters each in Copilot Chat on the web, in Copilot in Teams on the web and in the Copilot pane in Outlook on the web; all three clients passed.
-- **How to open it:** in Copilot Chat (on the web, in the Windows app, in Teams or in the Outlook Copilot pane), open the Copilot sidebar, select **Agents**, then **Dr Dynamics F&O Architect**, and ask the question in that chat. A conversation starter works too. Copilot doesn't pass questions typed in the main Copilot chat to the agent on its own. Those questions get Copilot's general answer, without the agent's checks or citations. In our tests on accounts without a Copilot licence, typing @ didn't show an agent picker, so don't rely on @mention.
+- **Licensing note:** works with Microsoft 365 Copilot Chat, and no Microsoft 365 Copilot licence is required. What we tested: on 19 December 2026 version 2.2.1, under its old name and with its six starters and eight lookups, was sideloaded into our own tenant and run on an account without a Copilot licence, which Copilot shows as "M365 Copilot (Basic)". All six conversation starters and prompts for all eight lookups worked. The debug panel showed every lookup returning 200 OK, and each answer cited the reference page and version 10.0.49. We ran three conversation starters each in Copilot Chat on the web, in Copilot in Teams on the web and in the Copilot pane in Outlook on the web; all three clients passed.
+- **How to open it:** in Copilot Chat (on the web, in the Windows app, in Teams or in the Outlook Copilot pane), open the Copilot sidebar, select **Agents**, then **Dr Dynamics F&O Assistant**, and ask the question in that chat. A conversation starter works too. Copilot doesn't pass questions typed in the main Copilot chat to the agent on its own. Those questions get Copilot's general answer, without the agent's checks or citations. In our tests on accounts without a Copilot licence, typing @ didn't show an agent picker, so don't rely on @mention.
 
 ## Screenshots
+
+**To do before the submission:** the five files below still show the old name. Retake them with the sideloaded 2.3.0 package and put the captions inside the pictures, as Microsoft accepted on 24 December 2026. One screenshot should show an error message.
 
 Five screenshots, 1366x768 PNG, each under 1 MB, in `copilot/store/screenshots/`. Each comes from a fresh chat with the installed agent. They are cropped to the chat area: no user name, no browser frame, no emoji, no client data. The Store requires a caption for each:
 
@@ -102,11 +109,10 @@ Five screenshots, 1366x768 PNG, each under 1 MB, in `copilot/store/screenshots/`
 | `04-reconciliation-sql.png` | Read-only reconciliation SQL for a sandbox, built on standard tables checked in the reference. |
 | `05-blueprint-review.png` | A blueprint review that checks the standard objects in your design and cites them. |
 
-## Release notes: version 2.2.1
+## Release notes: version 2.3.0
 
-First release in the Microsoft 365 Agent Store.
-
-- Design and plan, review and query help for Microsoft Dynamics 365 finance and operations apps, from the same skills as the Dr Dynamics plugin 2.2.1.
-- Read-only lookups in the Dr Dynamics F&O Reference for standard tables, fields, data entities, enum values, forms and menu paths, with numbered click steps for where a page or field is in the client.
-- Every lookup answer states the reference version and links the reference page.
-- SQL help is for non-production copies only. Read-only queries against production run only through a query tool the customer has sanctioned.
+- New name: Dr Dynamics F&O Assistant (before: Dr Dynamics F&O Architect).
+- New: explains error messages of Microsoft Dynamics 365 finance and operations apps: what a message means, the usual causes, what to check and the solution. Each answer gives its status and the application version.
+- New: you can send feedback about an answer. The agent shows the text first and sends it only after you agree.
+- New description and conversation starters, first for accountants, treasurers and key users, then for consultants, administrators and developers.
+- Get started and help links in the description.

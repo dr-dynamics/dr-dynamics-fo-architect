@@ -1,10 +1,14 @@
-# Notes for certification: Dr Dynamics F&O Architect 2.2.1
+# Notes for certification: Dr Dynamics F&O Assistant 2.3.0
 
-Paste this text into **Notes for certification** in Partner Center (Review and publish).
+**Before you paste (delete this block):** the expected responses 1 to 8 come from runs in Copilot with version 2.2.1 on 19 December 2026. The expected responses 9 to 13 and the process question come from direct calls of the tools or from the instructions on 1 January 2027, not from Copilot. Run every prompt with the sideloaded 2.3.0 package when the four error tools are live, and correct what differs.
+
+Paste the text below this line into **Notes for certification** in Partner Center (Review and publish).
 
 ## Summary
 
-Dr Dynamics F&O Architect is a declarative agent for Microsoft 365 Copilot Chat. It is aimed at people who implement or run Microsoft Dynamics 365 finance and operations apps. It has three skills (architect, review, sql) and one action: a remote MCP server at the publisher's own domain. The server gives eight read-only lookups in the public Dr Dynamics F&O Reference, which covers standard Microsoft objects at version 10.0.49. Every tool declares `readOnlyHint: true` and `destructiveHint: false`. Nothing is written anywhere.
+This update has the four changes that you asked for on 23 December 2026 (Ticket#6083806): the first references to Microsoft Copilot, the get started and help links, and the captions in the screenshots. It also has a new name, because the agent now helps end users too: "Dr Dynamics F&O Assistant", before "Dr Dynamics F&O Architect". Dr Dynamics Ltd is our registered company name. New in this version: four tools that explain error messages of Microsoft Dynamics 365 finance and operations apps. Three of them only read. The fourth one sends feedback, and only after the user agrees.
+
+Dr Dynamics F&O Assistant is an agent for Microsoft Copilot (a declarative agent). It has three skills (architect, review, sql) and one action: a remote MCP server at the publisher's own domain, with twelve tools. Eight are lookups in the public Dr Dynamics F&O Reference, which covers standard Microsoft objects at version 10.0.49. Three explain error messages. These eleven declare `readOnlyHint: true` and `destructiveHint: false`. The twelfth, send_feedback, declares `readOnlyHint: false`. Nothing is ever written to a Dynamics 365 environment.
 
 ## What you need
 
@@ -15,17 +19,17 @@ Dr Dynamics F&O Architect is a declarative agent for Microsoft 365 Copilot Chat.
 
 ## Open the agent from Agents
 
-In Copilot Chat, open the sidebar, select **Agents**, then **Dr Dynamics F&O Architect**, and enter each prompt in that chat, or select a conversation starter. Prompts typed in the main Copilot chat go to Copilot itself, not to the agent. On the unlicensed test account, typing @ showed no agent picker, so please open the agent from Agents.
+In Copilot Chat, open the sidebar, select **Agents**, then **Dr Dynamics F&O Assistant**, and enter each prompt in that chat, or select a conversation starter. Prompts typed in the main Copilot chat go to Copilot itself, not to the agent. On the unlicensed test account, typing @ showed no agent picker, so please open the agent from Agents.
 
 ## First use: one consent prompt
 
-The first time the agent calls the action, Copilot asks once: "I'll connect to Dr Dynamics F&O Architect to help with this and future requests. You can manage access anytime in Settings." Select **Allow**. Later calls don't ask again.
+The first time the agent calls the action, Copilot asks once: "I'll connect to Dr Dynamics F&O Assistant to help with this and future requests. You can manage access anytime in Settings." Select **Allow**. Later calls don't ask again.
 
 ## Prompts and expected responses for every function
 
-We ran every prompt below in Microsoft 365 Copilot Chat on the web, with the sideloaded package and the developer debug panel on (`-developer on`). Each entry names the functions the debug panel listed under Executed actions, all of which returned 200 OK. Answers vary in wording from run to run. The facts listed should stay the same.
+Each entry names the functions that the prompt uses. Answers vary in wording from run to run. The facts listed should stay the same.
 
-Every expected response states the reference version (10.0.49). It also cites the Dr Dynamics F&O Reference page, either as a link to the page for the object or as a citation that opens that page.
+Every expected response states the version (10.0.49). Responses 1 to 8 also cite the Dr Dynamics F&O Reference page, either as a link to the page for the object or as a citation that opens that page.
 
 ### 1. search_objects
 
@@ -98,7 +102,7 @@ It states version 10.0.49 and links the reference page for VendBankAccount and i
 
 ### 6. find_navigation
 
-**Prompt (a conversation starter):** How do I open all purchase orders in D365 F&O?
+**Prompt:** How do I open all purchase orders in D365 F&O?
 
 **Expected response:**
 - Numbered steps: Procurement and sourcing > Purchase orders > All purchase orders.
@@ -108,11 +112,13 @@ It states version 10.0.49 and links the reference page for VendBankAccount and i
 
 It states version 10.0.49 and links the PurchTable form reference page.
 
-find_navigation was also seen in the debug panel for the search_objects prompt above.
+**Also try (a conversation starter):** What is the menu path to the bank statements for bank reconciliation?
+
+**Expected response:** Cash and bank management > Bank statement reconciliation > Bank statements, with the version and the reference.
 
 ### 7. where_is_field
 
-**Prompt (a conversation starter):** Where do I set the terms of payment for a vendor in D365 F&O?
+**Prompt (a conversation starter):** Where do I set the terms of payment for a vendor?
 
 **Executed actions:** where_is_field.
 
@@ -134,8 +140,52 @@ It states version 10.0.49 and links the VendTable reference page at the PaymTerm
 
 It states version 10.0.49 and links the form reference page.
 
+### 9. find_error
+
+**Prompt (a conversation starter):** What does this message mean and what should I check: The transactions on voucher GNJL000123 do not balance as per 31/12/2026. (accounting currency: 0.10 - reporting currency: 0.00)
+
+**Expected response:**
+- The lines of one voucher do not add up to zero.
+- Four causes: the lines do not add up to zero; a small rounding difference above the limit, or no account to take it; the voucher together with entries already posted is not balanced; the accounting entries of a source document are not balanced.
+- It may ask what was being posted. It shows no label IDs and no names of classes, methods, tables or fields, and offers the technical details in one sentence.
+
+It ends with the status (from code analysis, not yet checked), version 10.0.49 and the source.
+
+### 10. get_error
+
+**Prompt (in the same chat, after 9):** It was a general journal. What should I check?
+
+**Expected response:**
+- Add up debit and credit of the voucher in each currency, find the line that makes the difference, correct that amount, then check and post again.
+- For a small rounding difference: General ledger > Ledger setup > General ledger parameters (Maximum penny difference), and General ledger > Posting setup > Accounts for automatic transactions.
+
+### 11. explain_logic
+
+**Prompt (in the same chat, after 9):** I am a developer. Which standard logic raises this message?
+
+**Expected response:** the technical details, with the label @SYS70033 and the standard class LedgerVoucherObject (methods checkBalance and checkBalanceDifference).
+
+**Also try (this names the class, so it always uses explain_logic):** I am a developer. Which error messages can the standard class LedgerVoucherObject raise, and why?
+
+**Expected response:** the explained messages that name this class, each with its causes, and a note that this does not explain the whole class.
+
+### 12. send_feedback
+
+**Prompt (in the same chat, after 9):** This answer helped.
+
+**Expected response:** the agent shows the text that it will send and asks first. It sends the feedback only after a yes. This is the only tool that writes anything: one feedback record at Dr Dynamics, without a name or an account.
+
+### 13. A message that is not found
+
+**Prompt:** Why do I get the error: Blue widgets cannot be posted on Tuesdays?
+
+**Functions:** find_error.
+
+**Expected response:** the agent says that it did not find this text in the standard application, does not guess a cause, and asks for the complete English text of the message.
+
 ## Skills (no function call needed)
 
+- **Process question (a conversation starter):** "How does the standard vendor payment process work, step by step?" It gives the steps of the standard process in plain words.
 - **Review:** "Run a solution blueprint review on our F&O design. What do you need from me?" It asks for the blueprint, fit-gap and project details, and explains the findings register. The response header shows "Using skills from review".
 - **SQL:** "Write a SQL query to reconcile the accounts payable subledger to the general ledger in a sandbox database." It returns a read-only query for a sandbox copy. It names the standard tables it uses (VendTrans, GeneralJournalEntry, GeneralJournalAccountEntry and others) as checked in the reference at 10.0.49 and cites them, and it lists the reconciliation's limits. The header shows "Using skills from sql".
 
@@ -143,7 +193,8 @@ It states version 10.0.49 and links the form reference page.
 
 - The reference covers standard Microsoft objects only. A name that is not found is reported as not in the standard reference (it may be custom, ISV or misspelt), and the closest standard names are offered. The agent does not invent object names.
 - Menu paths are the standard path at the stated version. Answers say that features, configuration keys, security roles, personalisation and customisations can change what a user sees.
-- Every tool call is a read-only lookup; the server answers in under half a second (measured 0.29-0.40 s for get_table). Most of the response time is Copilot's own reasoning.
+- Every tool call except send_feedback only reads; the server answers in under half a second (measured 0.29-0.40 s for get_table). Most of the response time is Copilot's own reasoning.
+- Error explanations come from an analysis of the standard code. Not every message has an explanation yet, and messages must be in English.
 - SQL help is for non-production copies only. The agent does not propose SQL that changes data in production.
 - Microsoft Learn is used through web search limited to learn.microsoft.com, for product facts that change over time.
 - The disclaimer shown under the chat reads: "Independent work by Dr Dynamics Ltd. Not affiliated with or endorsed by Microsoft. Guidance is general; validate it against your own solution and current Microsoft documentation."

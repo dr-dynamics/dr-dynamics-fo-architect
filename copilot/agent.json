@@ -1,48 +1,56 @@
 {
-  "_comment": "Source for the Microsoft 365 Copilot declarative agent. build/build.py writes dist/copilot/ from this file, copilot/instructions.md, copilot/app-id.txt (never change it), the two icons here and plugin/skills/. longDescription is the app manifest's full description and must match the Partner Center long description in copilot/store/listing.md word for word. No web addresses in description, shortDescription, longDescription, disclaimer or conversationStarters (Agent Store rule).",
-  "name": "Dr Dynamics F&O Architect",
+  "_comment": "Source for the Microsoft 365 Copilot declarative agent. build/build.py writes dist/copilot/ from this file, copilot/instructions.md, copilot/app-id.txt (never change it), the two icons here and plugin/skills/. longDescription is the app manifest's full description and must match the Partner Center long description in copilot/store/listing.md word for word. No web addresses in description, shortDescription, disclaimer or conversationStarters (Agent Store rule); longDescription may hold the get started and help links (Teams Store rule).",
+  "name": "Dr Dynamics F&O Assistant",
   "developerName": "Dr Dynamics Ltd",
   "websiteUrl": "https://www.drdynamics.co.uk/tools/dr-dynamics-plugin",
   "privacyUrl": "https://www.drdynamics.co.uk/privacy-policy",
   "termsOfUseUrl": "https://www.drdynamics.co.uk/terms",
   "supportUrl": "https://www.drdynamics.co.uk/contact",
   "accentColor": "#F8682C",
-  "shortDescription": "Dynamics 365 F&O architecture, reviews, safe SQL and standard object lookups",
-  "description": "A senior Dynamics 365 Finance & Operations solution architect in Microsoft 365 Copilot. Design and plan: architecture, fit-gap, configuration, integration, data migration, environments and ALM, security, performance, testing, cutover, change management and adoption. Review: solution blueprint reviews, health checks and go-live readiness, with a findings register that types each finding as an assertion, risk or issue. Query: example SQL for non-production F&O databases, covering company and partition joins, date and currency handling, and a runbook for controlled data fixes. Look up: read-only lookups in the public Dr Dynamics F&O Reference for standard tables, fields, data entities, enum values, forms and menu paths, at the version each result states, with a link to cite. Standard first: answers separate standard features from extensions and flag anything unverified. Independent work by Dr Dynamics Ltd; not affiliated with or endorsed by Microsoft.",
-  "longDescription": "Dr Dynamics F&O Architect is an agent for Microsoft 365 Copilot Chat. It helps solution architects, consultants and finance and operations teams who implement or run Microsoft Dynamics 365 finance and operations apps.\n\nWhat it does\n- Design and plan: architecture, fit-gap, configuration, integration, data migration, environments and ALM, security, performance, testing, cutover, change management and adoption.\n- Review: solution blueprint reviews, health checks and go-live readiness, with a findings register that types each finding as an assertion, risk or issue.\n- Query: example SQL for non-production databases (a sandbox or tier-2 copy, a development environment or an exported database), covering company and partition joins, date and currency handling, and a runbook for controlled data fixes.\n- Look up: read-only lookups in the public Dr Dynamics F&O Reference for standard tables, fields, data entities, enum values, forms and menu paths. Each answer states the reference version it used, for example 10.0.49, and links the reference page.\n\nWhat it does not do\n- It covers standard Microsoft objects only. Custom, partner and ISV objects are not in the reference, and names that are not found are flagged as unverified.\n- It is read-only. It does not connect to your Dynamics 365 environment, does not read or change your business data and does not run SQL for you.\n- The reference holds no customer data, and the agent needs none to work.\n- Guidance is general. Validate it against your own solution and current Microsoft documentation.\n\nRequirements\nWorks with Microsoft 365 Copilot Chat in the Microsoft 365 Copilot app, Microsoft Teams and Outlook. No sign-in, no separate account and no Microsoft 365 Copilot licence are needed. Your administrator may need to make the agent available in your organisation, and the first lookup asks you once to allow the connection.\n\nHow to open it\nIn Copilot Chat (on the web, in the Windows app, in Teams or in the Outlook Copilot pane), open the Copilot sidebar, select Agents, then Dr Dynamics F&O Architect, and ask your question in that chat. A conversation starter works too. Copilot doesn't pass questions typed in the main Copilot chat to the agent on its own. Those questions get Copilot's general answer, without the agent's checks or citations. Typing @ to pick an agent isn't available on every account, so open the agent from Agents.\n\nSupport\nUse the support link on this listing to ask a question or to report a problem with an answer.\n\nIndependent work by Dr Dynamics Ltd. Not affiliated with or endorsed by Microsoft.",
+  "shortDescription": "Your assistant for Microsoft Dynamics 365 finance and operations apps",
+  "description": "An assistant for Microsoft Dynamics 365 finance and operations apps, for the people who use the system every day and for the consultants who support them. Paste an error message to get what it means, the usual causes and what to check. Ask where a field or a form is to get the menu path. Ask how a standard process works to get the steps in plain words. Consultants and developers can look up standard tables, fields, data entities, enums, forms and menu items, and get help with design, reviews and queries for a test database. Standard Microsoft application only, not Business Central and not the CRM apps. It does not connect to your environment and does not read your data.",
+  "longDescription": "Dr Dynamics F&O Assistant is an agent for Microsoft Copilot. It helps the people who work with Microsoft Dynamics 365 finance and operations apps every day, and the consultants who support them: what an error message means, where a field or a form is, and how a standard process works.\n\n**For accountants, treasurers and key users**\n- Paste an error message. You get what it means, the usual causes and what to check, in plain words.\n- Ask where something is. You get the menu path, the form and the tab.\n- Ask how a standard process works, for example vendor payments or bank reconciliation. You get the steps in plain words.\n\n**For consultants, administrators and developers**\n- Look up standard tables, fields, data entities, enums, forms and menu items.\n- Trace an error message to the standard logic behind it.\n- Get help with solution design, reviews and queries for a test database.\n\n**Try asking**\n- What does this message mean: The transactions on voucher GNJL000123 do not balance as per 31/12/2026. (accounting currency: 0.10 - reporting currency: 0.00)\n- Where do I set the terms of payment for a vendor?\n\n**What you should know**\n- It covers the standard Microsoft application only (Dynamics 365 Finance, Dynamics 365 Supply Chain Management and the other finance and operations apps). It does not cover Business Central or the Dynamics 365 CRM apps, and it does not know your customisations or ISV solutions.\n- Answers about error messages, fields and forms name the application version.\n- It does not connect to your Dynamics 365 environment and does not read your data.\n- Error explanations come from an analysis of the standard code. Each answer says whether it has been checked. Not every message has an explanation yet.\n- Error messages must be in English.\n- The text of an error message goes to the Dr Dynamics server to find the explanation. It is not stored. Remove names and numbers first.\n- When you say that an answer helped or was wrong, it can send this feedback to Dr Dynamics. It shows you the text first and sends it only after you agree.\n\nGet started: https://www.drdynamics.co.uk/tools/dr-dynamics-plugin\nHelp and contact: https://www.drdynamics.co.uk/contact\n\nIndependent work by Dr Dynamics Ltd. Not affiliated with or endorsed by Microsoft. Guidance is general. Check it against your own solution and current Microsoft documentation.",
   "disclaimer": "Independent work by Dr Dynamics Ltd. Not affiliated with or endorsed by Microsoft. Guidance is general; validate it against your own solution and current Microsoft documentation.",
   "conversationStarters": [
     {
-      "title": "Find a field",
-      "text": "Where do I set the terms of payment for a vendor in D365 F&O?"
+      "title": "Explain an error message",
+      "text": "What does this message mean and what should I check: The transactions on voucher GNJL000123 do not balance as per 31/12/2026. (accounting currency: 0.10 - reporting currency: 0.00)"
     },
     {
-      "title": "Choose a data entity",
+      "title": "Find a field",
+      "text": "Where do I set the terms of payment for a vendor?"
+    },
+    {
+      "title": "Find a form",
+      "text": "What is the menu path to the bank statements for bank reconciliation?"
+    },
+    {
+      "title": "Understand a process",
+      "text": "How does the standard vendor payment process work, step by step?"
+    },
+    {
+      "title": "Check a list of values",
+      "text": "What are the stored integer values of the journal type enum on LedgerJournalTable?"
+    },
+    {
+      "title": "Find a data entity",
       "text": "Which data entity should I use to import vendor bank accounts in D365 F&O, and what are its keys?"
     },
     {
-      "title": "Open a list page",
-      "text": "How do I open all purchase orders in D365 F&O?"
-    },
-    {
-      "title": "Blueprint review",
+      "title": "Review a design",
       "text": "Run a solution blueprint review on our F&O design. What do you need from me?"
     },
     {
-      "title": "Reconcile AP to GL",
+      "title": "Write a query for a test database",
       "text": "Write a SQL query to reconcile the accounts payable subledger to the general ledger in a sandbox database."
-    },
-    {
-      "title": "Enum values",
-      "text": "What are the stored integer values of the journal type enum on LedgerJournalTable?"
     }
   ],
   "action": {
     "id": "foReference",
     "namespace": "foreference",
     "url": "https://mcp.drdynamics.co.uk/mcp",
-    "descriptionForHuman": "Read-only lookups of standard D365 F&O tables, fields, entities, enums, forms and menu paths.",
-    "descriptionForModel": "Read-only lookups in the public Dr Dynamics F&O Reference of standard Dynamics 365 Finance & Operations objects: tables, fields, data entities, enums, forms and menu paths, at the version each result states. Use it to check an object name before stating it, to find the data entity that loads a table, to list enum values, and to say where a form or field is in the client. It holds no custom, ISV or customer objects and no data from any environment. Every result has a reference page link to cite."
+    "descriptionForHuman": "Look up standard D365 F&O objects and menu paths, explain error messages and send feedback.",
+    "descriptionForModel": "Tools of Dr Dynamics for the standard Microsoft Dynamics 365 finance and operations apps, at the version each result states. Reference tools, read-only: tables, fields, data entities, enums, forms and menu paths. Use them to check an object name before stating it, to find the data entity that loads a table, to list enum values, and to say where a form or field is in the client. Each result has a reference page link to cite. Error tools, read-only: what an error message, a warning or an infolog text means, its causes, what to check and the solution, and which messages a standard class, table or form can raise. Feedback tool: sends feedback about an answer to Dr Dynamics, only after the user has seen the text and agreed. The tools hold no custom, ISV or customer objects and no data from any environment."
   },
   "webSearchSites": [
     "https://learn.microsoft.com"

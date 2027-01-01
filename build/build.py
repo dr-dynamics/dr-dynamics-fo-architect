@@ -57,7 +57,7 @@ MANIFEST = PLUGIN / ".claude-plugin" / "plugin.json"
 LISTING = ROOT / "openai" / "listing.json"
 # Address-like tokens (see check_new_addresses): the version live in the Claude
 # directory, and extra tokens allowed on top of it.
-LIVE_TAG = "v2.0.0"
+LIVE_TAG = "v2.2.1"
 ALLOWED_ADDRESSES = ROOT / "build" / "allowed-addresses.txt"
 # Any token with a dot followed by a letter, slashes and ../ paths included.
 # Deliberately broad: the directory scanner read "learn-map.md" (.md is Moldova)
@@ -134,7 +134,10 @@ COPILOT_SCHEMAS = {
 COPILOT_ICONS = {"color.png": (192, 192), "outline.png": (32, 32)}
 # Agent Store: no URLs, emojis, hidden characters or instructional phrases in the
 # texts that can steer the model (description, instructions, starters, plugin descriptions).
-STORE_PHRASES = re.compile(r"\b(ignore|delete|reset|new instructions|if the user says|answer in bold|do not print)\b", re.I)
+STORE_PHRASES = re.compile(r"\b(ignore|delete|reset|new instructions|answer in bold|do not print"
+                           r"|(?:if|when|whenever) (?:the |a )?users? (?:says?|asks?|types?|writes?|wants?|tells?))\b", re.I)
+# Short descriptions: no "free", and no "app" except in the product name.
+SHORT_WORDS = re.compile(r"\bfree\b|(?<!finance and operations )\bapps?\b", re.I)
 HIDDEN_OR_EMOJI = re.compile("[\u00ad\u200b-\u200f\u202a-\u202e\u2060-\u2064\ufeff\U0001F000-\U0001FFFF\u2600-\u27bf\u2b00-\u2bff\ufe0f]")
 # web addresses, including bare domains such as example.co.uk
 WEB_ADDRESS = re.compile(r"https?://|\bwww\.|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|net|org|io|ai|dev|app|uk|eu|microsoft)\b", re.I)
@@ -254,6 +257,10 @@ def check_listing():
     for k in ("composerIcon", "logo"):
         if not (PLUGIN / iface.get(k, "")).exists():
             errors.append(f"openai/listing.json: {k} file not found in plugin/")
+    if SHORT_WORDS.search(iface.get("shortDescription", "")):
+        errors.append("openai/listing.json: shortDescription has the word free or app")
+    if len(iface.get("defaultPrompt", [])) > 3:
+        errors.append("openai/listing.json: more than 3 defaultPrompt entries")
     if any(len(p) > 128 for p in iface.get("defaultPrompt", [])):
         errors.append("openai/listing.json: a defaultPrompt is over 128 characters")
     rv = lj["extensions"]["com.openai"].get("review")
@@ -433,7 +440,7 @@ def check_links(mcp):
     MCP_ENDPOINTS.update(s["url"] for s in (mcp or {}).get("mcpServers", {}).values())
     urls = set(MCP_ENDPOINTS)
     for f in scanned_files():
-        urls.update(re.findall(r"https://[^\s)`>\]\"']+", f.read_text(encoding="utf-8")))
+        urls.update(re.findall(r"https://[^\s)`>\]\"'\\]+", f.read_text(encoding="utf-8")))
     for u in sorted(urls):
         u = u.rstrip(".,;")
         try:
@@ -529,7 +536,8 @@ def build_copilot(m):
         "developer": {"name": src["developerName"], "websiteUrl": src["websiteUrl"],
                       "privacyUrl": src["privacyUrl"], "termsOfUseUrl": src["termsOfUseUrl"]},
         "icons": {"color": "color.png", "outline": "outline.png"},
-        "name": {"short": name, "full": name},
+        # no "full": it is optional, and the schema reference says it must differ from "short"
+        "name": {"short": name},
         # full = the Partner Center long description, word for word (Store rule)
         "description": {"short": src["shortDescription"], "full": src.get("longDescription", src["description"])},
         "accentColor": src["accentColor"],
@@ -614,7 +622,7 @@ def check_copilot(m, built):
         errors.append(f"{where}: manifest version {man['version']} does not match plugin.json {m['version']}")
 
     # Agent Store text rules
-    steer = [("agent name", agent["name"]), ("app name", man["name"]["full"]),
+    steer = [("agent name", agent["name"]), ("app name", man["name"]["short"]),
              ("agent description", agent["description"]), ("agent instructions", agent["instructions"]),
              ("app description (short)", man["description"]["short"]),
              ("app description (full)", man["description"]["full"]),
@@ -623,15 +631,18 @@ def check_copilot(m, built):
              ("disclaimer", agent["disclaimer"]["text"])]
     steer += [(f"starter {i + 1}", f"{s.get('title', '')} {s['text']}") for i, s in enumerate(starters)]
     for label, text in steer:
-        for what, rx in (("web address", WEB_ADDRESS),
+        for what, rx in (("web address", WEB_ADDRESS if label != "app description (full)" else None),
                          ("instructional phrase", STORE_PHRASES),
                          ("emoji or hidden character", HIDDEN_OR_EMOJI)):
-            hit = rx.search(text)
+            # the full description may hold the get started and help links (Teams Store rule)
+            hit = rx and rx.search(text)
             if hit:
                 errors.append(f"{where}: {label}: {what} not allowed by the Agent Store: {hit.group(0)!a}")
 
     # Store listing: the manifest descriptions must match Partner Center word for word
     short, full = man["description"]["short"], man["description"]["full"]
+    if SHORT_WORDS.search(short):
+        errors.append(f"{where}: app description (short) has the word free or app")
     words = len(full.split())
     print(f"  app description (full): {words} / {LONG_DESCRIPTION_WORDS} words")
     if words > LONG_DESCRIPTION_WORDS:
@@ -640,9 +651,13 @@ def check_copilot(m, built):
         errors.append(f"{where}: the short description must differ from, and not be repeated in, the full description")
     if STORE_LISTING.exists():
         listing = STORE_LISTING.read_text(encoding="utf-8").replace("\r\n", "\n")
-        for label, text in (("short description", short), ("long description", full)):
-            if text.replace("\r\n", "\n") not in listing:
-                errors.append(f"{STORE_LISTING.relative_to(ROOT).as_posix()}: does not contain the manifest {label} word for word")
+        if short not in listing:
+            errors.append(f"{STORE_LISTING.relative_to(ROOT).as_posix()}: does not contain the manifest short description word for word")
+        block = re.search(r"^```text\n(.*?)\n```$", listing, re.M | re.S)
+        same = bool(block) and block.group(1).encode("utf-8") == full.encode("utf-8")
+        print(f"  app description (full) equals listing.md, byte for byte: {same}")
+        if not same:
+            errors.append(f"{STORE_LISTING.relative_to(ROOT).as_posix()}: the long description is not the manifest text, byte for byte")
     else:
         errors.append(f"{STORE_LISTING.relative_to(ROOT).as_posix()}: missing (the Partner Center listing pack)")
 
