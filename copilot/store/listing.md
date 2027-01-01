@@ -25,26 +25,26 @@ Your assistant for Microsoft Dynamics 365 finance and operations apps
 
 ## Long description
 
-It is 393 words and 2,368 characters; the Store limits are 500 words (Must fix) and 4,000 characters. The bold marks and bullets are Markdown, which the Teams Store guidelines ask for. Check in the Partner Center preview that they show as formatting. If they do not, the manifest and this file must change together.
+Paste it as plain text, without bold marks: Microsoft approved the listing of December 2026 as plain text. It is 450 words and 2,697 characters; the Store limits are 500 words (Must fix) and 4,000 characters.
 
 ```text
 Dr Dynamics F&O Assistant is an agent for Microsoft Copilot. It helps the people who work with Microsoft Dynamics 365 finance and operations apps every day, and the consultants who support them: what an error message means, where a field or a form is, and how a standard process works.
 
-**For accountants, treasurers and key users**
+For accountants, treasurers and key users
 - Paste an error message. You get what it means, the usual causes and what to check, in plain words.
 - Ask where something is. You get the menu path, the form and the tab.
 - Ask how a standard process works, for example vendor payments or bank reconciliation. You get the steps in plain words.
 
-**For consultants, administrators and developers**
+For consultants, administrators and developers
 - Look up standard tables, fields, data entities, enums, forms and menu items.
 - Trace an error message to the standard logic behind it.
 - Get help with solution design, reviews and queries for a test database.
 
-**Try asking**
+Try asking
 - What does this message mean: The transactions on voucher GNJL000123 do not balance as per 31/12/2026. (accounting currency: 0.10 - reporting currency: 0.00)
 - Where do I set the terms of payment for a vendor?
 
-**What you should know**
+What you should know
 - It covers the standard Microsoft application only (Dynamics 365 Finance, Dynamics 365 Supply Chain Management and the other finance and operations apps). It does not cover Business Central or the Dynamics 365 CRM apps, and it does not know your customisations or ISV solutions.
 - Answers about error messages, fields and forms name the application version.
 - It does not connect to your Dynamics 365 environment and does not read your data.
@@ -52,6 +52,9 @@ Dr Dynamics F&O Assistant is an agent for Microsoft Copilot. It helps the people
 - Error messages must be in English.
 - The text of an error message goes to the Dr Dynamics server to find the explanation. It is not stored. Remove names and numbers first.
 - When you say that an answer helped or was wrong, it can send this feedback to Dr Dynamics. It shows you the text first and sends it only after you agree.
+
+Requirements
+It works in the Microsoft 365 Copilot app, Microsoft Teams and Outlook. No sign-in, no separate account and no Microsoft 365 Copilot licence are needed. Your administrator may need to allow the agent, and the first lookup asks you once to allow the connection. To open it, select Agents in Copilot, then Dr Dynamics F&O Assistant.
 
 Get started: https://www.drdynamics.co.uk/tools/dr-dynamics-plugin
 Help and contact: https://www.drdynamics.co.uk/contact
@@ -73,7 +76,7 @@ Industries: leave them blank. The agent is not industry-specific.
 ## Search keywords (up to 3)
 
 1. Finance and Operations
-2. solution architecture
+2. error messages
 3. data entities
 
 (No competitor names, and none repeat the offer name or a category.)

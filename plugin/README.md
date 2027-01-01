@@ -2,18 +2,18 @@
 
 Your assistant for Microsoft Dynamics 365 finance and operations apps (D365 F&O), for the people who use the system every day and for the consultants who support them.
 
-**For accountants, treasurers and key users**
+For accountants, treasurers and key users
 - Paste an error message. You get what it means, the usual causes and what to check, in plain words.
 - Ask where something is. You get the menu path, the form and the tab.
 - Ask how a standard process works, for example vendor payments or bank reconciliation. You get the steps in plain words.
 
-**For consultants, administrators and developers**
+For consultants, administrators and developers
 - Design and plan: architecture, fit-gap, configuration, integration, data migration, security, performance, testing and cutover.
 - Review: blueprint reviews, health checks and go-live readiness, with findings typed as Assertion, Risk or Issue.
 - Look up standard tables, fields, data entities, enums, forms and menu items, and trace an error message to the standard logic behind it.
 - Query safely: SQL for a test database, with the correct company and partition joins.
 
-**What you should know**
+What you should know
 - It covers the standard Microsoft application only (Dynamics 365 Finance, Dynamics 365 Supply Chain Management and the other finance and operations apps). It does not cover Business Central or the Dynamics 365 CRM apps, and it does not know your customisations or ISV solutions.
 - Answers about error messages, fields and forms name the application version.
 - It does not connect to your Dynamics 365 environment and does not read your data.
